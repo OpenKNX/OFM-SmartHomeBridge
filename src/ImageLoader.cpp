@@ -3,13 +3,13 @@
 #include "ImageLoader.h"
 #include "ImageLoaderEmbeddedIcons.h"
 
-#include "OpenKNX/Crypto/Base64.h"
+#include "OpenBUS/Crypto/Base64.h"
 
 #include <algorithm>
 #include <cctype>
 #include <vector>
 
-#if defined(OPENKNX_LITTLE_FS) && OPENKNX_LITTLE_FS
+#if defined(OPENBUS_LITTLE_FS) && OPENBUS_LITTLE_FS
     #include <LittleFS.h>
 #endif
 
@@ -74,7 +74,7 @@ std::string ImageLoader::normalize(const std::string& fileName)
 
 std::string ImageLoader::findFilePathCaseInsensitive(const std::string& fileName)
 {
-#if defined(OPENKNX_LITTLE_FS) && OPENKNX_LITTLE_FS
+#if defined(OPENBUS_LITTLE_FS) && OPENBUS_LITTLE_FS
     if (fileName.empty())
     {
         return std::string();
@@ -150,7 +150,7 @@ std::string ImageLoader::findFilePathCaseInsensitive(const std::string& fileName
 
 std::string ImageLoader::fileToDataUri(const std::string& filePath, const std::string& normalizedFileName)
 {
-#if defined(OPENKNX_LITTLE_FS) && OPENKNX_LITTLE_FS
+#if defined(OPENBUS_LITTLE_FS) && OPENBUS_LITTLE_FS
     if (filePath.empty())
     {
         return std::string();
@@ -179,7 +179,7 @@ std::string ImageLoader::fileToDataUri(const std::string& filePath, const std::s
 
     const size_t outputSize = (size + 2) / 3 * 4 + 1;
     std::vector<char> encoded(outputSize, '\0');
-    const size_t written = OpenKNX::Crypto::Base64::encode(raw.data(), raw.size(), encoded.data(), encoded.size());
+    const size_t written = OpenBUS::Crypto::Base64::encode(raw.data(), raw.size(), encoded.data(), encoded.size());
     if (written == 0)
     {
         return std::string();

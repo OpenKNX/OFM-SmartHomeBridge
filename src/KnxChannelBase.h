@@ -1,6 +1,6 @@
 #pragma once
 #include "component.h"
-#include "OpenKNX.h"
+#include "OpenBUS.h"
 #include "DynamicPointerArray.h"
 #include "MemoryAllocator.h"
 
@@ -60,7 +60,7 @@ struct MainFunctionStateImage
     std::string imageFile;
 };
 
-class KnxChannelBase : public OpenKNX::Channel, public Component
+class KnxChannelBase : public OpenBUS::Channel, public Component
 {
     private:
   

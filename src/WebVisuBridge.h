@@ -7,7 +7,7 @@
 
 #include "SmartHomeBridgeModule.h"
 
-namespace OpenKNX
+namespace OpenBUS
 {
   namespace Network
   {
@@ -78,8 +78,8 @@ class WebVisuBridge : public BridgeBase
                       bool allowRecolor) const;
     std::string buildImageUrl(const std::string& imageFile) const;
 
-    void handleDetailRequest(const OpenKNX::Network::WebRequest& req, OpenKNX::Network::WebResponse& res) const;
-    void handleImageRequest(const OpenKNX::Network::WebRequest& req, OpenKNX::Network::WebResponse& res) const;
+    void handleDetailRequest(const OpenBUS::Network::WebRequest& req, OpenBUS::Network::WebResponse& res) const;
+    void handleImageRequest(const OpenBUS::Network::WebRequest& req, OpenBUS::Network::WebResponse& res) const;
 
     void sendSnapshotToClient(int clientId);
 

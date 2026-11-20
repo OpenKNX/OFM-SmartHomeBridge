@@ -49,7 +49,7 @@ bool HomeKitBridge::processCommand(const std::string cmd, bool diagnoseKo)
 {
     if (cmd == "hk")
     {
-        openknx.console.disableConsole(true);
+        openbus.console.disableConsole(true);
         homeSpan.setSerialInputDisable(false);
         return true;
     }
@@ -58,7 +58,7 @@ bool HomeKitBridge::processCommand(const std::string cmd, bool diagnoseKo)
 
 void HomeKitBridge::showHelp()
 {
-    openknx.console.printHelpLine("hk", "Switch to HomeKit console");
+    openbus.console.printHelpLine("hk", "Switch to HomeKit console");
 }
 
 SwitchBridge* HomeKitBridge::createSwitch(KnxChannelSwitch& channel,  uint8_t _channelIndex, uint8_t deviceType)
@@ -158,9 +158,9 @@ DoorWindowBridge* HomeKitBridge::createDoorWindow(KnxChannelDoorWindow& channel,
 }
 void HomeKitBridge::registerWebPages()
 {
-#ifdef OPENKNX_WEBSERVER
-    openknxNetwork.webserver.addMenuItem("Homekit", "/homekit", 50);
-    openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_GET, "/homekit", [this](OpenKNX::Network::WebRequest&, OpenKNX::Network::WebResponse& res) {
+#ifdef OPENBUS_WEBSERVER
+    openbusNetwork.webserver.addMenuItem("Homekit", "/homekit", 50);
+    openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/homekit", [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
         std::string html = "<div class='container'>";
         html += "<h1 style='margin-bottom:0.75em;'>Homekit</h1>";
         auto handle = homeSpan.getAutoPollTask();
@@ -186,7 +186,7 @@ void HomeKitBridge::registerWebPages()
         res.setActiveMenu("/homekit");
         res.send(html.c_str());
     });
-    openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_POST, "/resetPairing", [this](OpenKNX::Network::WebRequest&, OpenKNX::Network::WebResponse& res) {
+    openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_POST, "/resetPairing", [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
         homeSpan.processSerialCommand("U");
         res.setStatus(303);
         res.setHeader("Location", "/homekit");

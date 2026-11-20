@@ -25,7 +25,7 @@ public:
     virtual void loop() override;
     virtual void registerWebPages() override;
     virtual void getInformation(std::string& result) override;
-#ifdef OPENKNX_DUALCORE
+#ifdef OPENBUS_DUALCORE
     virtual void loop1() override;
 #endif
     virtual void processInputKo(GroupObject& ko) override;

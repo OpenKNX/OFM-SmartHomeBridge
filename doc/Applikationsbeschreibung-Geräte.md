@@ -316,7 +316,7 @@ Szenen-Nummer, die bei einem EIN-Befehl gesendet wird.
 <!-- DOC -->
 ## Media
 
-Dieser Gerätetyp wird auf OpenKNX-Displays zur Steuerung eines Media Players verwendet. 
+Dieser Gerätetyp wird auf OpenBUS-Displays zur Steuerung eines Media Players verwendet. 
 Aktuell wird dieser Gerätetyp in der Smart Home Bridge nicht unterstützt. 
 
 <!-- DOC -->
@@ -342,24 +342,24 @@ Folgende Anzeigetypen stehen zur Auswahl:
   Anzeige der Helligkeit. 
 - Regenprognose  
   Anzeige einer Regenprognose. 
-  Diese kann beispielsweise von dem OpenKNX-Modul [OFM-InternetWeatherModule](https://github.com/OpenKNX/OFM-InternetWeatherModule), das in den [OAM-InternetServices](https://github.com/OpenKNX/OAM-InternetServices) enthalten ist, bezogen werden.
-  Dieser Anzeigewert wird nur von OpenKNX-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
+  Diese kann beispielsweise von dem OpenBUS-Modul [OFM-InternetWeatherModule](https://github.com/RealOpenBUS/OFM-InternetWeatherModule), das in den [OAM-InternetServices](https://github.com/RealOpenBUS/OAM-InternetServices) enthalten ist, bezogen werden.
+  Dieser Anzeigewert wird nur von OpenBUS-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
 - Schneeprognose  
   Anzeige einer Schneeprognose. 
-  Diese kann beispielsweise von dem OpenKNX-Modul [OFM-InternetWeatherModule](https://github.com/OpenKNX/OFM-InternetWeatherModule), das in den [OAM-InternetServices](https://github.com/OpenKNX/OAM-InternetServices) enthalten ist, bezogen werden.
-  Dieser Anzeigewert wird nur von OpenKNX-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
+  Diese kann beispielsweise von dem OpenBUS-Modul [OFM-InternetWeatherModule](https://github.com/RealOpenBUS/OFM-InternetWeatherModule), das in den [OAM-InternetServices](https://github.com/RealOpenBUS/OAM-InternetServices) enthalten ist, bezogen werden.
+  Dieser Anzeigewert wird nur von OpenBUS-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
 - Wind     
   Anzeige eines Wind-Messwertes in km/h.      
-  Dieser Anzeigewert wird nur von OpenKNX-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
+  Dieser Anzeigewert wird nur von OpenBUS-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
 - Prozent      
   Anzeige eines Prozentwertes.
-  Dieser Anzeigewert wird nur von OpenKNX-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
+  Dieser Anzeigewert wird nur von OpenBUS-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
 - Individuell  
   Dieser Typ erlaubt die Auswahl des Eingangs-Kommunikationsobjekts und die Einstellung einer Einheit für den Messwert.
-  Dieser Anzeigewert wird nur von OpenKNX-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
+  Dieser Anzeigewert wird nur von OpenBUS-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
 - Text    
   Zeigt den Text an, der über ein Text-Kommunikationsobjekt empfangen wird.       
-  Dieser Anzeigewert wird nur von OpenKNX-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
+  Dieser Anzeigewert wird nur von OpenBUS-Displays unterstützt und steht in der SmartHomeBridge nicht zur Verfügung.
 
 <!-- DOCEND -->
 #### Zusätzliche Einstellungen bei 'Individuell'
@@ -510,7 +510,7 @@ Mögliche Einstellungen:
 ### Öffnungsrichtung
 
 Gibt an, in welche Richtung die Öffnung erfolgt.
-Diese Einstellung wird nur in OpenKNX-Anzeigen verwendet, um das Öffnen und Schließen über Symbole richtig darzustellen. 
+Diese Einstellung wird nur in OpenBUS-Anzeigen verwendet, um das Öffnen und Schließen über Symbole richtig darzustellen. 
 In der SmartHomeBridge steht die Einstellung nicht zur Verfügung.
 
 <!-- DOC -->

@@ -1,5 +1,5 @@
  #include "component.h"
- #include "OpenKNX.h"
+ #include "OpenBUS.h"
 
 Component::Component(const char* componentName)
     : componentName(componentName)

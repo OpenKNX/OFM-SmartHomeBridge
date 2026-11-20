@@ -1,6 +1,6 @@
 
 #pragma once
-#include "OpenKNX.h"
+#include "OpenBUS.h"
 #include "MemoryAllocator.h"
 
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
@@ -35,7 +35,7 @@ class KnxChannelDoorWindow;
 class KnxChannelMedia;
 class KnxChannelLock;
 
-class BridgeBase : public OpenKNX::Base
+class BridgeBase : public OpenBUS::Base
 {
      
 public:

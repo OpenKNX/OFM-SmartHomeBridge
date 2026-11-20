@@ -82,12 +82,12 @@ private:
   ESP8266WebServer* server;
   #endif
   bool serverOwner = false;
-  bool useOpenKnxWebserver = false;
+  bool useOpenBusWebserver = false;
   bool discoverable = true;
   bool udpConnected = false;
   bool enableSubnetFilter = false;  // default false for backward compatibility
 
-#ifdef OPENKNX_WEBSERVER
+#ifdef OPENBUS_WEBSERVER
   struct PendingWebResponse {
     uint16_t statusCode = 200;
     String contentType = "text/plain";
@@ -113,8 +113,8 @@ private:
   //private member functions
   void sendResponse(uint16_t statusCode, const char* contentType, const String& body)
   {
-#ifdef OPENKNX_WEBSERVER
-    if (useOpenKnxWebserver && pendingWebResponse != nullptr)
+#ifdef OPENBUS_WEBSERVER
+    if (useOpenBusWebserver && pendingWebResponse != nullptr)
     {
       pendingWebResponse->statusCode = statusCode;
       pendingWebResponse->contentType = contentType;
@@ -203,7 +203,7 @@ private:
     {
        // On/Off
         sprintf_P(buf, PSTR("{\"state\":{\"on\":%s,\"alert\":\"none%\",\"reachable\":true},"
-                       "\"type\":\"%s\",\"name\":\"%s\",\"modelid\":\"%s\",\"manufacturername\":\"OpenKNX\",\"uniqueid\":\"%s\",\"swversion\":\"SmartHomeBridge\"}")
+                       "\"type\":\"%s\",\"name\":\"%s\",\"modelid\":\"%s\",\"manufacturername\":\"OpenBUS\",\"uniqueid\":\"%s\",\"swversion\":\"SmartHomeBridge\"}")
                       
         , (dev->getValue())?"true":"false", typeString(dev->getType()),
         dev->getName().c_str(), modelidString(dev->getType()), buf_lightid);
@@ -213,7 +213,7 @@ private:
     {
 
         sprintf_P(buf, PSTR("{\"state\":{\"on\":%s,\"bri\":%u%s%s,\"alert\":\"none%s\",\"mode\":\"homeautomation\",\"reachable\":true},"
-                      "\"type\":\"%s\",\"name\":\"%s\",\"modelid\":\"%s\",\"manufacturername\":\"OpenKNX\",\"productname\":\"E%u"
+                      "\"type\":\"%s\",\"name\":\"%s\",\"modelid\":\"%s\",\"manufacturername\":\"OpenBUS\",\"productname\":\"E%u"
                       "\",\"uniqueid\":\"%s\",\"swversion\":\"SmartHomeBridge\"}")
                       
         , (dev->getValue())?"true":"false", dev->getLastValue()-1, buf_col, buf_ct, buf_cm, typeString(dev->getType()),
@@ -250,7 +250,7 @@ private:
   void serveDescription()
   {
     EA_DEBUGLN("# Responding to description.xml ... #\n");
-    IPAddress localIP = openknxNetwork.localIP();
+    IPAddress localIP = openbusNetwork.localIP();
     char s[16];
     sprintf(s, "%d.%d.%d.%d", localIP[0], localIP[1], localIP[2], localIP[3]);
     char buf[1024];
@@ -304,11 +304,11 @@ private:
     serverAsync->begin();
     
     #else
-#ifdef OPENKNX_WEBSERVER
-    if (useOpenKnxWebserver)
+#ifdef OPENBUS_WEBSERVER
+    if (useOpenBusWebserver)
     {
       #ifndef ESPALEXA_NO_SUBPAGE
-      openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_GET, "/espalexa", [this](OpenKNX::Network::WebRequest&, OpenKNX::Network::WebResponse& res) {
+      openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/espalexa", [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
         PendingWebResponse response;
         pendingWebResponse = &response;
         this->servePage();
@@ -326,7 +326,7 @@ private:
       });
       #endif
 
-      openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_GET, "/description.xml", [this](OpenKNX::Network::WebRequest&, OpenKNX::Network::WebResponse& res) {
+      openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/description.xml", [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
         PendingWebResponse response;
         pendingWebResponse = &response;
         this->serveDescription();
@@ -343,7 +343,7 @@ private:
         res.send(response.body.c_str());
       });
 
-      auto apiRouteHandler = [this](OpenKNX::Network::WebRequest& req, OpenKNX::Network::WebResponse& res) {
+      auto apiRouteHandler = [this](OpenBUS::Network::WebRequest& req, OpenBUS::Network::WebResponse& res) {
         String body;
         body.reserve(req.bodyLength());
         const uint8_t* requestBody = req.body();
@@ -377,12 +377,12 @@ private:
         res.send(response.body.c_str());
       };
 
-      openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_GET, "/api", apiRouteHandler);
-      openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_POST, "/api", apiRouteHandler);
-      openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_PUT, "/api", apiRouteHandler);
-      openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_GET, "/api/*", apiRouteHandler);
-      openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_POST, "/api/*", apiRouteHandler);
-      openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_PUT, "/api/*", apiRouteHandler);
+      openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/api", apiRouteHandler);
+      openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_POST, "/api", apiRouteHandler);
+      openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_PUT, "/api", apiRouteHandler);
+      openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/api/*", apiRouteHandler);
+      openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_POST, "/api/*", apiRouteHandler);
+      openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_PUT, "/api/*", apiRouteHandler);
       return;
     }
 #endif
@@ -421,7 +421,7 @@ private:
   //respond to UDP SSDP M-SEARCH
   void respondToSearch(IPAddress remoteIP, uint16_t remotePort)
   {
-    IPAddress localIP = openknxNetwork.localIP();
+    IPAddress localIP = openbusNetwork.localIP();
     char s[16];
     sprintf(s, "%d.%d.%d.%d", localIP[0], localIP[1], localIP[2], localIP[3]);
     
@@ -464,8 +464,8 @@ public:
   #endif
   {
     if (externalServer != nullptr)
-      useOpenKnxWebserver = false;
-    serverOwner = externalServer == nullptr && !useOpenKnxWebserver;
+      useOpenBusWebserver = false;
+    serverOwner = externalServer == nullptr && !useOpenBusWebserver;
     this->webserverPort = webserverPort;
     EA_DEBUGLN("Espalexa Begin...");
     EA_DEBUG("MAXDEVICES ");
@@ -509,7 +509,7 @@ public:
        #ifdef ARDUINO_ARCH_ESP32
          udpConnected = espalexaUdp.beginMulticast(IPAddress(239, 255, 255, 250), 1900);
          #else
-         udpConnected = espalexaUdp.beginMulticast(openknxNetwork.localIP(), IPAddress(239, 255, 255, 250), 1900);
+         udpConnected = espalexaUdp.beginMulticast(openbusNetwork.localIP(), IPAddress(239, 255, 255, 250), 1900);
          #endif    
     #endif
 
@@ -523,11 +523,11 @@ public:
     return false;
   }
 
-#ifdef OPENKNX_WEBSERVER
+#ifdef OPENBUS_WEBSERVER
   #ifndef ESPALEXA_ASYNC
   bool beginWithNetworkWebserver(uint16_t webserverPort, uint8_t* mac = nullptr)
   {
-    useOpenKnxWebserver = true;
+    useOpenBusWebserver = true;
     return begin(nullptr, webserverPort, mac);
   }
   #endif
@@ -554,7 +554,7 @@ public:
             EA_DEBUGLN("");
         #endif
         // check remote IP if subnet filter enabled
-        if (!enableSubnetFilter || ((remoteIp & openknxNetwork.subnetMask()) == (openknxNetwork.localIP() & openknxNetwork.subnetMask()) && remoteIp != openknxNetwork.localIP()))
+        if (!enableSubnetFilter || ((remoteIp & openbusNetwork.subnetMask()) == (openbusNetwork.localIP() & openbusNetwork.subnetMask()) && remoteIp != openbusNetwork.localIP()))
         {
             // remote caller is on same subnet, or subnet filter not enabled
             if (strnstr(request, "ssdp:disc", packetSize)  != nullptr &&  //short for "ssdp:discover"
@@ -578,7 +578,7 @@ public:
   //service loop
   void loop() {
     #ifndef ESPALEXA_ASYNC
-    if (!useOpenKnxWebserver)
+    if (!useOpenBusWebserver)
     {
       if (server == nullptr) return; //only if begin() was not called
       if (serverOwner)

@@ -1,18 +1,18 @@
 #pragma once
-#include "OpenKNX.h"
+#include "OpenBUS.h"
 
-class ChannelOwnerModule : public OpenKNX::Module
+class ChannelOwnerModule : public OpenBUS::Module
 {
 private: 
     uint8_t _numberOfChannels = 0;
     uint8_t _currentChannel = 0;
 protected:
-    OpenKNX::Channel** _pChannels = nullptr;
+    OpenBUS::Channel** _pChannels = nullptr;
 public:
     void setNumberOfChannels(uint8_t numberOfChannels);
     ~ChannelOwnerModule();
 
-    virtual OpenKNX::Channel* createChannel(uint8_t _channelIndex /* this parameter is used in macros, do not rename */); 
+    virtual OpenBUS::Channel* createChannel(uint8_t _channelIndex /* this parameter is used in macros, do not rename */); 
 
     /*
         * Called during startup after initialization of all modules is completed.
@@ -30,7 +30,7 @@ public:
     uint16_t getNumberOfUsedChannels();
     uint16_t getNumberOfChannels() const { return _numberOfChannels; }
  
-#ifdef OPENKNX_DUALCORE
+#ifdef OPENBUS_DUALCORE
     /*
         * Called during startup after setup() completed
         * Useful for init interrupts on core1

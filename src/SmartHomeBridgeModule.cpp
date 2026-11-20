@@ -6,7 +6,7 @@
 #include <NetworkModule.h>
 #include "HomeKitBridge.h"
 #include "HueBridge.h"
-#ifdef OPENKNX_WEBSERVER
+#ifdef OPENBUS_WEBSERVER
 #include "WebVisuBridge.h"
 #endif
 #endif
@@ -79,9 +79,9 @@ void SmartHomeBridgeModule::setup()
 #endif
   _utf8Name = convertISO8859_15ToUTF8((const char *)ParamBRI_BridgeName);
 
-#ifdef OPENKNX_WEBSERVER
-  openknxNetwork.webserver.addMenuItem("Smart Home Bridge", "/smarthomebridge", 50);
-  openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_GET, "/smarthomebridge", [this](OpenKNX::Network::WebRequest &, OpenKNX::Network::WebResponse &res)
+#ifdef OPENBUS_WEBSERVER
+  openbusNetwork.webserver.addMenuItem("Smart Home Bridge", "/smarthomebridge", 50);
+  openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/smarthomebridge", [this](OpenBUS::Network::WebRequest &, OpenBUS::Network::WebResponse &res)
                                     {
         std::string html = "<div class='container'>";
         html += "<h1 style='margin-bottom:0.75em;'>Smart Home Bridge</h1>";
@@ -107,7 +107,7 @@ void SmartHomeBridgeModule::setup()
 #endif
 
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
-#ifdef OPENKNX_WEBSERVER
+#ifdef OPENBUS_WEBSERVER
   if (!ParamNET_HTTP && knx.configured())
   {
 #else
@@ -179,8 +179,8 @@ void SmartHomeBridgeModule::setup()
     addBridge(new HueBridge());
   }
 
-#ifdef OPENKNX_WEBSERVER
-#ifdef OPENKNX_WEBVISU
+#ifdef OPENBUS_WEBSERVER
+#ifdef OPENBUS_WEBVISU
   logDebugP("WebVisu enabled");
   addBridge(new WebVisuBridge());
 #endif
@@ -203,7 +203,7 @@ void SmartHomeBridgeModule::addBridge(BridgeBase *bridge)
   bridgeInterfaces->push_back(bridge);
 }
 
-OpenKNX::Channel *SmartHomeBridgeModule::createChannel(uint8_t _channelIndex /* this parameter is used in macros, do not rename */)
+OpenBUS::Channel *SmartHomeBridgeModule::createChannel(uint8_t _channelIndex /* this parameter is used in macros, do not rename */)
 {
 
   uint8_t deviceType = ParamBRI_CHDeviceType;
@@ -348,7 +348,7 @@ void SmartHomeBridgeModule::loop()
   if (webServer != nullptr)
     webServer->handleClient();
 
-  bool connected = openknxNetwork.connected();
+  bool connected = openbusNetwork.connected();
   if (connected && !started)
   {
     startBridge();
@@ -372,7 +372,7 @@ uint16_t SmartHomeBridgeModule::getWebServerPort()
 }
 #endif
 
-#ifdef OPENKNX_DUALCORE
+#ifdef OPENBUS_DUALCORE
 void SmartHomeBridgeModule::loop1()
 {
   for (auto it = bridgeInterfaces->begin(); it != bridgeInterfaces->end(); ++it)
@@ -444,7 +444,7 @@ void SmartHomeBridgeModule::serveRebootPage()
   res += "</body>";
   webServer->send(200, "text/html;charset=UTF-8", res);
   vTaskDelay(1000);
-  openknx.restart();
+  openbus.restart();
 }
 
 void SmartHomeBridgeModule::serveProgModePage()
@@ -475,21 +475,21 @@ void SmartHomeBridgeModule::serveHomePage()
   std::string res = "<!DOCTYPE html><html lang=\"en\"><meta charset=\"UTF-8\"><meta http-equiv=\"refresh\" content=\"10;url=/\"><title>";
   res += name.c_str();
   res += "</title><body>";
-  res += "<h1>OpenKNX SmartHome Bridge</h1>";
-  res += "© Copyright OpenKNX, Michael Geramb, 2023-";
+  res += "<h1>OpenBUS SmartHome Bridge</h1>";
+  res += "© Copyright OpenBUS, Michael Geramb, 2023-";
   res += String((__DATE__ + sizeof(__DATE__) - 5)).c_str();
   res += "<br><br>Name: ";
   res += name.c_str();
   res += "<br>IP Address: ";
-  res += openknxNetwork.localIP().toString().c_str();
+  res += openbusNetwork.localIP().toString().c_str();
   res += "<br>ETS Gerätetype: 0x";
   char etsType[5];
-  sprintf(etsType, "%02X%02X", MAIN_OpenKnxId, MAIN_ApplicationNumber);
+  sprintf(etsType, "%02X%02X", MAIN_OpenBusId, MAIN_ApplicationNumber);
   res += etsType;
   res += "<br>ETS App Version: ";
   res += std::to_string(MAIN_ApplicationVersion);
   res += "<br>KNX Address: ";
-  res += openknx.info.humanIndividualAddress().c_str();
+  res += openbus.info.humanIndividualAddress().c_str();
   res += "<br>KNX Version: ";
   res += KNX_Version;
   res += "<br>Version: ";
@@ -539,4 +539,4 @@ void SmartHomeBridgeModule::serveHomePage()
 #endif
 
 
-SmartHomeBridgeModule openknxSmartHomeBridgeModule;
+SmartHomeBridgeModule openbusSmartHomeBridgeModule;

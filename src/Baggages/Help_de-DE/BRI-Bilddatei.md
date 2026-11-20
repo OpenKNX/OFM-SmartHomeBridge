@@ -14,7 +14,7 @@ Wenn ein Terminal mit dem Gerät verbunden ist, kann man über das Kommando "fs"
 Hinweis: Das Laden der Bilddatei ignoriert die Groß- Kleinschreibung.
 
 Alternativer Upload über VS-Code:
-- Das Projekt https://github.com/OpenKNX/OAM-TouchRound.git ausgechecken
+- Das Projekt https://github.com/RealOpenBUS/OAM-TouchRound.git ausgechecken
 - In Visual Studio Code mit installierter Extension "PlatformIO" den Ordner öffnen
 - Die Konfiguration "env:release_RP2350" in der Fußzeile auswählen.
 - In den Order "data" die gewünschten Datein kopieren.

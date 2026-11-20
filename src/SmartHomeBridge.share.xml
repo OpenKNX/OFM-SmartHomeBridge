@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <?xml-model href="../../../../Organization/knxprod-support/knx_project_20/knx-editor.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
-<KNX xmlns="http://knx.org/xml/project/20" xmlns:op="http://github.com/OpenKNX/OpenKNXproducer">
+<KNX xmlns="http://knx.org/xml/project/20" xmlns:op="http://github.com/RealOpenBUS/OpenBUS-Producer">
  
   <op:config name="%BRI_NumChannelsDefault%" value="0" />
   <op:config name="%BRI_DefaultType%" value="0" />
@@ -460,7 +460,7 @@
                 <Parameter Id="%AID%_UP-%T%000002" Offset="0" BitOffset="0" Name="HomeKitEnabled" ParameterType="%AID%_PT-OnOffYesNo" Text="Apple HomeKit" Value="1" />
                 <Parameter Id="%AID%_UP-%T%000003" Offset="0" BitOffset="1" Name="HueEnabled" ParameterType="%AID%_PT-OnOffYesNo" Text="Hue Emulation (Nur für Alexa)" Value="1" />
                 <Parameter Id="%AID%_UP-%T%000000" Offset="1" BitOffset="0" Name="VisibleChannels" ParameterType="%AID%_PT-BRINumChannels" Text="Verfügbare Geräte" Value="%BRI_NumChannelsDefault%" SuffixText=" von %N%" /> 
-                <Parameter Id="%AID%_UP-%T%000001" Offset="2" BitOffset="0"  Name="BridgeName" ParameterType="%AID%_PT-BRIDeviceName" Text="Name" Value="OpenKNX Smart Home Bridge" />
+                <Parameter Id="%AID%_UP-%T%000001" Offset="2" BitOffset="0"  Name="BridgeName" ParameterType="%AID%_PT-BRIDeviceName" Text="Name" Value="OpenBUS Smart Home Bridge" />
                 <!-- ^^^ 25 characters + \0 terminator = 26 bytes ^^^ -->
                 <Parameter Id="%AID%_UP-%T%000005" Offset="28" BitOffset="0" Name="PairingCode" ParameterType="%AID%_PT-BRIPairingCode" Text="Kopplungscode" Value="46637726" />
                 <!-- ^^^ 8 characters + \0 terminator = 9 bytes ^^^ -->
@@ -612,7 +612,7 @@
         </ApplicationProgram>
       </ApplicationPrograms>
       <Baggages>
-      <Baggage TargetPath="" Name="Help_de.zip" Id="%FILE-HELP-de%">
+      <Baggage TargetPath="" Name="Help_de-DE.zip" Id="%FILE-HELP-de%">
         <FileInfo TimeInfo="%DATETIME%" />
       </Baggage>
       <Baggage TargetPath="" Name="Icons.zip" Id="%FILE-ICONS%">
