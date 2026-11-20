@@ -1,5 +1,5 @@
 #pragma once
-#include "OpenKNX.h"
+#include "OpenBUS.h"
 #include "ChannelOwnerModule.h"
 #include "KnxChannelBase.h"
 #include "Component.h"
@@ -35,11 +35,11 @@ class SmartHomeBridgeModule : public ChannelOwnerModule
         virtual void setup(bool configured) override;
         virtual void setup() override;
         virtual void loop() override;
-#ifdef OPENKNX_DUALCORE
+#ifdef OPENBUS_DUALCORE
         virtual void loop1() override;
 #endif
         virtual void processInputKo(GroupObject &ko) override;
-        virtual OpenKNX::Channel* createChannel(uint8_t _channelIndex /* this parameter is used in macros, do not rename */); 
+        virtual OpenBUS::Channel* createChannel(uint8_t _channelIndex /* this parameter is used in macros, do not rename */); 
     public:
         SmartHomeBridgeModule();
         ~SmartHomeBridgeModule();
@@ -60,4 +60,4 @@ class SmartHomeBridgeModule : public ChannelOwnerModule
 
 };
 
-extern SmartHomeBridgeModule openknxSmartHomeBridgeModule;
+extern SmartHomeBridgeModule openbusSmartHomeBridgeModule;

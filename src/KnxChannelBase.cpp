@@ -12,7 +12,7 @@ KnxChannelBase::KnxChannelBase(uint16_t _channelIndex) // Do not rename the para
 
 const std::string KnxChannelBase::logPrefix() 
 {
-    return OpenKNX::Channel::logPrefix();
+    return OpenBUS::Channel::logPrefix();
 }
 
 const char* KnxChannelBase::getNameInUTF8()

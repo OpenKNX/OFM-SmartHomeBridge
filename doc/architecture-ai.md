@@ -87,7 +87,7 @@ SmartHomeBridgeModule erstellt Kanäle, registriert Bridges und lässt jede Brid
 
 5. Guards respektieren
 - SMARTHOMEBRIDGE_DEVICESONLY
-- OPENKNX_WEBSERVER
+- OPENBUS_WEBSERVER
 
 ## Wo welche Änderungen hingehören
 

@@ -7,7 +7,7 @@ void ChannelOwnerModule::setNumberOfChannels(uint8_t numberOfChannels)
 
     if (_numberOfChannels > 0)
     {
-        _pChannels = new OpenKNX::Channel *[numberOfChannels]();
+        _pChannels = new OpenBUS::Channel *[numberOfChannels]();
     }
 }
 
@@ -26,17 +26,17 @@ ChannelOwnerModule::~ChannelOwnerModule()
  */
 void ChannelOwnerModule::setup(bool configured)
 {
-    OpenKNX::Module::setup(configured);
+    OpenBUS::Module::setup(configured);
 }
 
-OpenKNX::Channel *ChannelOwnerModule::createChannel(uint8_t _channelIndex /* this parameter is used in macros, do not rename */)
+OpenBUS::Channel *ChannelOwnerModule::createChannel(uint8_t _channelIndex /* this parameter is used in macros, do not rename */)
 {
     return nullptr;
 }
 
 void ChannelOwnerModule::setup()
 {
-    OpenKNX::Module::setup();
+    OpenBUS::Module::setup();
 }
 
 std::string toHexString(const uint8_t* data) 
@@ -68,7 +68,7 @@ void ChannelOwnerModule::createChannels()
         }
         for (uint8_t _channelIndex = 0; _channelIndex < _numberOfChannels; _channelIndex++)
         {
-            OpenKNX::Channel *channel = _pChannels[_channelIndex];
+            OpenBUS::Channel *channel = _pChannels[_channelIndex];
             if (channel != nullptr)
             {
                 logDebugP("Init channel %d", _channelIndex);
@@ -95,15 +95,15 @@ void ChannelOwnerModule::createChannels()
  */
 void ChannelOwnerModule::loop(bool configured)
 {
-    OpenKNX::Module::loop(configured);
+    OpenBUS::Module::loop(configured);
     if (_pChannels != nullptr)
     {
 
         // uint8_t processed = 0;
-        // while (openknx.freeLoopIterate(_numberOfChannels, _currentChannel, processed))
+        // while (openbus.freeLoopIterate(_numberOfChannels, _currentChannel, processed))
         // {
         //     uint8_t _channelIndex = _currentChannel -1;
-        //     OpenKNX::Channel* channel = _pChannels[_channelIndex];
+        //     OpenBUS::Channel* channel = _pChannels[_channelIndex];
         //     if (channel != nullptr)
         //     {
         //         channel->loop(configured);
@@ -112,7 +112,7 @@ void ChannelOwnerModule::loop(bool configured)
 
         for (uint8_t _channelIndex = 0; _channelIndex < _numberOfChannels; _channelIndex++)
         {
-            OpenKNX::Channel *channel = _pChannels[_channelIndex];
+            OpenBUS::Channel *channel = _pChannels[_channelIndex];
             if (channel != nullptr)
             {
                 channel->loop(configured);
@@ -128,7 +128,7 @@ uint16_t ChannelOwnerModule::getNumberOfUsedChannels()
     {
         for (uint8_t _channelIndex = 0; _channelIndex < _numberOfChannels; _channelIndex++)
         {
-            OpenKNX::Channel *channel = _pChannels[_channelIndex];
+            OpenBUS::Channel *channel = _pChannels[_channelIndex];
             if (channel != nullptr)
                 activeChannels++;
         }
@@ -138,31 +138,31 @@ uint16_t ChannelOwnerModule::getNumberOfUsedChannels()
 
 void ChannelOwnerModule::loop()
 {
-    OpenKNX::Module::loop();
+    OpenBUS::Module::loop();
     if (_pChannels != nullptr)
     {
         for (uint8_t _channelIndex = 0; _channelIndex < _numberOfChannels; _channelIndex++)
         {
-            OpenKNX::Channel *channel = _pChannels[_channelIndex];
+            OpenBUS::Channel *channel = _pChannels[_channelIndex];
             if (channel != nullptr)
                 channel->loop();
         }
     }
 }
 
-#ifdef OPENKNX_DUALCORE
+#ifdef OPENBUS_DUALCORE
 /*
  * Called during startup after setup() completed
  * Useful for init interrupts on core1
  */
 void ChannelOwnerModule::ChannelOwnerModule::setup1(bool configured)
 {
-    OpenKNX::Module::setup1(configured);
+    OpenBUS::Module::setup1(configured);
     if (_pChannels != nullptr)
     {
         for (uint8_t _channelIndex = 0; _channelIndex < _numberOfChannels; _channelIndex++)
         {
-            OpenKNX::Channel *channel = _pChannels[_channelIndex];
+            OpenBUS::Channel *channel = _pChannels[_channelIndex];
             if (channel != nullptr)
             {
                 channel->setup1(configured);
@@ -172,12 +172,12 @@ void ChannelOwnerModule::ChannelOwnerModule::setup1(bool configured)
 }
 void ChannelOwnerModule::ChannelOwnerModule::setup1()
 {
-    OpenKNX::Module::setup1();
+    OpenBUS::Module::setup1();
     if (_pChannels != nullptr)
     {
         for (uint8_t _channelIndex = 0; _channelIndex < _numberOfChannels; _channelIndex++)
         {
-            OpenKNX::Channel *channel = _pChannels[_channelIndex];
+            OpenBUS::Channel *channel = _pChannels[_channelIndex];
             if (channel != nullptr)
             {
                 channel->setup1();
@@ -190,12 +190,12 @@ void ChannelOwnerModule::ChannelOwnerModule::setup1()
  */
 void ChannelOwnerModule::loop1(bool configured)
 {
-    OpenKNX::Module::loop1(configured);
+    OpenBUS::Module::loop1(configured);
     if (_pChannels != nullptr)
     {
         for (uint8_t _channelIndex = 0; _channelIndex < _numberOfChannels; _channelIndex++)
         {
-            OpenKNX::Channel *channel = _pChannels[_channelIndex];
+            OpenBUS::Channel *channel = _pChannels[_channelIndex];
             if (channel != nullptr)
             {
                 channel->loop1(configured);
@@ -205,12 +205,12 @@ void ChannelOwnerModule::loop1(bool configured)
 }
 void ChannelOwnerModule::loop1()
 {
-    OpenKNX::Module::loop1();
+    OpenBUS::Module::loop1();
     if (_pChannels != nullptr)
     {
         for (uint8_t _channelIndex = 0; _channelIndex < _numberOfChannels; _channelIndex++)
         {
-            OpenKNX::Channel *channel = _pChannels[_channelIndex];
+            OpenBUS::Channel *channel = _pChannels[_channelIndex];
             if (channel != nullptr)
             {
                 channel->loop1();
@@ -227,12 +227,12 @@ void ChannelOwnerModule::loop1()
  */
 void ChannelOwnerModule::processInputKo(GroupObject &ko)
 {
-    OpenKNX::Module::processInputKo(ko);
+    OpenBUS::Module::processInputKo(ko);
     if (_pChannels != nullptr)
     {
         for (uint8_t _channelIndex = 0; _channelIndex < _numberOfChannels; _channelIndex++)
         {
-            OpenKNX::Channel *channel = _pChannels[_channelIndex];
+            OpenBUS::Channel *channel = _pChannels[_channelIndex];
             if (channel != nullptr)
             {
                 channel->processInputKo(ko);

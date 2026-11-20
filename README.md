@@ -1,6 +1,6 @@
-# OpenKNX Smart Home Bridge
+# OpenBUS Smart Home Bridge
 
-Die OpenKNX Smart Home Bridge erlaubt KNX Geräte über Apple Home und Amazon Alexa zu steuern.
+Die OpenBUS Smart Home Bridge erlaubt KNX Geräte über Apple Home und Amazon Alexa zu steuern.
 
 ## Features
 - Homekit Unterstützung 
@@ -88,4 +88,8 @@ Eine vorkomplierte Firmware ist hier ... zu finden. ZIP Datei herunterladen, ent
 
 ## Anwenderdokumentation
 
-Die Anwenderdokumentation ist [hier](./src/Baggages/Help_de/BRI-Doc.md) zu finden.
+Die Anwenderdokumentation ist [hier](./src/Baggages/Help_de-DE/BRI-Doc.md) zu finden.
+
+---
+
+This repository is derived from the OpenKNX project. Credits to all OpenKNX contributors.

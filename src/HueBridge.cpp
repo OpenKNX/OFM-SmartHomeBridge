@@ -124,8 +124,8 @@ const std::string HueBridge::name()
 void HueBridge::start(SmartHomeBridgeModule *bridge)
 {
     uint8_t mac[6];
-    openknxNetwork.macAddress(mac);
-#ifdef OPENKNX_WEBSERVER
+    openbusNetwork.macAddress(mac);
+#ifdef OPENBUS_WEBSERVER
     auto webServer = bridge->getWebServer();
     if (webServer != nullptr)
     {
@@ -146,7 +146,7 @@ void HueBridge::loop()
     espalexa.loop();
 }
 
-#ifdef OPENKNX_DUALCORE
+#ifdef OPENBUS_DUALCORE
 void HueBridge::loop1()
 {
 }
@@ -161,9 +161,9 @@ void HueBridge::processInputKo(GroupObject& groupObject)
 
 void HueBridge::registerWebPages()
 {
-#ifdef OPENKNX_WEBSERVER
-    openknxNetwork.webserver.addMenuItem("Hue", "/hue", 51);
-    openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_GET, "/hue", [this](OpenKNX::Network::WebRequest&, OpenKNX::Network::WebResponse& res) {
+#ifdef OPENBUS_WEBSERVER
+    openbusNetwork.webserver.addMenuItem("Hue", "/hue", 51);
+    openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/hue", [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
         std::string html;
         getInformation(html);
         res.setLayout(true);

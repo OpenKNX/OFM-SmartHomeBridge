@@ -119,7 +119,7 @@ bool decodeBase64(const std::string& input, std::vector<uint8_t>& output)
     return count == 0;
 }
 
-std::string headerIgnoreCase(const OpenKNX::Network::WebRequest& req, const char* name)
+std::string headerIgnoreCase(const OpenBUS::Network::WebRequest& req, const char* name)
 {
     std::string target(name);
     std::transform(target.begin(), target.end(), target.begin(), [](unsigned char c) {
@@ -300,28 +300,28 @@ void WebVisuBridge::loop()
 
 void WebVisuBridge::registerWebPages()
 {
-#ifdef OPENKNX_WEBSERVER
-    openknxNetwork.webserver.addMenuItem("Ger\xC3\xA4te (Alpha Version)", MENU_URI, 52);
-    openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_GET, MENU_URI,
-                                      [this](OpenKNX::Network::WebRequest&, OpenKNX::Network::WebResponse& res) {
+#ifdef OPENBUS_WEBSERVER
+    openbusNetwork.webserver.addMenuItem("Ger\xC3\xA4te (Alpha Version)", MENU_URI, 52);
+    openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, MENU_URI,
+                                      [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
                                           std::string html = buildPageHtml();
                                           res.setLayout(true);
                                           res.setActiveMenu(MENU_URI);
                                           res.send(html.c_str());
                                       });
 
-    openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_GET, "/devices/image/*",
-                                      [this](OpenKNX::Network::WebRequest& req, OpenKNX::Network::WebResponse& res) {
+    openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/devices/image/*",
+                                      [this](OpenBUS::Network::WebRequest& req, OpenBUS::Network::WebResponse& res) {
                                           handleImageRequest(req, res);
                                       });
-    openknxNetwork.webserver.addRoute(OpenKNX::Network::WEB_GET, "/devices/*",
-                                      [this](OpenKNX::Network::WebRequest& req, OpenKNX::Network::WebResponse& res) {
+    openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/devices/*",
+                                      [this](OpenBUS::Network::WebRequest& req, OpenBUS::Network::WebResponse& res) {
                                           handleDetailRequest(req, res);
                                       });
 
-    openknxNetwork.webserver.addSocket(
+    openbusNetwork.webserver.addSocket(
         SOCKET_URI,
-        [this](int clientId, OpenKNX::Network::WebSocketFrame* frame) {
+        [this](int clientId, OpenBUS::Network::WebSocketFrame* frame) {
             queueCommand(frame->data, frame->length);
         },
         [this](int clientId, bool connected) {
@@ -412,8 +412,8 @@ void WebVisuBridge::processPendingSnapshots()
 
 bool WebVisuBridge::isSocketClientConnected(int clientId) const
 {
-#ifdef OPENKNX_WEBSERVER
-    const auto clients = openknxNetwork.webserver.connectedClientFds(SOCKET_URI);
+#ifdef OPENBUS_WEBSERVER
+    const auto clients = openbusNetwork.webserver.connectedClientFds(SOCKET_URI);
     return std::find(clients.begin(), clients.end(), clientId) != clients.end();
 #else
     (void)clientId;
@@ -1141,7 +1141,7 @@ std::string WebVisuBridge::buildImageUrl(const std::string& imageFile) const
 
 void WebVisuBridge::sendSnapshotToClient(int clientId)
 {
-#ifdef OPENKNX_WEBSERVER
+#ifdef OPENBUS_WEBSERVER
     if (!isSocketClientConnected(clientId))
     {
         logDebug("WebVisu", "snapshot skip disconnected client=%d", clientId);
@@ -1158,7 +1158,7 @@ void WebVisuBridge::sendSnapshotToClient(int clientId)
     // DEBUG: Log Speicherverbrauch zu Beginn
     logDebug("WebVisu", "snapshot heap at start: %u", (unsigned)esp_get_free_heap_size());
 
-    if (!openknxNetwork.webserver.sendToClient(SOCKET_URI, clientId, "{\"type\":\"snapshotBegin\"}", strlen("{\"type\":\"snapshotBegin\"}")))
+    if (!openbusNetwork.webserver.sendToClient(SOCKET_URI, clientId, "{\"type\":\"snapshotBegin\"}", strlen("{\"type\":\"snapshotBegin\"}")))
     {
         logError("WebVisu", "snapshot abort client=%d stage=snapshotBegin", clientId);
         return;
@@ -1190,7 +1190,7 @@ void WebVisuBridge::sendSnapshotToClient(int clientId)
             message += "}";
             // DEBUG: Log Größe der Nachricht und Heap
             logDebug("WebVisu", "snapshotDevice channel=%u size=%u heap=%u", (unsigned)(idx + 1), (unsigned)message.size(), (unsigned)esp_get_free_heap_size());
-            if (!openknxNetwork.webserver.sendToClient(SOCKET_URI, clientId, message.c_str(), message.size()))
+            if (!openbusNetwork.webserver.sendToClient(SOCKET_URI, clientId, message.c_str(), message.size()))
             {
                 logError("WebVisu", "snapshot abort client=%d stage=snapshotDevice channel=%u sent=%u",
                          clientId, (unsigned)(idx + 1), (unsigned)sentDevices);
@@ -1201,7 +1201,7 @@ void WebVisuBridge::sendSnapshotToClient(int clientId)
         }
     }
 
-    if (!openknxNetwork.webserver.sendToClient(SOCKET_URI, clientId, "{\"type\":\"snapshotEnd\"}", strlen("{\"type\":\"snapshotEnd\"}")))
+    if (!openbusNetwork.webserver.sendToClient(SOCKET_URI, clientId, "{\"type\":\"snapshotEnd\"}", strlen("{\"type\":\"snapshotEnd\"}")))
     {
         logError("WebVisu", "snapshot abort client=%d stage=snapshotEnd sent=%u", clientId, (unsigned)sentDevices);
         return;
@@ -1215,9 +1215,9 @@ void WebVisuBridge::sendSnapshotToClient(int clientId)
 
 void WebVisuBridge::broadcastUpdate(const std::string& deviceJson)
 {
-#ifdef OPENKNX_WEBSERVER
+#ifdef OPENBUS_WEBSERVER
     std::string update = std::string("{\"type\":\"update\",\"device\":") + deviceJson + "}";
-    openknxNetwork.webserver.sendWebsocketMessage(SOCKET_URI, update.c_str());
+    openbusNetwork.webserver.sendWebsocketMessage(SOCKET_URI, update.c_str());
 #endif
 }
 
@@ -1281,8 +1281,8 @@ WebVisuWidgetBase* WebVisuBridge::webVisuWidget(uint8_t channelIndex) const
     return _webVisuWidgets[channelIndex];
 }
 
-void WebVisuBridge::handleDetailRequest(const OpenKNX::Network::WebRequest& req,
-                                        OpenKNX::Network::WebResponse& res) const
+void WebVisuBridge::handleDetailRequest(const OpenBUS::Network::WebRequest& req,
+                                        OpenBUS::Network::WebResponse& res) const
 {
     if (req.getUri() == "/devices/")
     {
@@ -1319,8 +1319,8 @@ void WebVisuBridge::handleDetailRequest(const OpenKNX::Network::WebRequest& req,
     res.send(html.c_str());
 }
 
-void WebVisuBridge::handleImageRequest(const OpenKNX::Network::WebRequest& req,
-                                       OpenKNX::Network::WebResponse& res) const
+void WebVisuBridge::handleImageRequest(const OpenBUS::Network::WebRequest& req,
+                                       OpenBUS::Network::WebResponse& res) const
 {
     const std::string uri = req.getUri();
     const std::string prefix = "/devices/image/";
