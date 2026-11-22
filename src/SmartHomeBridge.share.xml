@@ -253,7 +253,7 @@
               <ParameterType Id="%AID%_PT-BRIThermostatKoMode" Name="BRIThermostatKoMode">
                 <TypeRestriction Base="Value" SizeInBit="1" UIHint="DropDown">
                   <Enumeration Value="0" Id="%ENID%" Text="Einschaltobjekt (1 bei EIN)" />
-                  <Enumeration Value="1" Id="%ENID%" Text="Sperrobbject (0 bei EIN)"         />
+                  <Enumeration Value="1" Id="%ENID%" Text="Sperrobjekt (0 bei EIN)"         />
                 </TypeRestriction>
               </ParameterType>
                <ParameterType Id="%AID%_PT-BRIThermostatKoModeFeedback" Name="BRIThermostatKoModeFeedback">
@@ -307,7 +307,7 @@
 
               <ParameterType Id="%AID%_PT-BRIIconState" Name="BRIIconState">
                 <TypeRestriction Base="Value" SizeInBit="2">
-                  <Enumeration Value="0" Id="%ENID%" Text="Keine Einfärbung (orignale Bild Farbe)"       />
+                  <Enumeration Value="0" Id="%ENID%" Text="Keine Einfärbung (originale Bildfarbe)"       />
                   <Enumeration Value="1" Id="%ENID%" Text="Als AUS darstellen"     />
                   <Enumeration Value="2" Id="%ENID%" Text="Als EIN darstellen "    />
                 </TypeRestriction>
@@ -440,9 +440,8 @@
 
               <ParameterType Id="%AID%_PT-BRILockDisplay" Name="BRILockDisplay">
                 <TypeRestriction Base="Value" SizeInBit="2">
-                  <Enumeration Value="0" Id="%ENID%" Text="Verriegelt / Entriegelt"  />
-                  <Enumeration Value="1" Id="%ENID%" Text="Versperrt / Entsperrt"  />
-                  <Enumeration Value="2" Id="%ENID%" Text="Zu / Offen"  />
+                  <Enumeration Value="0" Id="%ENID%" Text="Verriegelt/Entriegelt"  />
+                  <Enumeration Value="2" Id="%ENID%" Text="Zu/Offen"  />
                 </TypeRestriction>
               </ParameterType>
 
@@ -561,7 +560,7 @@
                     <ParameterSeparator Id="%AID%_PS-nnn" Text="" UIHint="HorizontalRuler" />
                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Homekit" UIHint="Headline" />
                     <ParameterRefRef IndentLevel="1" RefId="%AID%_UP-%T%000005_R-%T%00000501" HelpContext="%DOC%" /> <!-- Pairing Code -->
-                    <ParameterSeparator Id="%AID%_PS-nnn" Text="Hinweis: Apple lässt beim Koppeln einfache Codes (z.B. nur Einser) nicht zu. Das kann durch ETS nicht geprüft werden. Es wird daher empfohlen den Standard-Wert 46637726 zu verwenden." UIHint="Information" />
+                    <ParameterSeparator Id="%AID%_PS-nnn" Text="Hinweis: Apple lässt beim Koppeln einfache Codes (z.B. nur Einser) nicht zu. Das kann durch ETS nicht geprüft werden. Es wird daher empfohlen den Standardwert 46637726 zu verwenden." UIHint="Information" />
                   </when>
                 </choose> 
 
