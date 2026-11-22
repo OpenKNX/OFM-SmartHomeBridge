@@ -1,4 +1,4 @@
 ﻿### Schloss
 
-Dieser Gerätetype wird für ein elektrisches Schloss verwendet. Zusätzlick gibt es eine Eingang für einen verklemmt Status
+Dieser Gerätetyp wird für ein elektrisches Schloss verwendet. Zusätzlich gibt es einen Eingang für den Status „Klemmt“.
 

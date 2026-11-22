@@ -1,4 +1,4 @@
 ﻿### Gerätetypen
 
-Diese Einsellung legt fest, welche Gerätetype verwendet wird.
+Diese Einstellung legt fest, welcher Gerätetyp verwendet wird.
 

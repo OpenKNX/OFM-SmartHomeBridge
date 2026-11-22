@@ -1,0 +1,3067 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file original="SmartHomeBridge.ChannelLimitWarning.parts.xml" datatype="xml" source-language="de-DE" target-language="en-US" tool-id="OpenBUS-Producer">
+    <header>
+      <tool tool-id="OpenBUS-Producer" tool-name="OpenBUS-Producer" />
+      <note>Translation file of OpenBUS-Producer (command 'translations'). Translate the text of each &lt;source&gt; into &lt;target&gt; and set state="translated". Keep placeholders literally: %...% (e.g. %C% channel number, %Z% channel letter, configuration values) and dynamic text references {{0}} / {{0:default text}} (translate only the default text after the colon). Units in file 'obsolete' are not used anymore, they are kept for reference.</note>
+    </header>
+    <body>
+      <trans-unit id="t4c2e98643d">
+        <source>Die HUE Emulation wird instabil wenn mehr als 30 Geräte verwendet werden. Es können mehr Geräte definiert werden, jedoch sollten nur 30 davon für HUE verwendet werden.</source>
+        <target state="translated">The HUE emulation becomes unstable if more than 30 devices are used. More devices can be defined, but only 30 of them should be used for HUE.</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.ChannelLimitWarning.parts.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t416be3decc">
+        <source>ACHTUNG: Die HomeKit Verbindung kann instabil werden wenn mehr als 60 Geräte verwendet werden. Daher wird mit der nächsten Version der SmartHomeBridge die Kanalanzahl auf 60 begrenzt.</source>
+        <target state="translated">ATTENTION: The HomeKit connection can become unstable with more than 60 devices. Therefore, the number of channels will be limited to 60 in the next version of the SmartHomeBridge.</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.ChannelLimitWarning.parts.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="SmartHomeBridge.HueNotSupported.parts.xml" datatype="xml" source-language="de-DE" target-language="en-US" tool-id="OpenBUS-Producer">
+    <header>
+      <tool tool-id="OpenBUS-Producer" tool-name="OpenBUS-Producer" />
+    </header>
+    <body>
+      <trans-unit id="t7a04be9c68">
+        <source>Hinweis: Dieses Gerät wird von der Hue Emulation nicht unterstützt</source>
+        <target state="translated">Note: This device is not supported by the Hue emulation</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.HueNotSupported.parts.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t1461a18853">
+        <source>Fehler: Dieses Gerät wird von der Hue Emulation nicht unterstützt</source>
+        <target state="translated">Error: This device is not supported by the Hue emulation</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.HueNotSupported.parts.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="SmartHomeBridge.HueSimulation.parts.xml" datatype="xml" source-language="de-DE" target-language="en-US" tool-id="OpenBUS-Producer">
+    <header>
+      <tool tool-id="OpenBUS-Producer" tool-name="OpenBUS-Producer" />
+    </header>
+    <body>
+      <trans-unit id="t87d67053a7">
+        <source>Hinweis: Dieses Gerät wird von der Hue Emulation nicht unterstützt, kann aber als Lampe simuliert werden</source>
+        <target state="translated">Note: This device is not supported by the Hue emulation, but can be simulated as a lamp</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.HueSimulation.parts.xml: ParameterBlock/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="SmartHomeBridge.share.xml" datatype="xml" source-language="de-DE" target-language="en-US" tool-id="OpenBUS-Producer">
+    <header>
+      <tool tool-id="OpenBUS-Producer" tool-name="OpenBUS-Producer" />
+    </header>
+    <body>
+      <trans-unit id="t75e088787c">
+        <source>Smart Home Bridge</source>
+        <target state="translated">Smart Home Bridge</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: op:config[%BRI_TabName%]</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tcb813e15aa">
+        <source>64x64 Pixel</source>
+        <target state="translated">64x64 pixels</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: op:config[%BRI_IconSize%]</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4a7de0fa2d">
+        <source>Touch Display Einstellungen</source>
+        <target state="translated">Touch display settings</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: op:config[%BRI_DisplaySettingsTitle%]</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8cb2b5cac5">
+        <source>Deaktiviert</source>
+        <target state="translated">Disabled</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td0022e88bf">
+        <source>Ein-/Ausschaltbares Gerät</source>
+        <target state="translated">On/off device</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=10]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=10]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbaff715387">
+        <source>Steckdose</source>
+        <target state="translated">Outlet</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=11]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=11]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tab26502a73">
+        <source>Lampe</source>
+        <target state="translated">Lamp</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=20]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=20]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8f8d751150">
+        <source>Jalousie</source>
+        <target state="translated">Blinds</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=30]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=30]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb74794a984">
+        <source>Rollladen</source>
+        <target state="translated">Roller Shutter</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=31]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=31]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t077a92c304">
+        <source>Markise</source>
+        <target state="translated">Awning</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=32]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=32]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdc5ba5ed91">
+        <source>Thermostat</source>
+        <target state="translated">Thermostat</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=50]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=50]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t6182122863">
+        <source>Anzeige</source>
+        <target state="translated">Display</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=60]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=60]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t25f8c55de8">
+        <source>Alarm</source>
+        <target state="translated">Alarm</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=70]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=70]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td56dd25f5d">
+        <source>Lüfter</source>
+        <target state="translated">Fan</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=80]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=80]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta35dca468a">
+        <source>Fenster</source>
+        <target state="translated">Window</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=90]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=90]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tddf8cfa6ec">
+        <source>Tür</source>
+        <target state="translated">Door</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=91]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=91]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta2b64791ef">
+        <source>Garagentor</source>
+        <target state="translated">Garage Door</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=92]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=92]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9e33152340">
+        <source>Schloss</source>
+        <target state="translated">Lock</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=12]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=12]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Lock]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tcc3f79ec4e">
+        <source>Szene</source>
+        <target state="translated">Scene</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceTypeSmartHomeBridge]/TypeRestriction/Enumeration[=40]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=40]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Scene]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf9c6bcc174">
+        <source>Mediensteuerung</source>
+        <target state="translated">Media control</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDeviceType]/TypeRestriction/Enumeration[=41]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t70bb813787">
+        <source>Nein</source>
+        <target state="translated">No</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIAlarmInvert]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowMotor]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowObstructionDetection]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowUseStop]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIFanAutomatic]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIHueEmulation]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBUseSwitchKO]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIMediaTextInput]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t283c735c89">
+        <source>Ja</source>
+        <target state="translated">Yes</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIAlarmInvert]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowMotor]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowObstructionDetection]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowUseStop]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIFanAutomatic]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIHueEmulation]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBUseSwitchKO]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIMediaTextInput]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2ebbd8ad63">
+        <source>Ein / Aus</source>
+        <target state="translated">On / Off</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightType]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t492f0442af">
+        <source>Dimmer</source>
+        <target state="translated">Dimmer</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightType]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t1fc9a6ec83">
+        <source>Farbe (RGB)</source>
+        <target state="translated">Color (RGB)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightType]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t99ffbd1243">
+        <source>Letzte Helligkeit</source>
+        <target state="translated">Last brightness</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightSwitchOnBehavior]/TypeRestriction/Enumeration[=201]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tecf42e74f9">
+        <source>Letzte Helligkeit kleiner 100%</source>
+        <target state="translated">Last brightness below 100%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightSwitchOn2Behavior]/TypeRestriction/Enumeration[=200]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightSwitchOnBehavior]/TypeRestriction/Enumeration[=200]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf054b12e1a">
+        <source>Benutzerdefiniert</source>
+        <target state="translated">User-Defined</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightSwitchOn2Behavior]/TypeRestriction/Enumeration[=255]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightSwitchOnBehavior]/TypeRestriction/Enumeration[=255]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LightSwitchOn2Custom]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LightSwitchOnCustom]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td2887c8079">
+        <source>Ein Senden</source>
+        <target state="translated">Send on</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=200]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5b45bdd9b9">
+        <source>Letzte Farbe</source>
+        <target state="translated">Last color</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=201]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tfb9c6c7872">
+        <source>Letzte Farbe, ungleich weiß</source>
+        <target state="translated">Last color, not white</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOn2Behavior]/TypeRestriction/Enumeration[=202]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=202]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tfb938e0288">
+        <source>Weiß</source>
+        <target state="translated">White</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOn2Behavior]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tec4616f898">
+        <source>Dunkel</source>
+        <target state="translated">Dark</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOn2Behavior]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tab9513c764">
+        <source>Rot</source>
+        <target state="translated">Red</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOn2Behavior]/TypeRestriction/Enumeration[=2]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc348636227">
+        <source>Grün</source>
+        <target state="translated">Green</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOn2Behavior]/TypeRestriction/Enumeration[=3]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=3]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc2ca4aa6bb">
+        <source>Blau</source>
+        <target state="translated">Blue</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOn2Behavior]/TypeRestriction/Enumeration[=4]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=4]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9642c76035">
+        <source>Gelb</source>
+        <target state="translated">Yellow</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOn2Behavior]/TypeRestriction/Enumeration[=5]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=5]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tff6912e2f0">
+        <source>Magenta</source>
+        <target state="translated">Magenta</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOn2Behavior]/TypeRestriction/Enumeration[=6]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=6]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8e1fe2d505">
+        <source>Cyan</source>
+        <target state="translated">Cyan</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOn2Behavior]/TypeRestriction/Enumeration[=7]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILightRGBSwitchOnBehavior]/TypeRestriction/Enumeration[=7]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tfb35503c31">
+        <source>Verriegeln=0 / Entriegeln=1</source>
+        <target state="translated">Lock=0 / Unlock=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockLock]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5f5e9c9c2d">
+        <source>Entriegeln=0 / Verriegeln=1</source>
+        <target state="translated">Unlock=0 / Lock=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockLock]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t7012f972ca">
+        <source>Verriegelt=0 / Entriegelt=1</source>
+        <target state="translated">Locked=0 / Unlocked=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockLocking]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdbdaf89646">
+        <source>Entriegelt=0 / Verriegelt=1</source>
+        <target state="translated">Unlocked=0 / Locked=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockLocking]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t79ac3a81ef">
+        <source>Nicht verwenden</source>
+        <target state="translated">Do not use</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIBlindsUpDownHandling]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIBlindsUseStop]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowUpDownHandling]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t23d826b21f">
+        <source>Ab senden bei 100% Befehl</source>
+        <target state="translated">Send down on 100% command</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIBlindsUpDownHandling]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t750be16539">
+        <source>Auf senden bei 0% Befehl</source>
+        <target state="translated">Send up on 0% command</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIBlindsUpDownHandling]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t91ab6ddcc9">
+        <source>Auf senden bei 0% / Ab senden bei 100%</source>
+        <target state="translated">Send up on 0% / send down on 100%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIBlindsUpDownHandling]/TypeRestriction/Enumeration[=3]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t33b9ee703a">
+        <source>Stopp senden bei 0% oder 100% während Fahrt</source>
+        <target state="translated">Send stop at 0% or 100% while moving</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIBlindsUseStop]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5654228e2c">
+        <source>nicht ändern</source>
+        <target state="translated">do not change</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRISlatHandling]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="te8f6d334bc">
+        <source>100% (schließen) wenn Fahrt von 0% Höhe startet</source>
+        <target state="translated">100% (close) when move starts from 0% height</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRISlatHandling]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t02d29ac8b3">
+        <source>100% (schließen) bei Fahrt nach unten, 0% (öffnen) bei Fahrt nach oben</source>
+        <target state="translated">100% (close) when moving down; 0% (open) when moving up</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRISlatHandling]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc277d0e1f2">
+        <source>Celsius</source>
+        <target state="translated">Celsius</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatTemperaturUnitType]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdb748435cf">
+        <source>Fahrenheit</source>
+        <target state="translated">Fahrenheit</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatTemperaturUnitType]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0349e9210a">
+        <source>Einschalt- oder Sperrobjekt (DPT 1.*)</source>
+        <target state="translated">Switch-on or lock object (DPT 1.*)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatKoType]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta3e898cdc9">
+        <source>HVAC Kontrollmodus (DPT 20.105)</source>
+        <target state="translated">HVAC control mode (DPT 20.105)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatKoType]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t03a6cd0ea3">
+        <source>Heizen, Kühlen, Automatik</source>
+        <target state="translated">Heating, cooling, automatic</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatMode]/TypeRestriction/Enumeration[=7]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t23d3936f0c">
+        <source>Heizen, Kühlen (Manuelle Auswahl)</source>
+        <target state="translated">Heating, cooling (manual selection)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatMode]/TypeRestriction/Enumeration[=3]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdcf06e2439">
+        <source>Heizen</source>
+        <target state="translated">Heating</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatMode]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb2ac5642de">
+        <source>Kühlen</source>
+        <target state="translated">Cooling</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatMode]/TypeRestriction/Enumeration[=2]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t07c3c69d9e">
+        <source>Einschaltobjekt (1 bei EIN)</source>
+        <target state="translated">Switch-on object (1 when ON)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatKoMode]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t47441e07bf">
+        <source>Sperrobjekt (0 bei EIN)</source>
+        <target state="translated">Lock object (0 when ON)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatKoMode]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t977bc2caff">
+        <source>Ein Rückmeldung</source>
+        <target state="translated">On feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatKoModeFeedback]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0c78ac87a3">
+        <source>Sperren Aktiv</source>
+        <target state="translated">Lock active</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatKoModeFeedback]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9d40498a1b">
+        <source>1 Bit Aktiv</source>
+        <target state="translated">1-bit active</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThemostateActiveFeedbackKoType]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t006c7244c1">
+        <source>1 Byte Stellwert (%)</source>
+        <target state="translated">1-byte control value (%)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThemostateActiveFeedbackKoType]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t89d6083989">
+        <source>Keine (Intern errechnen)</source>
+        <target state="translated">None (calculate internally)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThemostateActiveFeedbackKoType]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t718660359a">
+        <source>Temperatur</source>
+        <target state="translated">Temperature</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayTypeSmartHomeBridge]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayType]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2d5a4315c6">
+        <source>Luftfeuchtigkeit</source>
+        <target state="translated">Humidity</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayTypeSmartHomeBridge]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayType]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb2a967edf1">
+        <source>Helligkeit</source>
+        <target state="translated">Brightness</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayTypeSmartHomeBridge]/TypeRestriction/Enumeration[=2]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayType]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tcd728fcf7b">
+        <source>Regenprognose</source>
+        <target state="translated">Rain forecast</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayType]/TypeRestriction/Enumeration[=3]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdd18c0be14">
+        <source>Schneeprognose</source>
+        <target state="translated">Snow forecast</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayType]/TypeRestriction/Enumeration[=4]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t142b5758f3">
+        <source>Wind</source>
+        <target state="translated">Wind</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayType]/TypeRestriction/Enumeration[=5]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t25b4ac6cb8">
+        <source>Prozent</source>
+        <target state="translated">Percent</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayType]/TypeRestriction/Enumeration[=6]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowUsePercent]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tac0b81e374">
+        <source>Individuell</source>
+        <target state="translated">Custom</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayType]/TypeRestriction/Enumeration[=8]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc3328c39b0">
+        <source>Text</source>
+        <target state="translated">Text</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayType]/TypeRestriction/Enumeration[=9]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0f7a7180d3">
+        <source>Keine Einfärbung (originale Bildfarbe)</source>
+        <target state="translated">No tinting (original image color)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIIconState]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2a2ef6b01a">
+        <source>Als AUS darstellen</source>
+        <target state="translated">Show as OFF</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIIconState]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4f705af618" xml:space="preserve">
+        <source>Als EIN darstellen </source>
+        <target state="translated">Show as ON </target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIIconState]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb237220238">
+        <source>DPT 1.xxx (Schalten)</source>
+        <target state="translated">DPT 1.xxx (switch)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayInput]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t101aa3c2e6">
+        <source>DPT 5.xxx (1-Byte-Wert)</source>
+        <target state="translated">DPT 5.xxx (1-byte value)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayInput]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t55d971ef9d">
+        <source>DPT 5.001 (Prozentwert)</source>
+        <target state="translated">DPT 5.001 (percent value)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayInput]/TypeRestriction/Enumeration[=3]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb497ac7b15">
+        <source>DPT 6.xxx (1-Byte-Wert-Vorzeichen)</source>
+        <target state="translated">DPT 6.xxx (1-byte signed value)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayInput]/TypeRestriction/Enumeration[=4]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t66982ad018">
+        <source>DPT 7.xxx (2-Byte-Wert)</source>
+        <target state="translated">DPT 7.xxx (2-byte value)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayInput]/TypeRestriction/Enumeration[=5]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t1a4dc11e03">
+        <source>DPT 8.xxx (2-Byte-Wert-Vorzeichen)</source>
+        <target state="translated">DPT 8.xxx (2-byte signed value)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayInput]/TypeRestriction/Enumeration[=6]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ted7a53c782">
+        <source>DPT 9.xxx (2-Byte-Fließkomma)</source>
+        <target state="translated">DPT 9.xxx (2-byte float)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayInput]/TypeRestriction/Enumeration[=7]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tec5cd5d83d">
+        <source>DPT 12.xxx (4-Byte-Wert)</source>
+        <target state="translated">DPT 12.xxx (4-byte value)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayInput]/TypeRestriction/Enumeration[=13]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t1b5240cd73">
+        <source>DPT 13.xxx (4-Byte-Wert-Vorzeichen)</source>
+        <target state="translated">DPT 13.xxx (4-byte signed value)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayInput]/TypeRestriction/Enumeration[=14]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="te54dfcaf0c">
+        <source>DPT 14.xxx (4-Byte-Fließkomma)</source>
+        <target state="translated">DPT 14.xxx (4-byte float)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDisplayInput]/TypeRestriction/Enumeration[=15]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta92b9bcb16">
+        <source>Kontakt</source>
+        <target state="translated">Contact</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIAlarmType]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t788f6de1d8">
+        <source>Bewegungsmelder</source>
+        <target state="translated">Motion detector</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIAlarmType]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t73d5a2dd84">
+        <source>Präsenzmelder</source>
+        <target state="translated">Presence detector</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIAlarmType]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0f660a0775">
+        <source>Leckmelder</source>
+        <target state="translated">Leak detector</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIAlarmType]/TypeRestriction/Enumeration[=3]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t977920d206">
+        <source>Rauchmelder</source>
+        <target state="translated">Smoke detector</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIAlarmType]/TypeRestriction/Enumeration[=4]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t3639bf49c9">
+        <source>Kohlendioxidmelder (CO2)</source>
+        <target state="translated">Carbon dioxide detector (CO2)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIAlarmType]/TypeRestriction/Enumeration[=5]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5f69f5e147">
+        <source>Kohlenmonoxidmelder (CO)</source>
+        <target state="translated">Carbon monoxide detector (CO)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIAlarmType]/TypeRestriction/Enumeration[=6]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2e1c0b9ed8">
+        <source>1 Bit Automatik (Automatik = EIN)</source>
+        <target state="translated">1-bit automatic (automatic = ON)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIFanKoAutomaticFeedback]/TypeRestriction/Enumeration[=0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIFanKoAutomatic]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t3c82a6cf1c">
+        <source>1 Bit Handbetrieb (Automatik = AUS)</source>
+        <target state="translated">1-bit manual mode (automatic = OFF)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIFanKoAutomaticFeedback]/TypeRestriction/Enumeration[=1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIFanKoAutomatic]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2b5a93b507">
+        <source>Absolute Position</source>
+        <target state="translated">Absolute position</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowFeedbackType]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t1995484906">
+        <source>Geöffnet</source>
+        <target state="translated">Open</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowFeedbackType]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t91703e9a95">
+        <source>Geschlossen</source>
+        <target state="translated">Closed</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowFeedbackType]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2e71a7ea67">
+        <source>Öffnen/Schließen</source>
+        <target state="translated">Open/close</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowUsePercent]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0ad8d73275">
+        <source>Öffnen und Schließen</source>
+        <target state="translated">Open and close</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowUpDownHandling]/TypeRestriction/Enumeration[=3]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb07b3dc196">
+        <source>Nur öffnen senden</source>
+        <target state="translated">Send open only</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowUpDownHandling]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5d1ade663b">
+        <source>Nur schließen senden</source>
+        <target state="translated">Send close only</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowUpDownHandling]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tefe33f4e41">
+        <source>Nach links</source>
+        <target state="translated">To the left</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowOpenDirection]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf1dfa89229">
+        <source>Nach rechts</source>
+        <target state="translated">To the right</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowOpenDirection]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t13521b2404">
+        <source>Mittig auseinander links/rechts</source>
+        <target state="translated">Opens from center, left/right</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowOpenDirection]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8f26ce2a6f">
+        <source>Nach oben</source>
+        <target state="translated">Upward</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowOpenDirection]/TypeRestriction/Enumeration[=3]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t006cca9235">
+        <source>Nach unten</source>
+        <target state="translated">Downward</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowOpenDirection]/TypeRestriction/Enumeration[=4]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tba0142402b">
+        <source>Mittig auseinander oben/unten</source>
+        <target state="translated">Opens from center, up/down</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIDoorWindowOpenDirection]/TypeRestriction/Enumeration[=5]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t379e75c850">
+        <source>links</source>
+        <target state="translated">left</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockDirection]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t73d6715126">
+        <source>rechts</source>
+        <target state="translated">right</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockDirection]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t52fea5fd2c">
+        <source>Verriegelt/Entriegelt</source>
+        <target state="translated">Locked/Unlocked</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockDisplay]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t20b7276120">
+        <source>Zu/Offen</source>
+        <target state="translated">Closed/Open</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockDisplay]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t52130a5fd5">
+        <source>Apple HomeKit</source>
+        <target state="translated">Apple HomeKit</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[HomeKitEnabled]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta325c31961">
+        <source>Hue Emulation (Nur für Alexa)</source>
+        <target state="translated">Hue Emulation (Alexa Only)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[HueEnabled]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb60a97dbba">
+        <source>Verfügbare Geräte</source>
+        <target state="translated">Available Devices</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[VisibleChannels]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc02bb0980e" xml:space="preserve">
+        <source> von %N%</source>
+        <target state="translated"> of %N%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[VisibleChannels]@SuffixText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t709a23220f">
+        <source>Name</source>
+        <target state="translated">Name</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[BridgeName]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DeviceName]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t839381f607">
+        <source>Kopplungscode</source>
+        <target state="translated">Pairing Code</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[PairingCode]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t211be68084">
+        <source>AddNotAllowed</source>
+        <target state="translated">AddNotAllowed</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[AddNotAllowed]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf84166ef07">
+        <source>HomeKitSupported</source>
+        <target state="translated">HomeKitSupported</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[HomeKitSupport]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tae8174b537">
+        <source>HueSupported</source>
+        <target state="translated">HueSupported</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[HueSupport]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="te080d4a227">
+        <source>BrigdeSettings</source>
+        <target state="translated">BrigdeSettings</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[BrigdeSettings]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2ec92fef18">
+        <source>DisplaySettings</source>
+        <target state="translated">DisplaySettings</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Parameter[DisplaySettings]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t21a7b4ecae">
+        <source>Allgemein</source>
+        <target state="translated">General</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterBlock[General]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8f6b834987">
+        <source>Version: %ModuleVersion%</source>
+        <target state="translated">Version: %ModuleVersion%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterBlock[General]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t513d344448">
+        <source>Basiseinstellungen</source>
+        <target state="translated">Basic Settings</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterBlock[General]/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbbdb869c37">
+        <source>Homekit</source>
+        <target state="translated">HomeKit</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterBlock[General]/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbda60ad12e">
+        <source>Hinweis: Apple lässt beim Koppeln einfache Codes (z.B. nur Einser) nicht zu. Das kann durch ETS nicht geprüft werden. Es wird daher empfohlen den Standardwert 46637726 zu verwenden.</source>
+        <target state="translated">Note: When pairing, Apple does not allow simple codes (e.g., all ones). ETS cannot check this. It is therefore recommended to use the default value 46637726.</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterBlock[General]/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t06c23059b3">
+        <source>Kanalauswahl</source>
+        <target state="translated">Channel Selection</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterBlock[BRIAdditionalChannels]/ParameterSeparator@Text</context>
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterBlock[General]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta828faee5f">
+        <source>(mehr)</source>
+        <target state="translated">(More)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterBlock[BRIAdditionalChannels]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t05925d3a48">
+        <source>Hinzufügen von 'Deaktiviert' nicht möglich. Es muss zuerst eine Auswahl getroffen werden.</source>
+        <target state="translated">Adding 'Disabled' is not possible. A selection must be made first.</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterBlock[BRIAdditionalChannels]/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf0d37b9d26">
+        <source>Hinzufügen</source>
+        <target state="translated">Add</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: Button[%AID%_B-%TT%00200]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t78642d568c">
+        <source>OpenBUS Smart Home Bridge</source>
+        <target state="translated">OpenBUS Smart Home Bridge</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="SmartHomeBridge.templ.xml" datatype="xml" source-language="de-DE" target-language="en-US" tool-id="OpenBUS-Producer">
+    <header>
+      <tool tool-id="OpenBUS-Producer" tool-name="OpenBUS-Producer" />
+    </header>
+    <body>
+      <trans-unit id="tedcaf9aaa2">
+        <source>Typ</source>
+        <target state="translated">Type</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%AlarmType]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DeviceType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t382d318d03" xml:space="preserve">
+        <source>Gerät deaktivieren
+(Konfiguration bleibt erhalten)</source>
+        <target state="translated">Disable Device
+(Configuration Is Retained)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DisableChannel]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5e76989ecc">
+        <source>Benutzerdefiniertes Bild</source>
+        <target state="translated">User-Defined Image</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%Icon]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2fab512465">
+        <source>Anzeigemodus und Statuseinfärbung</source>
+        <target state="translated">Display Mode and Status Tinting</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DisplayIconState1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DisplayIconState2]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DisplayIconState3]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%IconCol0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%IconCol100]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%IconCol50]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tebfb020ee8">
+        <source>Bilddatei</source>
+        <target state="translated">Image File</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%Icon0]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%Icon100]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%Icon50]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tddaa6175e8">
+        <source>.png (%BRI_IconSize%)</source>
+        <target state="translated">.png (%BRI_IconSize%)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%Icon0]@SuffixText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%Icon100]@SuffixText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%Icon50]@SuffixText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5fd017b30b">
+        <source>Gerät in Hue verwenden</source>
+        <target state="translated">Use Device in Hue</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%SwitchHueEmulation]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t57c9d667b9">
+        <source>In HUE als Lampe darstellen</source>
+        <target state="translated">Show as Lamp in HUE</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%FanHueEmulation]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LockHueEmulation]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%SceneHueEmulation]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t26433bd52a">
+        <source>Objekt 'Sperren'</source>
+        <target state="translated">'Lock' Object</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LockLocking]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9afdc0848a">
+        <source>Objekt 'Verriegelt Rückmeldung'</source>
+        <target state="translated">'Locked Feedback' Object</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LockLocked]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t267b1183b4">
+        <source>Objekte für 'Entriegeln' / 'Verriegeln' Aktorrückmeldung</source>
+        <target state="translated">Objects for 'Unlock' / 'Lock' Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LockOperation]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4fd58f8209">
+        <source>Drehrichtung zum Verriegeln</source>
+        <target state="translated">Rotation Direction for Locking</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LockDirection]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tca007e8926">
+        <source>Verriegelt/Entriegelt anzeigen als</source>
+        <target state="translated">Show Locked/Unlocked As</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LockDisplay]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t24a76d1639">
+        <source>Lampe in Hue verwenden</source>
+        <target state="translated">Use Lamp in Hue</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LightHueEmulation]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t196ef613c2">
+        <source>KO für Schalten verwenden</source>
+        <target state="translated">Use GO for Switching</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LightRGBUseSwitchKO]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t1f6b177b0a">
+        <source>Lampenart</source>
+        <target state="translated">Lamp Type</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LightType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdc71823b7d">
+        <source>Bei EIN Befehl</source>
+        <target state="translated">On ON Command</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LightRGBSwitchOnBehavior]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LightSwitchOnBehavior]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0663338921">
+        <source>Bei EIN wenn aktuelle Helligkeit &gt; 0%</source>
+        <target state="translated">On ON If Current Brightness &gt; 0%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LightRGBSwitchOn2Behavior]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LightSwitchOn2Behavior]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t879bfe1fff">
+        <source>In HUE als dimmbare Lampe darstellen</source>
+        <target state="translated">Show as Dimmable Lamp in HUE</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DoorHueEmulation]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%JalousieHueEmulation]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%MediaHueEmulation]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2195ba2f51">
+        <source>Stopp Objekt verwenden</source>
+        <target state="translated">Use Stop Object</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%JalousieUseStop]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta6602f31a3">
+        <source>Auf/Ab Objekt verwenden</source>
+        <target state="translated">Use Up/Down Object</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%JalousieUpDownHandling]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t54f428d7d5">
+        <source>Lamellenposition bei Fahrt</source>
+        <target state="translated">Slat Position When Moving</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%SlatHandling]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5bd29b7aac">
+        <source>Szenen Lernfunktion</source>
+        <target state="translated">Scene Learn Function</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%SceneLearn]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4459461528">
+        <source>Szenen Nummer</source>
+        <target state="translated">Scene Number</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%SceneNumber]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5afeb6e24d">
+        <source>Objekt für Mediatitel</source>
+        <target state="translated">Object for Media Title</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%MediaTextInput]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta759a4a5a6">
+        <source>Einheit</source>
+        <target state="translated">Unit</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DisplayUnit]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatTemperaturUnitType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta5bcb69ef4">
+        <source>Steuer-Objekt-Typ</source>
+        <target state="translated">Control Object Type</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatKoType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5df833a2db">
+        <source>Rückmeldungs-Objekt-Typ</source>
+        <target state="translated">Feedback Object Type</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatFeedbackKoType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t3789b70204">
+        <source>Optionen</source>
+        <target state="translated">Options</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatMode]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t6e320e90c9">
+        <source>Betriebsart</source>
+        <target state="translated">Operating Mode</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatKoModeCooling]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatKoModeHeating]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t81851149fa">
+        <source>Betriebsart Aktor Rückmeldung</source>
+        <target state="translated">Operating Mode Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatKoModeCoolingFeedback]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatKoModeHeatingFeedback]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta4b80a9792">
+        <source>Heizen aktiv Aktor Rückmeldung</source>
+        <target state="translated">Heating Active Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThemostateHeatingFeedbackKoType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t7e5d85aa8a">
+        <source>Kühlen aktiv Aktor Rückmeldung</source>
+        <target state="translated">Cooling Active Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThemostateCoolingFeedbackKoType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t1abe6e29c1">
+        <source>Eingang invertieren</source>
+        <target state="translated">Invert Input</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%AlarmInvert]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t122526990b">
+        <source>Roter Hintergrund</source>
+        <target state="translated">Red Background</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%AlarmRedBg]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tcd5be116fc">
+        <source>Inaktiv</source>
+        <target state="translated">Inactive</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%AlarmInactive]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t16a766caf9">
+        <source>Aktiv</source>
+        <target state="translated">Active</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%AlarmActive]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t3ae7b39c44">
+        <source>Anzeigewert</source>
+        <target state="translated">Display Value</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DisplayType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9d3fb5bb57">
+        <source>Wert</source>
+        <target state="translated">Value</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DisplayLower]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DisplayUpper]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4dadb7f4eb">
+        <source>Eingang</source>
+        <target state="translated">Input</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DisplayInput]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t03da8790a1">
+        <source>Lüfter hat Automatikmodus</source>
+        <target state="translated">Fan has automatic mode</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%FanAutomatic]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="te18f6c50df">
+        <source>Objekt für Automatik</source>
+        <target state="translated">Object for Automatic</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%FanKoAutomatic]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t1ebc73773d">
+        <source>Objekt für Aktor Rückmeldung</source>
+        <target state="translated">Object for Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%FanKoAutomaticFeedback]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbf051da82f">
+        <source>Motorantrieb</source>
+        <target state="translated">Motor Drive</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DoorWindowMotor]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0d8d94eeef">
+        <source>Blockadenerkennung</source>
+        <target state="translated">Obstruction Detection</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DoorWindowObstructionDetection]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2d2bc52069">
+        <source>Steuerungs-Objekt</source>
+        <target state="translated">Control Object</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DoorWindowUsePercent]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdeb61338c2">
+        <source>Öffnen/Schließen Objekt</source>
+        <target state="translated">Open/Close Object</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DoorWindowUpDownHandling]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t524e1bf3fd">
+        <source>Stopp Objekt</source>
+        <target state="translated">Stop Object</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DoorWindowUseStop]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf1e5e1abf6">
+        <source>Aktor Rückmeldung</source>
+        <target state="translated">Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DoorWindowFeedbackType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t65129ef183">
+        <source>Öffnungsrichtung</source>
+        <target state="translated">Opening Direction</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DoorWindowOpenDirection]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tddea392211">
+        <source>KO1 %C%</source>
+        <target state="translated">GO1 %C%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO1_%C%]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO1_%C%]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t85d292b247">
+        <source>KO2 %C%</source>
+        <target state="translated">GO2 %C%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO2_%C%]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO2_%C%]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t59fc439b22">
+        <source>KO3 %C%</source>
+        <target state="translated">GO3 %C%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO3_%C%]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO3_%C%]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="teb1d905dd2">
+        <source>KO4 %C%</source>
+        <target state="translated">GO4 %C%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO4_%C%]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO4_%C%]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc9d511b184">
+        <source>KO5 %C%</source>
+        <target state="translated">GO5 %C%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO5_%C%]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO5_%C%]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta0121e45df">
+        <source>KO6 %C%</source>
+        <target state="translated">GO6 %C%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO6_%C%]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO6_%C%]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0447f5aedb">
+        <source>KO7 %C%</source>
+        <target state="translated">GO7 %C%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO7_%C%]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO7_%C%]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td81c8af402">
+        <source>KO8 %C%</source>
+        <target state="translated">GO8 %C%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO8_%C%]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO8_%C%]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0e9d58ca29">
+        <source>KO9 %C%</source>
+        <target state="translated">GO9 %C%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO9_%C%]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObject[KO9_%C%]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t819fa1f230">
+        <source>{{0:Gerät %C%}}: Schalten</source>
+        <target state="translated">{{0:Device %C%}}: Switch</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHALTEN_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="te64316d095">
+        <source>Gerät %C%: Ausgang, Schalten, Aus=0 / Ein=1</source>
+        <target state="translated">Device %C%: Output, Switch, Off=0 / On=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[FAN_DPT_01]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHALTEN_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4face6e93c">
+        <source>{{0:Gerät %C%}}: Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[DIMMER_RÜCKMELDUNG_DPT_05]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHALTEN_RÜCKMELDUNG_DPT_01]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SICHERN_RÜCKMELDUNG_DPT_13]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t96a448b1bf">
+        <source>Gerät %C%: Eingang, Status, Aus=0 / Ein=1</source>
+        <target state="translated">Device %C%: Input, Status, Off=0 / On=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[FAN_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHALTEN_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t07689d2a05">
+        <source>{{0:Gerät %C%}}: Verriegeln / Entriegeln</source>
+        <target state="translated">{{0:Device %C%}}: Lock / Unlock</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SICHERN_DPT_13]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t1c96f3a128">
+        <source>Gerät %C%: Ausgang, Schalten, Verriegeln=0 / Entriegeln=1</source>
+        <target state="translated">Device %C%: Output, Switch, Lock=0 / Unlock=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SICHERN_DPT_13]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td6bbf1444e">
+        <source>Gerät %C%: Eingang, Status, Verriegelt=0 / Entriegelt=1</source>
+        <target state="translated">Device %C%: Input, Status, Locked=0 / Unlocked=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SICHERN_RÜCKMELDUNG_DPT_13]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="te832641a14">
+        <source>{{0:Gerät %C%}}: Entriegeln / Verriegeln</source>
+        <target state="translated">{{0:Device %C%}}: Unlock / Lock</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SICHERN_DPT_13]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t833b388387">
+        <source>Gerät %C%: Ausgang, Schalten, Entriegeln=0 / Verriegeln=1</source>
+        <target state="translated">Device %C%: Output, Switch, Unlock=0 / Lock=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SICHERN_DPT_13]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta8a8a2d824">
+        <source>Gerät %C%: Eingang, Status, Entriegelt=0 / Verriegelt=1</source>
+        <target state="translated">Device %C%: Input, Status, Unlocked=0 / Locked=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SICHERN_RÜCKMELDUNG_DPT_13]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t59311124d3">
+        <source>{{0:Gerät %C%}}: Klemmt Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Jammed Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KLEMMT_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td56a32b654">
+        <source>Gerät %C%: Eingang, Status, Ok=0 / Klemmt=1</source>
+        <target state="translated">Device %C%: Input, Status, OK=0 / Jammed=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KLEMMT_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8cee822e75">
+        <source>{{0:Gerät %C%}}: Entriegeln aktiv Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Unlock Active Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[ÖFFNET_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td450305b11">
+        <source>Gerät %C%: Eingang, Status, Inaktiv=0 / Aktiv=1</source>
+        <target state="translated">Device %C%: Input, Status, Inactive=0 / Active=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHLIESST_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[ÖFFNET_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t139e156566">
+        <source>{{0:Gerät %C%}}: Verriegeln aktiv Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Lock Active Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHLIESST_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t12ee8c4bf9">
+        <source>{{0:Gerät %C%}}: Dimmer</source>
+        <target state="translated">{{0:Device %C%}}: Dimmer</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[DIMMER_DPT_05]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc7dbf7e4ed">
+        <source>Gerät %C%: Ausgang, Steuern, Prozent</source>
+        <target state="translated">Device %C%: Output, Control, Percent</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[DIMMER_DPT_05]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[LAMELLEN_POSITION_DPT_05]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[POSITION_DPT_05]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[VOLUME_DPT_5]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td6e06c72e8">
+        <source>Gerät %C%: Eingang, Status, Prozent</source>
+        <target state="translated">Device %C%: Input, Status, Percent</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[DIMMER_RÜCKMELDUNG_DPT_05]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_STELLWERT_RÜCKMELDUNG_DPT_05]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_STELLWERT_RÜCKMELDUNG_DPT_05]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[LAMELLEN_POSITION_RÜCKMELDUNG_DPT_05]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[POSITION_RÜCKMELDUNG_DPT_05]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[VOLUME_RÜCKMELDUNG_DPT_5]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t865073e273">
+        <source>{{0:Gerät %C%}}: RGB</source>
+        <target state="translated">{{0:Device %C%}}: RGB</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[RGB_DPT_232_600]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta95ddf8c7a">
+        <source>Gerät %C%: Ausgang, Steuern, Farbe</source>
+        <target state="translated">Device %C%: Output, Control, Color</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[RGB_DPT_232_600]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8d7e021c15">
+        <source>{{0:Gerät %C%}}: RGB Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: RGB Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[RGB_RÜCKMELDUNG_DPT_232_600]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdf562143d0">
+        <source>Gerät %C%: Eingang, Status, Farbe</source>
+        <target state="translated">Device %C%: Input, Status, Color</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[RGB_RÜCKMELDUNG_DPT_232_600]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t716cd19bf1">
+        <source>{{0:Gerät %C%}}: Schalten Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Switch Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHALTEN_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb77b985a0d">
+        <source>{{0:Gerät %C%}}: Position</source>
+        <target state="translated">{{0:Device %C%}}: Position</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[POSITION_DPT_05]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t567c4aa872">
+        <source>Gerät %C%: Ausgang, Steuern, Prozent, Oben=0 / Unten=100</source>
+        <target state="translated">Device %C%: Output, Control, Percent, Up=0 / Down=100</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[POSITION_DPT_05]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc219d7a001">
+        <source>{{0:Gerät %C%}}: Position Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Position Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[POSITION_RÜCKMELDUNG_DPT_05]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t14280b6642">
+        <source>Gerät %C%: Eingang, Status, Prozent, Oben=0 / Unten=100</source>
+        <target state="translated">Device %C%: Input, Status, Percent, Up=0 / Down=100</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[POSITION_RÜCKMELDUNG_DPT_05]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t454001b44e">
+        <source>{{0:Gerät %C%}}: Fährt ab Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Moving Down Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[FÄHRT_AB_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t92f9f0d4ce">
+        <source>Gerät %C%: Eingang, Status, Fährt nicht=0 / Fährt ab = 1</source>
+        <target state="translated">Device %C%: Input, Status, Not Moving=0 / Moving Down = 1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[FÄHRT_AB_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tfa35d186b9">
+        <source>{{0:Gerät %C%}}: Fährt auf Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Moving Up Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[FÄHRT_AUF_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t34cf5786e3">
+        <source>Gerät %C%: Eingang, Status, Fährt nicht=0 / Fährt auf = 1</source>
+        <target state="translated">Device %C%: Input, Status, Not Moving=0 / Moving Up = 1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[FÄHRT_AUF_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t05f4a7321e">
+        <source>{{0:Gerät %C%}}: Auf/Ab</source>
+        <target state="translated">{{0:Device %C%}}: Up/Down</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUF_AB_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5c7feae68c">
+        <source>Gerät %C%: Ausgang, Steuern, Auf=0 / Ab=1</source>
+        <target state="translated">Device %C%: Output, Control, Up=0 / Down=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUF_AB_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tda8c1544e9">
+        <source>{{0:Gerät %C%}}: Stopp</source>
+        <target state="translated">{{0:Device %C%}}: Stop</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[STOP_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8bec7133b9">
+        <source>Gerät %C%: Ausgang, Steuern, Stopp=1</source>
+        <target state="translated">Device %C%: Output, Control, Stop=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[STOP_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t303744b224">
+        <source>{{0:Gerät %C%}}: Lamellen Position</source>
+        <target state="translated">{{0:Device %C%}}: Slat Position</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[LAMELLEN_POSITION_DPT_05]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta3ac6794c0">
+        <source>{{0:Gerät %C%}}: Lamellen Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Slat Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[LAMELLEN_POSITION_RÜCKMELDUNG_DPT_05]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t607402c16e">
+        <source>{{0:Gerät %C%}}: Szene</source>
+        <target state="translated">{{0:Device %C%}}: Scene</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SZENE_DPT_17]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SZENE_DPT_18]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0d39f3e0d7">
+        <source>Gerät %C%: Ausgang, Steuern, Szene 1=0 / Szene 64=63</source>
+        <target state="translated">Device %C%: Output, Control, Scene 1=0 / Scene 64=63</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SZENE_DPT_17]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td8e4df8779">
+        <source>Gerät %C%: Ausgang, Steuern, Szene 1=0 / Szene 64=63, Lernen, Szene 1 = 128 / Szene 64 = 191</source>
+        <target state="translated">Device %C%: Output, Control, Scene 1=0 / Scene 64=63, Learn, Scene 1 = 128 / Scene 64 = 191</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SZENE_DPT_18]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8be885f55e">
+        <source>{{0:Gerät %C%}}: Lautstärke</source>
+        <target state="translated">{{0:Device %C%}}: Volume</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[VOLUME_DPT_5]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2042b6ac93">
+        <source>{{0:Gerät %C%}}: Lautstärke Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Volume Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[VOLUME_RÜCKMELDUNG_DPT_5]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t29678cd4d7">
+        <source>{{0:Gerät %C%}}: Spielen</source>
+        <target state="translated">{{0:Device %C%}}: Play</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SPIELEN_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta902c2039e">
+        <source>Gerät %C%: Ausgang, Steuern, Aus=0 / Spielen=1</source>
+        <target state="translated">Device %C%: Output, Control, Off=0 / Play=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SPIELEN_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta4b1491cf5">
+        <source>{{0:Gerät %C%}}: Spielt Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Playing Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SPIELEN_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t407a967d4d">
+        <source>Gerät %C%: Eingang, Status, Aus=0 / Spielt=1</source>
+        <target state="translated">Device %C%: Input, Status, Off=0 / Playing=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SPIELEN_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc053f16499">
+        <source>{{0:Gerät %C%}}: Vorheriger/Nächster Titel</source>
+        <target state="translated">{{0:Device %C%}}: Previous/Next Track</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[VOR_ZURUECK_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5d619b563c">
+        <source>Gerät %C%: Ausgang, Steuern, Vorheriger=0 / Nächster=1</source>
+        <target state="translated">Device %C%: Output, Control, Previous=0 / Next=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[VOR_ZURUECK_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t86d42309dd">
+        <source>{{0:Gerät %C%}}: Titel Eingang</source>
+        <target state="translated">{{0:Device %C%}}: Title Input</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[TITEL_DPT_16]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta42a14db06">
+        <source>Gerät %C%: Eingang, Anzeigen, ISO-8859-1</source>
+        <target state="translated">Device %C%: Input, Display, ISO-8859-1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[TITEL_DPT_16]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf427d2dc21">
+        <source>{{0:Gerät %C%}}: Soll Temperatur</source>
+        <target state="translated">{{0:Device %C%}}: Setpoint Temperature</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SOLL_TEMPERATUR_DPT_09]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t6b7a849031">
+        <source>Gerät %C%: Ausgang, Steuern</source>
+        <target state="translated">Device %C%: Output, Control</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SOLL_TEMPERATUR_DPT_09]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t82ccb63906">
+        <source>{{0:Gerät %C%}}: Soll Temperatur Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Setpoint Temperature Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SOLL_TEMPERATUR_RÜCKMELDUNG_DPT_09]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9326464c97">
+        <source>Gerät %C%: Eingang, Status</source>
+        <target state="translated">Device %C%: Input, Status</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[IST_TEMPERATUR_RÜCKMELDUNG_DPT_09]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SOLL_TEMPERATUR_RÜCKMELDUNG_DPT_09]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdff693e697">
+        <source>{{0:Gerät %C%}}: Ist Temperatur Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Actual Temperature Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[IST_TEMPERATUR_RÜCKMELDUNG_DPT_09]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc6fffb7334">
+        <source>{{0:Gerät %C%}}: Betriebsart Heizen</source>
+        <target state="translated">{{0:Device %C%}}: Operating Mode Heating</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t366b33a637">
+        <source>Gerät %C%: Ausgang, Schalten, Modus Heizen=1</source>
+        <target state="translated">Device %C%: Output, Switch, Heating Mode=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t53587e6b62">
+        <source>{{0:Gerät %C%}}: Betriebsart Heizen Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Operating Mode Heating Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t11cb1af4de">
+        <source>Gerät %C%: Eingang, Status, Modus Heizen=1</source>
+        <target state="translated">Device %C%: Input, Status, Heating Mode=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t45e1af569e">
+        <source>{{0:Gerät %C%}}: Heizen Aktiv Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Heating Active Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_AKTIV_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tab8059204c">
+        <source>Gerät %C%: Eingang, Status, Heizen aktiv=1</source>
+        <target state="translated">Device %C%: Input, Status, Heating Active=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_AKTIV_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td9e8e7dc01">
+        <source>{{0:Gerät %C%}}: Betriebsart Kühlen</source>
+        <target state="translated">{{0:Device %C%}}: Operating Mode Cooling</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tca4a7f0856">
+        <source>Gerät %C%: Ausgang, Schalten, Modus Kühlen=1</source>
+        <target state="translated">Device %C%: Output, Switch, Cooling Mode=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbc73d1bf37">
+        <source>{{0:Gerät %C%}}: Betriebsart Kühlen Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Operating Mode Cooling Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t6f4af0f6ca">
+        <source>Gerät %C%: Eingang, Status, Modus Kühlen=1</source>
+        <target state="translated">Device %C%: Input, Status, Cooling Mode=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t50de57099a">
+        <source>{{0:Gerät %C%}}: Kühlen Aktiv Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Cooling Active Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_AKTIV_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbbffcdce23">
+        <source>Gerät %C%: Eingang, Status, Kühlen aktiv=1</source>
+        <target state="translated">Device %C%: Input, Status, Cooling Active=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_AKTIV_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8c5b85149b">
+        <source>{{0:Gerät %C%}}: Heizen Sperre</source>
+        <target state="translated">{{0:Device %C%}}: Heating Lock</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_SPERRE_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="te836c3bf71">
+        <source>Gerät %C%: Ausgang, Schalten, Modus Heizen=0</source>
+        <target state="translated">Device %C%: Output, Switch, Heating Mode=0</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_SPERRE_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t187040e10f">
+        <source>{{0:Gerät %C%}}: Heizen Sperre Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Heating Lock Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_SPERRE_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t879f29a3bd">
+        <source>Gerät %C%: Eingang, Status, Modus Heizen=0</source>
+        <target state="translated">Device %C%: Input, Status, Heating Mode=0</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_SPERRE_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t316d30455f">
+        <source>{{0:Gerät %C%}}: Heizen Stellwert Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Heating Control Value Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HEIZEN_STELLWERT_RÜCKMELDUNG_DPT_05]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb4e8264ff1">
+        <source>{{0:Gerät %C%}}: Kühlen Sperre</source>
+        <target state="translated">{{0:Device %C%}}: Cooling Lock</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_SPERRE_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t66ddf785d5">
+        <source>Gerät %C%: Ausgang, Schalten, Modus Kühlen=0</source>
+        <target state="translated">Device %C%: Output, Switch, Cooling Mode=0</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_SPERRE_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t47ece82164">
+        <source>{{0:Gerät %C%}}: Kühlen Sperre Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Cooling Lock Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_SPERRE_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t3347f861c3">
+        <source>Gerät %C%: Eingang, Status, Modus Kühlen=0</source>
+        <target state="translated">Device %C%: Input, Status, Cooling Mode=0</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_SPERRE_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2cc0408e7d">
+        <source>{{0:Gerät %C%}}: Kühlen Stellwert Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Cooling Control Value Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_STELLWERT_RÜCKMELDUNG_DPT_05]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t110846a1a9">
+        <source>{{0:Gerät %C%}}: HVAC</source>
+        <target state="translated">{{0:Device %C%}}: HVAC</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HVAC_DPT_20]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4e884eb2a3">
+        <source>Gerät %C%: Ausgang, Steuern, Modusauswahl</source>
+        <target state="translated">Device %C%: Output, Control, Mode Selection</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HVAC_DPT_20]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta51ef1471d">
+        <source>{{0:Gerät %C%}}: HVAC Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: HVAC Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HVAC_RÜCKMELDUNG_DPT_20]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t703460614b">
+        <source>Gerät %C%: Eingang, Status, Modusauswahl</source>
+        <target state="translated">Device %C%: Input, Status, Mode Selection</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HVAC_RÜCKMELDUNG_DPT_20]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta90fdae10c">
+        <source>{{0:Gerät %C%}}: Temperatur</source>
+        <target state="translated">{{0:Device %C%}}: Temperature</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[TEMPERATUR_DPT_09]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8829446c52">
+        <source>Gerät %C%: Eingang, Temperatur</source>
+        <target state="translated">Device %C%: Input, Temperature</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[TEMPERATUR_DPT_09]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t75143d27f1">
+        <source>{{0:Gerät %C%}}: Luftfeuchtigkeit</source>
+        <target state="translated">{{0:Device %C%}}: Humidity</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[LUFTFEUCHTIGKEIT_DPT_09]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t7a1a30a767">
+        <source>Gerät %C%: Eingang, Luftfeuchtigkeit</source>
+        <target state="translated">Device %C%: Input, Humidity</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[LUFTFEUCHTIGKEIT_DPT_09]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t677b00ac85">
+        <source>{{0:Gerät %C%}}: Helligkeit</source>
+        <target state="translated">{{0:Device %C%}}: Brightness</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HELLIGKEIT_DPT_09]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taa17ee8a9d">
+        <source>Gerät %C%: Eingang, Helligkeit</source>
+        <target state="translated">Device %C%: Input, Brightness</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[HELLIGKEIT_DPT_09]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="teabc332a7e">
+        <source>{{0:Gerät %C%}}: Regenprognose</source>
+        <target state="translated">{{0:Device %C%}}: Rain Forecast</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[REGEN_DPT_09]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t251b6ff197">
+        <source>Gerät %C%: Eingang, Regenprognose</source>
+        <target state="translated">Device %C%: Input, Rain Forecast</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[REGEN_DPT_09]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf4798767c6">
+        <source>{{0:Gerät %C%}}: Schneeprognose</source>
+        <target state="translated">{{0:Device %C%}}: Snow Forecast</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHNEE_DPT_07]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0bacccf4ea">
+        <source>Gerät %C%: Eingang, Schneeprognose</source>
+        <target state="translated">Device %C%: Input, Snow Forecast</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHNEE_DPT_07]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t93f16a4b3d">
+        <source>{{0:Gerät %C%}}: Wind km/h</source>
+        <target state="translated">{{0:Device %C%}}: Wind km/h</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[WIND_DPT_09]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb3267511bc">
+        <source>Gerät %C%: Eingang, Wind km/h</source>
+        <target state="translated">Device %C%: Input, Wind km/h</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[WIND_DPT_09]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t91762f0801">
+        <source>{{0:Gerät %C%}}: Prozent</source>
+        <target state="translated">{{0:Device %C%}}: Percent</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[PROZENT_DPT_05]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t3021574d9a">
+        <source>Gerät %C%: Eingang, Prozent</source>
+        <target state="translated">Device %C%: Input, Percent</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_05_1]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[PROZENT_DPT_05]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td8752dc4a0">
+        <source>{{0:Gerät %C%}}: Text</source>
+        <target state="translated">{{0:Device %C%}}: Text</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[TEXT_DPT_16]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0b16d1f9f6">
+        <source>Gerät %C%: Eingang, Anzeigen, ISO-8859-15</source>
+        <target state="translated">Device %C%: Input, Display, ISO-8859-15</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[TEXT_DPT_16]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t3e12754f28">
+        <source>{{0:Gerät %C%}}: Eingang</source>
+        <target state="translated">{{0:Device %C%}}: Input</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_01]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_05]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_05_1]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_06]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_07]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_08]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_09]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_12]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_13]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_14]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tacde04fa79">
+        <source>Gerät %C%: Eingang, 1-Bit</source>
+        <target state="translated">Device %C%: Input, 1-Bit</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t45bcabca48">
+        <source>Gerät %C%: Eingang, 0-255</source>
+        <target state="translated">Device %C%: Input, 0-255</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_05]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t978c570c1f">
+        <source>Gerät %C%: Eingang, -128 - +127</source>
+        <target state="translated">Device %C%: Input, -128 - +127</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_06]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5c1d7d05b3">
+        <source>Gerät %C%: Eingang, 0-65.535</source>
+        <target state="translated">Device %C%: Input, 0-65,535</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_07]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdfb3ece82f">
+        <source>Gerät %C%: Eingang, -32.768 - +32.767</source>
+        <target state="translated">Device %C%: Input, -32,768 - +32,767</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_08]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf5de3141bf">
+        <source>Gerät %C%: Eingang, 2-Byte, Gleitkommawert</source>
+        <target state="translated">Device %C%: Input, 2-Byte, Float Value</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_09]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t11b0e48477">
+        <source>Gerät %C%: Eingang, 4-Byte, Wert vorzeichenlos</source>
+        <target state="translated">Device %C%: Input, 4-Byte, Unsigned Value</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_12]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t35e1aa0c7d">
+        <source>Gerät %C%: Eingang, 4-Byte, Wert vorzeichenbehaftet</source>
+        <target state="translated">Device %C%: Input, 4-Byte, Signed Value</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_13]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taec6f6ff2d">
+        <source>Gerät %C%: Eingang, 4-Byte, Gleitkommawert</source>
+        <target state="translated">Device %C%: Input, 4-Byte, Float Value</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[INPUT_DPT_14]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdc303f8944">
+        <source>{{0:Gerät %C%}}: Kontakt Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Contact Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[CONTACT_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9e1e92b335">
+        <source>Gerät %C%: Eingang, Status, Geschlossen=0 / Offen=1</source>
+        <target state="translated">Device %C%: Input, Status, Closed=0 / Open=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[CONTACT_DPT_01]@FunctionText</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[OFFEN_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb253ad6be3">
+        <source>{{0:Gerät %C%}}: Bewegung Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Motion Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[MOTION_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tec3ecfc67a">
+        <source>Gerät %C%: Eingang, Status, Keine Bewegung=0 / Bewegung=1</source>
+        <target state="translated">Device %C%: Input, Status, No Motion=0 / Motion=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[MOTION_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2e28b142d7">
+        <source>{{0:Gerät %C%}}: Präsenz Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Presence Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[OCCUPANCY_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t66e36dc0fd">
+        <source>Gerät %C%: Eingang, Status, Keine Präsenz=0 / Präsenz=1</source>
+        <target state="translated">Device %C%: Input, Status, No Presence=0 / Presence=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[OCCUPANCY_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taf1a981a66">
+        <source>{{0:Gerät %C%}}: Leck Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Leak Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[LEAK_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t277144157c">
+        <source>Gerät %C%: Eingang, Status, Kein Leck=0 / Leck=1</source>
+        <target state="translated">Device %C%: Input, Status, No Leak=0 / Leak=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[LEAK_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t30c22ca2fb">
+        <source>{{0:Gerät %C%}}: Rauch Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Smoke Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SMOKE_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta963d4369c">
+        <source>Gerät %C%: Eingang, Status, Kein Rauch=0 / Rauch=1</source>
+        <target state="translated">Device %C%: Input, Status, No Smoke=0 / Smoke=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SMOKE_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tea97eeb028">
+        <source>{{0:Gerät %C%}}: CO2 Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: CO2 Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[CO2_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t15c16e7b94">
+        <source>Gerät %C%: Eingang, Status, CO2=0 / CO2=1</source>
+        <target state="translated">Device %C%: Input, Status, CO2=0 / CO2=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[CO2_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbc7ccb59c6">
+        <source>{{0:Gerät %C%}}: CO Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: CO Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[CO_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbd54e97c59">
+        <source>Gerät %C%: Eingang, Status, CO=0 / CO=1</source>
+        <target state="translated">Device %C%: Input, Status, CO=0 / CO=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[CO_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t62d47deda4">
+        <source>{{0:Gerät %C%}}: Lüfter</source>
+        <target state="translated">{{0:Device %C%}}: Fan</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[FAN_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf3ae04986d">
+        <source>{{0:Gerät %C%}}: Lüfter Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Fan Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[FAN_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t35276deb22">
+        <source>{{0:Gerät %C%}}: Automatikbetrieb</source>
+        <target state="translated">{{0:Device %C%}}: Automatic Mode</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUTO_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t88730ea33e">
+        <source>Gerät %C%: Ausgang, Schalten, Manuell=0 / Automatik=1</source>
+        <target state="translated">Device %C%: Output, Switch, Manual=0 / Automatic=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUTO_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tde91c83660">
+        <source>{{0:Gerät %C%}}: Automatikbetrieb Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Automatic Mode Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUTO_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t7453078fe2">
+        <source>Gerät %C%: Eingang, Manuell=0 / Automatik=1</source>
+        <target state="translated">Device %C%: Input, Manual=0 / Automatic=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUTO_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tfd3d0092cc">
+        <source>{{0:Gerät %C%}}: Handbetrieb</source>
+        <target state="translated">{{0:Device %C%}}: Manual Mode</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUTO_SPERRE_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="taf930449df">
+        <source>Gerät %C%: Ausgang, Schalten, Automatik=0 / Manuell=1</source>
+        <target state="translated">Device %C%: Output, Switch, Automatic=0 / Manual=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUTO_SPERRE_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0fa7636b8c">
+        <source>{{0:Gerät %C%}}: Handbetrieb Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Manual Mode Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUTO_SPERRE_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t87a6617224">
+        <source>Gerät %C%: Eingang, Status, Automatik=0 / Manuell=1</source>
+        <target state="translated">Device %C%: Input, Status, Automatic=0 / Manual=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUTO_SPERRE_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t01d1ffc8e9">
+        <source>{{0:Gerät %C%}}: Schließen Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Closing Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHLIESSEN_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdf65faef09">
+        <source>Gerät %C%: Eingang, Status, Inaktiv=0 / Schließt=1</source>
+        <target state="translated">Device %C%: Input, Status, Inactive=0 / Closing=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[SCHLIESSEN_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t59c2e27013">
+        <source>{{0:Gerät %C%}}: Öffnen Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Opening Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[ÖFFNEN_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2083b2845c">
+        <source>Gerät %C%: Eingang, Status, Inaktiv=0 / Öffnet=1</source>
+        <target state="translated">Device %C%: Input, Status, Inactive=0 / Opening=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[ÖFFNEN_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4c43544840">
+        <source>{{0:Gerät %C%}}: Öffnen/Schließen</source>
+        <target state="translated">{{0:Device %C%}}: Open/Close</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[ÖFFNEN_SCHLIESSEN_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4244c53702">
+        <source>Gerät %C%: Ausgang, Steuern, Öffnen=0 / Schließen=1</source>
+        <target state="translated">Device %C%: Output, Control, Open=0 / Close=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[ÖFFNEN_SCHLIESSEN_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t47c5aa016e">
+        <source>{{0:Gerät %C%}}: Offen Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Open Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[OFFEN_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf01d9926ca">
+        <source>{{0:Gerät %C%}}: Geschlossen Aktor Rückmeldung</source>
+        <target state="translated">{{0:Device %C%}}: Closed Actuator Feedback</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[GESCHLOSSEN_RÜCKMELDUNG_DPT_01]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t3abef6587e">
+        <source>Gerät %C%: Eingang, Status, Offen=0 / Geschlossen=1</source>
+        <target state="translated">Device %C%: Input, Status, Open=0 / Closed=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[GESCHLOSSEN_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9b8175933b">
+        <source>Gerät %C%</source>
+        <target state="translated">Device %C%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[More]/choose/when/ParameterSeparator@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[Settings]/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t41bd7a29e4">
+        <source>Die Auswahl darf nicht 'Deaktiviert' sein um hinzufügen zu können. Hinzugefügte Kanäle erscheinen nach ca. 1 Sekunde Verzögerung links im Baum.</source>
+        <target state="translated">The selection must not be 'Disabled' in order to add. Added channels appear in the tree on the left after a delay of about 1 second.</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="teb06415ff3">
+        <source>%C% Ein-/Aus. Gerät: {{0: ...}}</source>
+        <target state="translated">%C% On/Off Device: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t8852429b23">
+        <source>Ein-/Aus. Gerät</source>
+        <target state="translated">On/Off Device</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9e1b40ef04">
+        <source>Bild Aus</source>
+        <target state="translated">Image Off</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td86f3e805f">
+        <source>Bild Ein</source>
+        <target state="translated">Image On</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t94e2f72a2d">
+        <source>%C% Steckdose: {{0: ...}}</source>
+        <target state="translated">%C% Outlet: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tcafbb38fa1">
+        <source>%C% Schloss: {{0: ...}}</source>
+        <target state="translated">%C% Lock: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Lock]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf88c286e66">
+        <source>Bild Verriegelt</source>
+        <target state="translated">Image Locked</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t6891267845">
+        <source>Bild Entriegelt</source>
+        <target state="translated">Image Unlocked</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9c9cb0748f">
+        <source>%C% Lampe: {{0: ...}}</source>
+        <target state="translated">%C% Lamp: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbf2c2c29ba">
+        <source>Bild 0%</source>
+        <target state="translated">Image 0%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2a95dad01c">
+        <source>Bild 1-99%</source>
+        <target state="translated">Image 1-99%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4e8f10700b">
+        <source>Bild 100%</source>
+        <target state="translated">Image 100%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t6bac7d0007">
+        <source>%C% Jalousie: {{0: ...}}</source>
+        <target state="translated">%C% Blinds: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t706422abcc">
+        <source>Bild 1-90%</source>
+        <target state="translated">Image 1-90%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc77aa1bf69">
+        <source>Bild 91-100%</source>
+        <target state="translated">Image 91-100%</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb615d31b6e">
+        <source>%C% Rollladen: {{0: ...}}</source>
+        <target state="translated">%C% Roller Shutter: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td01f01683e">
+        <source>%C% Markise: {{0: ...}}</source>
+        <target state="translated">%C% Awning: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbe3e6d0138">
+        <source>%C% Szene: {{0: ...}}</source>
+        <target state="translated">%C% Scene: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Scene]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td424853498">
+        <source>Bild</source>
+        <target state="translated">Image</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb777b74fc3">
+        <source>Bild Aktivierung</source>
+        <target state="translated">Image Activation</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t63e9f6a067">
+        <source>%C% Media: {{0: ...}}</source>
+        <target state="translated">%C% Media: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Media]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0c77aeece8">
+        <source>Media</source>
+        <target state="translated">Media</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Media]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tfd2cec1bbe">
+        <source>%C% Thermostat: {{0: ...}}</source>
+        <target state="translated">%C% Thermostat: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t78345a56f7">
+        <source>Bild Heizen</source>
+        <target state="translated">Image Heating</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc7be71f5b7">
+        <source>Bild Kühlen</source>
+        <target state="translated">Image Cooling</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="te48a4b740a">
+        <source>%C% Anzeige: {{0: ...}}</source>
+        <target state="translated">%C% Display: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td03951c68c">
+        <source>Dieser Anzeigewert wird in Homekit nicht unterstützt</source>
+        <target state="translated">This display value is not supported in HomeKit</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc0c6509f02">
+        <source>Ein bei Werten ab</source>
+        <target state="translated">On at Values From</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tc2f3b61672">
+        <source>Bild bei Werten bis</source>
+        <target state="translated">Image for Values Up To</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t1e9cc1a476">
+        <source>Standard Bild</source>
+        <target state="translated">Default Image</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t047def71d5">
+        <source>Bild bei Werten ab</source>
+        <target state="translated">Image for Values From</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta34c93d749">
+        <source>Bild wenn Text leer</source>
+        <target state="translated">Image When Text Is Empty</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb587e09ced">
+        <source>Bild wenn Text vorhanden</source>
+        <target state="translated">Image When Text Is Present</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t910e8d1229">
+        <source>%C% Alarm: {{0: ...}}</source>
+        <target state="translated">%C% Alarm: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t70efd003b7">
+        <source>Bild 'Kein Alarm'</source>
+        <target state="translated">Image 'No Alarm'</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2f2d58af38">
+        <source>Bild 'Alarm'</source>
+        <target state="translated">Image 'Alarm'</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t250bfb3dc0">
+        <source>Statusanzeige:</source>
+        <target state="translated">Status Display:</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2e98d92f8e">
+        <source>%C% Lüfter: {{0: ...}}</source>
+        <target state="translated">%C% Fan: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tf0ff387d1b">
+        <source>Automatikmodus</source>
+        <target state="translated">Automatic Mode</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tbf222e44aa">
+        <source>%C% Fenster: {{0: ...}}</source>
+        <target state="translated">%C% Window: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t476a750816">
+        <source>Bild geschlossen</source>
+        <target state="translated">Image Closed</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t21053b3217">
+        <source>Bild 1-99% geöffnet</source>
+        <target state="translated">Image 1-99% Open</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9ae0aff5a2">
+        <source>Bild geöffnet</source>
+        <target state="translated">Image Open</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t9a766cb11e">
+        <source>%C% Tür: {{0: ...}}</source>
+        <target state="translated">%C% Door: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0380a63f04">
+        <source>%C% Garagentor: {{0: ...}}</source>
+        <target state="translated">%C% Garage Door: {{0: ...}}</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ParameterBlock[f%CC%FCB_Switch]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="td069542d7d">
+        <source>Bild1</source>
+        <target state="translated">Image1</target>
+      </trans-unit>
+      <trans-unit id="t8907682caa">
+        <source>Bild2</source>
+        <target state="translated">Image2</target>
+      </trans-unit>
+      <trans-unit id="tf9cb55e6c6">
+        <source>Bild3</source>
+        <target state="translated">Image3</target>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="obsolete" datatype="xml" source-language="de-DE" target-language="en-US" tool-id="OpenBUS-Producer">
+    <header>
+      <tool tool-id="OpenBUS-Producer" tool-name="OpenBUS-Producer" />
+    </header>
+    <body>
+      <trans-unit id="t01079ba3b1">
+        <source>Steuer-Objekt-Type</source>
+        <target state="translated">Control Object Type</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatKoType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t03179ab403">
+        <source>ACHTUNG: Die HomeKit Verbindung kann instabil werden wenn mehr als 60 Geräte. Daher wird mit der nächsten Version der SmartHomeBridge die Kanalanzahl auf 60 begrenzt.</source>
+        <target state="translated">ATTENTION: The HomeKit connection can become unstable with more than 60 devices. Therefore, the number of channels will be limited to 60 in the next version of the SmartHomeBridge.</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.ChannelLimitWarning.parts.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0748f64f4e">
+        <source>Gerät %C%: Eingang, Anzeigen, ISO-88859-1</source>
+        <target state="translated">Device %C%: Input, Display, ISO-8859-1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[TITEL_DPT_16]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t08e5c4b7ce">
+        <source>Verriegelt / Entriegelt</source>
+        <target state="translated">Locked / Unlocked</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockDisplay]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t0df58cda0b">
+        <source>Zu / Offen</source>
+        <target state="translated">Closed / Open</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockDisplay]/TypeRestriction/Enumeration[=2]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t18684edb9f">
+        <source>Bild Entsperrt</source>
+        <target state="translated">Image Unlocked</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2433c9c4ce">
+        <source>Sperrobbject (0 bei EIN)</source>
+        <target state="translated">Lock object (0 when ON)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIThermostatKoMode]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2bcb224c71">
+        <source>Bild Versperrt</source>
+        <target state="translated">Image Locked</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t2e76b52928">
+        <source>Verriegelt / Entriegelt anzeigen als</source>
+        <target state="translated">Show Locked / Unlocked As</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LockDisplay]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t36874c29d8">
+        <source>Gerät %C%: Ausgang, Status, Automatik=0 / Manuell=1</source>
+        <target state="translated">Device %C%: Output, Status, Automatic=0 / Manual=1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[AUTO_SPERRE_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t3b11890ef4">
+        <source>Gerät %C%: Eingang, Steuern, Modus Kühlen=0</source>
+        <target state="translated">Device %C%: Input, Control, Cooling Mode=0</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[KÜHLEN_SPERRE_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t3deb745651">
+        <source>Type</source>
+        <target state="translated">Type</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%AlarmType]@Text</context>
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%DeviceType]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t423be6da77">
+        <source>Bild bei Werte ab</source>
+        <target state="translated">Image for Values From</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4969f434ba">
+        <source>Keine Einfärbung (orignale Bild Farbe)</source>
+        <target state="translated">No tinting (original image color)</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRIIconState]/TypeRestriction/Enumeration[=0]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t4cadbb26be">
+        <source>Ein bei Werte ab</source>
+        <target state="translated">On at Values From</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t5e71d5f970">
+        <source>Objekt 'Versperrt Rückmeldung'</source>
+        <target state="translated">'Locked Feedback' Object</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%LockLocked]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t6d0e9c69c9">
+        <source>Hinweis: Diese Gerät wird von der Hue Emulation nicht unterstützt, kann aber als Lampe simuliert werden</source>
+        <target state="translated">Note: This device is not supported by the Hue emulation, but can be simulated as a lamp</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.HueSimulation.parts.xml: ParameterBlock/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t71c00781b4">
+        <source>Hinweis: Diese Gerät wird von der Hue Emulation nicht unterstützt</source>
+        <target state="translated">Note: This device is not supported by the Hue emulation</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.HueNotSupported.parts.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t75ce120e01">
+        <source>Gerät %C%: Eingang, Status Fährt nicht=0 / Fährt auf = 1</source>
+        <target state="translated">Device %C%: Input, Status Not Moving=0 / Moving Up = 1</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[FÄHRT_AUF_RÜCKMELDUNG_DPT_01]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="t7b0f727882">
+        <source>Versperrt / Entsperrt</source>
+        <target state="translated">Secured / Unsecured</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterType[BRILockDisplay]/TypeRestriction/Enumeration[=1]@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ta08a5ef34e">
+        <source>Hinweis: Apple lässt beim Koppeln einfache Codes (z.B. nur Einser) nicht zu. Das kann durch ETS nicht geprüft werden. Es wird daher empfohlen den Standard-Wert 46637726 zu verwenden.</source>
+        <target state="translated">Note: When pairing, Apple does not allow simple codes (e.g., all ones). ETS cannot check this. It is therefore recommended to use the default value 46637726.</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.share.xml: ParameterBlock[General]/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tb3a6b11134">
+        <source>Fehler: Diese Gerät wird von der Hue Emulation nicht unterstützt</source>
+        <target state="translated">Error: This device is not supported by the Hue emulation</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.HueNotSupported.parts.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tcdfe42143b">
+        <source>Gerät %C%: Eingang, Anzeigen, ISO-8869-15</source>
+        <target state="translated">Device %C%: Input, Display, ISO-8859-15</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: ComObjectRef[TEXT_DPT_16]@FunctionText</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tdebb1cff45">
+        <source>Bild bei Werte bis</source>
+        <target state="translated">Image for Values Up To</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="te263f1a9c7">
+        <source>Die HUE Emulation wird instabile wenn mehr als 30 Geräte verwendet werden. Es können mehr Geräte definiert werden, jedoch sollten nur 30 davon für HUE verwendet werden.</source>
+        <target state="translated">The HUE emulation becomes unstable if more than 30 devices are used. More devices can be defined, but only 30 of them should be used for HUE.</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.ChannelLimitWarning.parts.xml: when/choose/when/ParameterSeparator@Text</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="tff403d1686">
+        <source>Rückmeldungs-Objekt-Type</source>
+        <target state="translated">Feedback Object Type</target>
+        <context-group purpose="location">
+          <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatFeedbackKoType]@Text</context>
+        </context-group>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

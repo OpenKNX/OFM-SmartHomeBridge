@@ -1,6 +1,6 @@
 ﻿### Lampenart
 
-- Ein/Aus  
+- Ein / Aus  
   Lampen, die ein- und ausgeschaltet werden können.
 - Dimmer  
   Lampen, deren Helligkeit über einen Prozentwert gesteuert wird.

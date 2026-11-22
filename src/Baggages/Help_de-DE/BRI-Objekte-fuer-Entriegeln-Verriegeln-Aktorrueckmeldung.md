@@ -1,5 +1,5 @@
-﻿### Objekte für Entriegeln / Verriegeln Aktorrueckmeldung
+﻿### Objekte für 'Entriegeln' / 'Verriegeln' Aktorrückmeldung
 
 Blendet Objekte für "Entriegeln / Verriegeln Aktiv" ein.
-Diese Option ist Sinnvoll, wenn der Aktor den Status melden kann.
+Diese Option ist sinnvoll, wenn der Aktor den Status melden kann.
 
