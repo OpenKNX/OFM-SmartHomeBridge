@@ -295,6 +295,7 @@ void WebVisuBridge::initialize(SmartHomeBridgeModule* bridge)
 void WebVisuBridge::loop()
 {
     processPendingCommands();
+    processPendingUpdates();
     processPendingSnapshots();
 }
 
@@ -327,10 +328,19 @@ void WebVisuBridge::registerWebPages()
         [this](int clientId, bool connected) {
             if (connected)
             {
+                if (!isSocketClientConnected(clientId))
+                    _socketClients.push_back(clientId);
                 queueSnapshotForClient(clientId);
             }
             else
             {
+                _socketClients.erase(std::remove(_socketClients.begin(), _socketClients.end(), clientId), _socketClients.end());
+                if (!_pendingSnapshotClients.empty() && _pendingSnapshotClients.front() == clientId)
+                {
+                    // running snapshot ends with its client
+                    _snapshotNext = -1;
+                    _snapshotMessage.clear();
+                }
                 _pendingSnapshotClients.erase(std::remove(_pendingSnapshotClients.begin(), _pendingSnapshotClients.end(), clientId),
                                               _pendingSnapshotClients.end());
             }
@@ -401,24 +411,49 @@ void WebVisuBridge::processPendingSnapshots()
     if (_pendingSnapshotClients.empty())
         return;
 
+    // The front client stays queued until its snapshot is complete
     const int clientId = _pendingSnapshotClients.front();
-    _pendingSnapshotClients.erase(_pendingSnapshotClients.begin());
-
-    if (!isSocketClientConnected(clientId))
+    if (isSocketClientConnected(clientId) && !sendSnapshotToClient(clientId))
         return;
 
-    sendSnapshotToClient(clientId);
+    _snapshotNext = -1;
+    _snapshotMessage.clear();
+    _pendingSnapshotClients.erase(_pendingSnapshotClients.begin());
+}
+
+void WebVisuBridge::processPendingUpdates()
+{
+    if (!_anyUpdatePending.exchange(false))
+        return;
+
+    const bool hasClients = !_socketClients.empty();
+    for (uint16_t idx = 0; idx < 256; ++idx)
+    {
+        if (!_updatePending[idx].exchange(false))
+            continue;
+        if (!hasClients || _bridge == nullptr)
+            continue;
+
+        KnxChannelBase* channel = _bridge->getChannel((uint8_t)idx);
+        if (channel == nullptr)
+            continue;
+
+        const std::string update = std::string("{\"type\":\"update\",\"device\":") + buildDeviceJson(*channel, (uint8_t)idx) + "}";
+        bool failed = false;
+        if (!sendIfRoom(-1, update, failed) && !failed)
+        {
+            // Send queue full: keep this and the following channels for the next loop
+            _updatePending[idx] = true;
+            _anyUpdatePending = true;
+            return;
+        }
+    }
 }
 
 bool WebVisuBridge::isSocketClientConnected(int clientId) const
 {
-#ifdef OPENBUS_WEBSERVER
-    const auto clients = openbusNetwork.webserver.connectedClientFds(SOCKET_URI);
-    return std::find(clients.begin(), clients.end(), clientId) != clients.end();
-#else
-    (void)clientId;
-    return false;
-#endif
+    // Tracked by the connect handler of the socket
+    return std::find(_socketClients.begin(), _socketClients.end(), clientId) != _socketClients.end();
 }
 
 void WebVisuBridge::processCommandMessage(const std::string& message)
@@ -1139,98 +1174,86 @@ std::string WebVisuBridge::buildImageUrl(const std::string& imageFile) const
     return "/devices/image/" + urlEncode(normalizedImageName) + "?v=" + versionToken;
 }
 
-void WebVisuBridge::sendSnapshotToClient(int clientId)
+// Queues one message (clientId < 0: all clients) if the send queue has room; failed = rejected for good
+bool WebVisuBridge::sendIfRoom(int clientId, const std::string& message, bool& failed)
+{
+    failed = false;
+#ifdef OPENBUS_WEBSERVER
+    auto& webserver = openbusNetwork.webserver;
+    const bool tooLarge = message.size() > webserver.ui.maxMessage();
+    // An empty queue always takes a message up to maxMessage(), even where txFits() counts padding and reserve
+    const bool queueEmpty = webserver.txFree() == webserver.txCapacity();
+    if (!tooLarge && !queueEmpty && !webserver.txFits(nullptr, message.size()))
+        return false;
+    if (!tooLarge && webserver.sendToClient(SOCKET_URI, clientId, message.c_str(), message.size()))
+        return true;
+#endif
+    failed = true;
+    return false;
+}
+
+// Sends as much of the snapshot as the send queue takes; true = finished or aborted, false = continue in the next loop
+bool WebVisuBridge::sendSnapshotToClient(int clientId)
 {
 #ifdef OPENBUS_WEBSERVER
-    if (!isSocketClientConnected(clientId))
+    bool failed = false;
+    const uint16_t channels = _bridge != nullptr ? _bridge->getNumberOfChannels() : 0;
+
+    if (_snapshotNext < 0)
     {
-        logDebug("WebVisu", "snapshot skip disconnected client=%d", clientId);
-        return;
-    }
-
-    ensureChangeHandlersRegistered();
-    const unsigned long startedAt = millis();
-    uint16_t sentDevices = 0;
-    uint16_t skippedChannels = 0;
-    const uint16_t totalChannels = _bridge != nullptr ? _bridge->getNumberOfChannels() : 0;
-
-    logDebug("WebVisu", "snapshot start client=%d channels=%u", clientId, (unsigned)totalChannels);
-    // DEBUG: Log Speicherverbrauch zu Beginn
-    logDebug("WebVisu", "snapshot heap at start: %u", (unsigned)esp_get_free_heap_size());
-
-    if (!openbusNetwork.webserver.sendToClient(SOCKET_URI, clientId, "{\"type\":\"snapshotBegin\"}", strlen("{\"type\":\"snapshotBegin\"}")))
-    {
-        logError("WebVisu", "snapshot abort client=%d stage=snapshotBegin", clientId);
-        return;
-    }
-
-    if (_bridge != nullptr)
-    {
-        const uint16_t channels = _bridge->getNumberOfChannels();
-        for (uint16_t idx = 0; idx < channels; ++idx)
+        ensureChangeHandlersRegistered();
+        if (!sendIfRoom(clientId, "{\"type\":\"snapshotBegin\"}", failed))
         {
-            if (!isSocketClientConnected(clientId))
-            {
-                logDebug("WebVisu", "snapshot stop disconnected client=%d sent=%u", clientId, (unsigned)sentDevices);
-                return;
-            }
+            if (failed)
+                logError("WebVisu", "snapshot abort client=%d stage=snapshotBegin", clientId);
+            return failed;
+        }
+        logDebug("WebVisu", "snapshot start client=%d channels=%u heap=%u", clientId, (unsigned)channels, (unsigned)esp_get_free_heap_size());
+        _snapshotNext = 0;
+    }
 
-            KnxChannelBase* baseChannel = _bridge->getChannel((uint8_t)idx);
+    while (_snapshotNext < (int)channels)
+    {
+        if (_snapshotMessage.empty())
+        {
+            KnxChannelBase* baseChannel = _bridge->getChannel((uint8_t)_snapshotNext);
             if (baseChannel == nullptr)
             {
-                ++skippedChannels;
+                ++_snapshotNext;
                 continue;
             }
-
-            const std::string deviceJson = buildDeviceJson(*baseChannel, (uint8_t)idx);
-            std::string message;
-            message.reserve(deviceJson.size() + 40);
-            message = "{\"type\":\"snapshotDevice\",\"device\":";
-            message += deviceJson;
-            message += "}";
-            // DEBUG: Log Größe der Nachricht und Heap
-            logDebug("WebVisu", "snapshotDevice channel=%u size=%u heap=%u", (unsigned)(idx + 1), (unsigned)message.size(), (unsigned)esp_get_free_heap_size());
-            if (!openbusNetwork.webserver.sendToClient(SOCKET_URI, clientId, message.c_str(), message.size()))
-            {
-                logError("WebVisu", "snapshot abort client=%d stage=snapshotDevice channel=%u sent=%u",
-                         clientId, (unsigned)(idx + 1), (unsigned)sentDevices);
-                return;
-            }
-
-            ++sentDevices;
+            _snapshotMessage = "{\"type\":\"snapshotDevice\",\"device\":";
+            _snapshotMessage += buildDeviceJson(*baseChannel, (uint8_t)_snapshotNext);
+            _snapshotMessage += "}";
         }
+
+        if (!sendIfRoom(clientId, _snapshotMessage, failed))
+        {
+            if (!failed)
+                return false;
+            // A device the queue never takes is left out, the rest still follows
+            logError("WebVisu", "snapshot client=%d channel=%u skipped, size=%u", clientId, (unsigned)(_snapshotNext + 1), (unsigned)_snapshotMessage.size());
+        }
+        _snapshotMessage.clear();
+        ++_snapshotNext;
     }
 
-    if (!openbusNetwork.webserver.sendToClient(SOCKET_URI, clientId, "{\"type\":\"snapshotEnd\"}", strlen("{\"type\":\"snapshotEnd\"}")))
+    if (!sendIfRoom(clientId, "{\"type\":\"snapshotEnd\"}", failed))
     {
-        logError("WebVisu", "snapshot abort client=%d stage=snapshotEnd sent=%u", clientId, (unsigned)sentDevices);
-        return;
+        if (failed)
+            logError("WebVisu", "snapshot abort client=%d stage=snapshotEnd", clientId);
+        return failed;
     }
-
-    const unsigned long duration = millis() - startedAt;
-    logDebug("WebVisu", "snapshot done client=%d sent=%u skipped=%u durationMs=%u heap=%u",
-            clientId, (unsigned)sentDevices, (unsigned)skippedChannels, (unsigned)duration, (unsigned)esp_get_free_heap_size());
+    logDebug("WebVisu", "snapshot done client=%d heap=%u", clientId, (unsigned)esp_get_free_heap_size());
 #endif
+    return true;
 }
 
-void WebVisuBridge::broadcastUpdate(const std::string& deviceJson)
-{
-#ifdef OPENBUS_WEBSERVER
-    std::string update = std::string("{\"type\":\"update\",\"device\":") + deviceJson + "}";
-    openbusNetwork.webserver.sendWebsocketMessage(SOCKET_URI, update.c_str());
-#endif
-}
-
+// Only marks the channel: the update is built and sent by loop() when the send queue has room
 void WebVisuBridge::broadcastChannelUpdate(uint8_t channelIndex)
 {
-    if (_bridge == nullptr)
-        return;
-
-    KnxChannelBase* channel = _bridge->getChannel(channelIndex);
-    if (channel == nullptr)
-        return;
-
-    broadcastUpdate(buildDeviceJson(*channel, channelIndex));
+    _updatePending[channelIndex] = true;
+    _anyUpdatePending = true;
 }
 
 void WebVisuBridge::ensureChangeHandlersRegistered()
