@@ -180,16 +180,10 @@ void KnxChannelLock::processInputKo(GroupObject &ko)
 std::string KnxChannelLock::currentValueAsString()
 {
     // <Enumeration Value="0" Id="%ENID%" Text="Entriegelt / Verriegelt"  />
-    // <Enumeration Value="1" Id="%ENID%" Text="Entsperrt / Versperrt"  />
+    // Value 1 was removed from the interface; devices that still store it are handled like 0 (default)
     // <Enumeration Value="2" Id="%ENID%" Text="Offen / Zu"  />
     switch (ParamBRI_CHLockDisplay)
     {
-        case 1:
-            if (_locking)
-                return "Versperren";
-            if (_unlocking)           
-                return "Entsperren";
-            return isLocked() ? "Versperrt" : "Entsperrt";
         case 2:
             if (_locking)
                 return "Schließen";
