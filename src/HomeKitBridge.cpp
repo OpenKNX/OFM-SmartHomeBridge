@@ -187,7 +187,9 @@ void HomeKitBridge::registerWebPages()
         res.send(html.c_str());
     });
     openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_POST, "/resetPairing", [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
-        homeSpan.processSerialCommand("U");
+        // The route exists before HomeSpan runs
+        if (homeSpan.getAutoPollTask() != nullptr)
+            homeSpan.processSerialCommand("U");
         res.setStatus(303);
         res.setHeader("Location", "/homekit");
         res.send("");

@@ -162,6 +162,9 @@ void HueBridge::processInputKo(GroupObject& groupObject)
 void HueBridge::registerWebPages()
 {
 #ifdef OPENBUS_WEBSERVER
+#ifndef ESPALEXA_ASYNC
+    espalexa.registerNetworkWebserverRoutes();
+#endif
     openbusNetwork.webserver.addMenuItem("Hue", "/hue", 51);
     openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/hue", [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
         std::string html;
