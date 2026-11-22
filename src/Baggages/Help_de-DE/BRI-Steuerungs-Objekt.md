@@ -5,7 +5,7 @@ Einstellung, ob das Gerät über einen Prozentwert oder lediglich über Öffnen/
 Mögliche Einstellungen:
 
 - Öffnen/Schließen  
-  1 Bit (empfohlen DPT-1.009)
+  1 Bit (empfohlen DPT 1.009)
 - Prozent  
-  1 Byte (empfohlen DPT-5.001)
+  1 Byte (empfohlen DPT 5.001)
 

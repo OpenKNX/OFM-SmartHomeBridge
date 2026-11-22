@@ -32,29 +32,29 @@ Dieser Gerätetyp entspricht einer schaltbaren Steckdose. Der Unterschied zu ein
 <!-- DOC -->
 ## Schloss
 
-Dieser Gerätetype wird für ein elektrisches Schloss verwendet. Zusätzlick gibt es eine Eingang für einen verklemmt Status
+Dieser Gerätetyp wird für ein elektrisches Schloss verwendet. Zusätzlich gibt es einen Eingang für den Status „Klemmt“.
 
 <!-- DOC -->
-### Objekt Sperren
+### Objekt 'Sperren'
 
-Definiert das Verhalten des Versperren Objekts.
+Definiert das Verhalten des Objekts 'Sperren'.
 
 - Verriegeln=0 / Entriegeln=1
 - Entriegeln=0 / Verriegeln=1
 
 <!-- DOC -->
-### Objekt Versperrt Rückmeldung
+### Objekt 'Verriegelt Rückmeldung'
 
-Beschreibt das Verhalten der Versperrt Status Rückmeldung vom Aktor.
+Beschreibt das Verhalten der Statusrückmeldung „Verriegelt“ vom Aktor.
 
 - Verriegelt=0 / Entriegelt=1
 - Entriegelt=0 / Verriegelt=1
 
 <!-- DOC -->
-### Objekte für Entriegeln / Verriegeln Aktorrueckmeldung
+### Objekte für 'Entriegeln' / 'Verriegeln' Aktorrückmeldung
 
 Blendet Objekte für "Entriegeln / Verriegeln Aktiv" ein.
-Diese Option ist Sinnvoll, wenn der Aktor den Status melden kann.
+Diese Option ist sinnvoll, wenn der Aktor den Status melden kann.
 
 <!-- DOC -->
 ## Lampe
@@ -64,7 +64,7 @@ Der Typ Lampe unterstützt verschiedene Lampenarten.
 <!-- DOC -->
 ### Lampenart
 
-- Ein/Aus  
+- Ein / Aus  
   Lampen, die ein- und ausgeschaltet werden können.
 - Dimmer  
   Lampen, deren Helligkeit über einen Prozentwert gesteuert wird.
@@ -192,7 +192,7 @@ Wird diese Einstellung verwendet, wird ein Stopp-Objekt eingeblendet. Über dies
 - nicht ändern  
   Die Lamellen behalten die letzte Vorgabe bei. 
   Das bedeutet, nach einer Fahrbewegung werden die Lamellen wieder in die vorherige Stellung gedreht.
-- 100% (schließen), wenn Fahrt von 0% Höhe startet  
+- 100% (schließen) wenn Fahrt von 0% Höhe startet  
   In dieser Einstellung werden bei einer Fahrt von 0% auf 100% die Lamellen am Ende in der geschlossenen Stellung beibehalten.
 - 100% (schließen) bei Fahrt nach unten, 0% (öffnen) bei Fahrt nach oben  
   Diese Einstellung entspricht dem natürlichen Verhalten der Lamellen bei Fahrbewegungen.  
@@ -248,8 +248,8 @@ Zur Auswahl steht:
 
 Auswahl, welche Betriebsart verwendet wird:
 
-- Heizen und Kühlen Automatik
-- Heizen oder Kühlen (manuelle Auswahl)
+- Heizen, Kühlen, Automatik
+- Heizen, Kühlen (Manuelle Auswahl)
 - Heizen
 - Kühlen        
 
@@ -257,19 +257,19 @@ Auswahl, welche Betriebsart verwendet wird:
 Abhängig von der Auswahl stehen für Heizen bzw. Kühlen folgende Einstellungen bereit.
 
 <!-- DOC HelpContext="ThermostatKoType" -->
-### Steuer-Objekt-Type
+### Steuer-Objekt-Typ
 
-Object, welches zur Steuerung verwendet werden soll.
+Objekt, welches zur Steuerung verwendet werden soll.
 
 - Einschalt- oder Sperrobjekt (DPT 1.*)
-  Mit dieser Einstellung, können Freigabe- oder Sperrobjekte verwendet werden.
-- HVAC
+  Mit dieser Einstellung können Freigabe- oder Sperrobjekte verwendet werden.
+- HVAC Kontrollmodus (DPT 20.105)
   Es kann ein einzelner Datenpunkt für Heizen, Kühlen, Automatikbetrieb und Ausschalten verwendet werden
 
 <!-- DOC HelpContext="ThermostatKoFeedback" -->
 ### Rückmeldungs-Objekt-Type
 
-Object, welches als Feedback vom Aktor verwendet wird.
+Objekt, welches als Feedback vom Aktor verwendet wird.
 
 - Einschalt- oder Sperrobjekt (DPT 1.*)
   Mit dieser Einstellung, können Freigabe- oder Sperrobjekte verwendet werden.
@@ -372,12 +372,12 @@ Typ des Kommunikationsobjekts:
 - DPT 1.xxx (Schalten)
 - DPT 5.xxx (1-Byte-Wert) 
 - DPT 5.001 (Prozentwert)
-- DPT 6.xxx (1-Byte-Wert mit Vorzeichen)
+- DPT 6.xxx (1-Byte-Wert-Vorzeichen)
 - DPT 7.xxx (2-Byte-Wert)
-- DPT 8.xxx (2-Byte-Wert mit Vorzeichen)
+- DPT 8.xxx (2-Byte-Wert-Vorzeichen)
 - DPT 9.xxx (2-Byte-Fließkomma)
 - DPT 12.xxx (4-Byte-Wert)
-- DPT 13.xxx (4-Byte-Wert mit Vorzeichen)
+- DPT 13.xxx (4-Byte-Wert-Vorzeichen)
 - DPT 14.xxx (4-Byte-Fließkomma)
 
 <!-- DOC -->
@@ -462,9 +462,9 @@ Einstellung, ob das Gerät über einen Prozentwert oder lediglich über Öffnen/
 Mögliche Einstellungen:
 
 - Öffnen/Schließen  
-  1 Bit (empfohlen DPT-1.009)
+  1 Bit (empfohlen DPT 1.009)
 - Prozent  
-  1 Byte (empfohlen DPT-5.001)
+  1 Byte (empfohlen DPT 5.001)
 
 <!-- DOC -->
 ## Öffnen/Schließen-Objekt
