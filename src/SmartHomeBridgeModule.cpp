@@ -185,6 +185,12 @@ void SmartHomeBridgeModule::setup()
   addBridge(new WebVisuBridge());
 #endif
 #endif
+  // Menu items and routes must exist before the OpenBUS webserver starts
+  if (webServer == nullptr && bridgeInterfaces != nullptr)
+  {
+    for (auto it = bridgeInterfaces->begin(); it != bridgeInterfaces->end(); ++it)
+      (*it)->registerWebPages();
+  }
 #else
   startBridge();
 #endif
@@ -332,10 +338,9 @@ void SmartHomeBridgeModule::startBridge()
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
   for (auto it = bridgeInterfaces->begin(); it != bridgeInterfaces->end(); ++it)
   {  
+    // Pages of the OpenBUS webserver are registered in setup()
     if (webServer != nullptr)
       (*it)->initWebServer(*webServer);
-    else
-      (*it)->registerWebPages();
   }
 #endif
   for (auto it = bridgeInterfaces->begin(); it != bridgeInterfaces->end(); ++it)

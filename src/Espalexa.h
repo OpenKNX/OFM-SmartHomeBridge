@@ -83,6 +83,7 @@ private:
   #endif
   bool serverOwner = false;
   bool useOpenBusWebserver = false;
+  bool openBusRoutesRegistered = false;
   bool discoverable = true;
   bool udpConnected = false;
   bool enableSubnetFilter = false;  // default false for backward compatibility
@@ -280,32 +281,14 @@ private:
     EA_DEBUGLN(buf);
   }
   
-  void startHttpServer()
+#if defined(OPENBUS_WEBSERVER) && !defined(ESPALEXA_ASYNC)
+public:
+  // Routes on the OpenBUS webserver. Call before that server starts; begin() only adds them if still missing.
+  void registerNetworkWebserverRoutes()
   {
-
-    #ifdef ESPALEXA_ASYNC
-    if (serverAsync == nullptr) {
-      serverAsync = new AsyncWebServer(webserverPort);
-      serverAsync->onNotFound([this](AsyncWebServerRequest *request){this->server = request; this->serveNotFound();});
-    }
-    
-    serverAsync->onRequestBody([this](AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total){
-      char b[len +1];
-      b[len] = 0;
-      memcpy(b, data, len);
-      this->body = b; //save the body so we can use it for the API call
-      EA_DEBUG("Received body: ");
-      EA_DEBUGLN(this->body);
-    });
-    #ifndef ESPALEXA_NO_SUBPAGE
-    serverAsync->on("/espalexa", HTTP_GET, [this](AsyncWebServerRequest *request){this->server = request; this->servePage();});
-    #endif
-    serverAsync->on("/description.xml", HTTP_GET, [=](AsyncWebServerRequest *request){this->server = request; this->serveDescription();});
-    serverAsync->begin();
-    
-    #else
-#ifdef OPENBUS_WEBSERVER
-    if (useOpenBusWebserver)
+    if (openBusRoutesRegistered) return;
+    openBusRoutesRegistered = true;
+    useOpenBusWebserver = true;
     {
       #ifndef ESPALEXA_NO_SUBPAGE
       openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/espalexa", [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
@@ -383,6 +366,39 @@ private:
       openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/api/*", apiRouteHandler);
       openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_POST, "/api/*", apiRouteHandler);
       openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_PUT, "/api/*", apiRouteHandler);
+    }
+  }
+private:
+#endif
+
+  void startHttpServer()
+  {
+
+    #ifdef ESPALEXA_ASYNC
+    if (serverAsync == nullptr) {
+      serverAsync = new AsyncWebServer(webserverPort);
+      serverAsync->onNotFound([this](AsyncWebServerRequest *request){this->server = request; this->serveNotFound();});
+    }
+    
+    serverAsync->onRequestBody([this](AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total){
+      char b[len +1];
+      b[len] = 0;
+      memcpy(b, data, len);
+      this->body = b; //save the body so we can use it for the API call
+      EA_DEBUG("Received body: ");
+      EA_DEBUGLN(this->body);
+    });
+    #ifndef ESPALEXA_NO_SUBPAGE
+    serverAsync->on("/espalexa", HTTP_GET, [this](AsyncWebServerRequest *request){this->server = request; this->servePage();});
+    #endif
+    serverAsync->on("/description.xml", HTTP_GET, [=](AsyncWebServerRequest *request){this->server = request; this->serveDescription();});
+    serverAsync->begin();
+    
+    #else
+#ifdef OPENBUS_WEBSERVER
+    if (useOpenBusWebserver)
+    {
+      registerNetworkWebserverRoutes();
       return;
     }
 #endif
