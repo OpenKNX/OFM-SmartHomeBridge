@@ -1,6 +1,7 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
 
+#include <atomic>
 #include <string>
 #include <vector>
 #include <functional>
@@ -40,7 +41,6 @@ class WebVisuBridge : public BridgeBase
     virtual bool processCommand(const std::string cmd, bool diagnoseKo) override;
     virtual void showHelp() override;
 
-    void broadcastUpdate(const std::string& deviceJson);
     void broadcastChannelUpdate(uint8_t channelIndex);
 
   private:
@@ -50,6 +50,11 @@ class WebVisuBridge : public BridgeBase
     SmartHomeBridgeModule* _bridge = nullptr;
     std::vector<std::string> _pendingCommands;
     std::vector<int> _pendingSnapshotClients;
+    std::vector<int> _socketClients;      // connected clients of SOCKET_URI, loop task only
+    int _snapshotNext = -1;               // front snapshot client: -1 = begin not sent, else next channel
+    std::string _snapshotMessage;         // built device message waiting for room in the send queue
+    std::atomic<bool> _updatePending[256] = {}; // changed channels, sent from loop()
+    std::atomic<bool> _anyUpdatePending{false};
     std::vector<MainFunctionChangedHandler> _channelChangedHandlers;
     std::vector<bool> _channelChangedHandlerRegistered;
     std::vector<class WebVisuWidgetBase*> _webVisuWidgets;
@@ -58,6 +63,7 @@ class WebVisuBridge : public BridgeBase
     void processPendingCommands();
     void queueSnapshotForClient(int clientId);
     void processPendingSnapshots();
+    void processPendingUpdates();
     bool isSocketClientConnected(int clientId) const;
     void processCommandMessage(const std::string& message);
     void ensureChangeHandlersRegistered();
@@ -81,7 +87,8 @@ class WebVisuBridge : public BridgeBase
     void handleDetailRequest(const OpenBUS::Network::WebRequest& req, OpenBUS::Network::WebResponse& res) const;
     void handleImageRequest(const OpenBUS::Network::WebRequest& req, OpenBUS::Network::WebResponse& res) const;
 
-    void sendSnapshotToClient(int clientId);
+    bool sendSnapshotToClient(int clientId);
+    bool sendIfRoom(int clientId, const std::string& message, bool& failed);
 
     static bool startsWith(const std::string& value, const std::string& prefix);
     static std::string jsonEscape(const std::string& input);
