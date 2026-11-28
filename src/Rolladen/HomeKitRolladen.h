@@ -1,7 +1,7 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
 
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelRolladen.h"
 
 class HomeKitRolladen : public RolladenBridge
@@ -11,10 +11,10 @@ private:
 
     int device;
     uint8_t receivedTargetPosition = NoReceivedTargetPosition;
-    Characteristic::CurrentPosition *currentPosition;
-    Characteristic::TargetPosition *targetPosition;
-    Characteristic::PositionState *positionState;
-    class ServiceImplementation : public Service::WindowCovering
+    HomeKit::Characteristic::CurrentPosition *currentPosition;
+    HomeKit::Characteristic::TargetPosition *targetPosition;
+    HomeKit::Characteristic::PositionState *positionState;
+    class ServiceImplementation : public HomeKit::Service::WindowCovering
     {
         HomeKitRolladen* parent;
         virtual bool update() override

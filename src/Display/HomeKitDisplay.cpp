@@ -15,10 +15,7 @@ void HomeKitDisplay::createAccessory()
         case DisplayType::DisplayTypeHumidity:
         case DisplayType::DisplayTypeLux:
         {
-            new SpanAccessory(device);
-                new Service::AccessoryInformation();
-                new Characteristic::Identify();
-                new Characteristic::Name(_channel->getNameInUTF8());
+            new HomeKit::Accessory(device, _channel->getNameInUTF8());
         }
         break;
     }
@@ -30,18 +27,18 @@ void HomeKitDisplay::setup(uint8_t _channelIndex)
     {
         case DisplayType::DisplayTypeTemperature:
             createAccessory();
-            new Service::TemperatureSensor();
-            currentValue = new Characteristic::CurrentTemperature();
+            new HomeKit::Service::TemperatureSensor();
+            currentValue = new HomeKit::Characteristic::CurrentTemperature();
             break;
         case DisplayType::DisplayTypeHumidity:
             createAccessory();
-            new Service::HumiditySensor();
-            currentValue = new Characteristic::CurrentRelativeHumidity();
+            new HomeKit::Service::HumiditySensor();
+            currentValue = new HomeKit::Characteristic::CurrentRelativeHumidity();
             break;
         case DisplayType::DisplayTypeLux:
             createAccessory();
-            new Service::LightSensor();
-            currentValue = new Characteristic::CurrentAmbientLightLevel();
+            new HomeKit::Service::LightSensor();
+            currentValue = new HomeKit::Characteristic::CurrentAmbientLightLevel();
             break;
         default:
             Serial.print("Unkown Display Type ");

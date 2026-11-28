@@ -3,5 +3,8 @@
   "version": "0.5.0",
   "dependencies": {
 
+  },
+  "build": {
+    "extraScript": "scripts/esp_homekit_sdk.py"
   }
 }

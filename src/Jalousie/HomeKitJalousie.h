@@ -1,7 +1,7 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
 
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelJalousie.h"
 #include "../Rolladen/HomeKitRolladen.h"
 
@@ -9,8 +9,8 @@ class HomeKitJalousie : public HomeKitRolladen
 {
     const static int NoReceivedTargetAngle = 255;
 private:
-    Characteristic::CurrentHorizontalTiltAngle *currentHorizontalTiltAngle;
-    Characteristic::TargetHorizontalTiltAngle *targetHorizontalTiltAngle;
+    HomeKit::Characteristic::CurrentHorizontalTiltAngle *currentHorizontalTiltAngle;
+    HomeKit::Characteristic::TargetHorizontalTiltAngle *targetHorizontalTiltAngle;
     int receivedTargetAngle = NoReceivedTargetAngle;
 public:
     HomeKitJalousie(int device);

@@ -1,17 +1,17 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelThermostat.h"
 
 class HomeKitThermostat : public ThermostatBridge
 {
     int device;
-    Characteristic::CurrentHeatingCoolingState *currentHeaterCoolerState;
-    Characteristic::TargetHeatingCoolingState *targetHeaterCoolerState;
-    Characteristic::CurrentTemperature *currentTemperature;
-    Characteristic::TargetTemperature *targetTemperature;
-    Characteristic::TemperatureDisplayUnits *temperatureDisplayUnits;
-    class ServiceImplementation : public Service::Thermostat
+    HomeKit::Characteristic::CurrentHeatingCoolingState *currentHeaterCoolerState;
+    HomeKit::Characteristic::TargetHeatingCoolingState *targetHeaterCoolerState;
+    HomeKit::Characteristic::CurrentTemperature *currentTemperature;
+    HomeKit::Characteristic::TargetTemperature *targetTemperature;
+    HomeKit::Characteristic::TemperatureDisplayUnits *temperatureDisplayUnits;
+    class ServiceImplementation : public HomeKit::Service::Thermostat
     {
         HomeKitThermostat* parent;
         bool update() override

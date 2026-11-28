@@ -10,10 +10,7 @@ HomeKitSwitch::HomeKitSwitch(int device) :
 
 void HomeKitSwitch::setup(uint8_t _channelIndex)
 {
-    new SpanAccessory(device);
-        new Service::AccessoryInformation();
-        new Characteristic::Identify();
-        new Characteristic::Name(_channel->getNameInUTF8());
+    new HomeKit::Accessory(device, _channel->getNameInUTF8());
     switch (ParamBRI_CHDeviceType)
     {
         case 10: 
@@ -26,7 +23,7 @@ void HomeKitSwitch::setup(uint8_t _channelIndex)
           new ServiceImplementationLightBulb(this);
           break;
     }
-    power = new Characteristic::On();
+    power = new HomeKit::Characteristic::On();
 }
 
 boolean HomeKitSwitch::update()

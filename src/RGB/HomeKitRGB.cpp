@@ -10,15 +10,12 @@ HomeKitRGB::HomeKitRGB(int device) :
 
 void HomeKitRGB::setup(uint8_t _channelIndex)
 {
-    new SpanAccessory(device);
-        new Service::AccessoryInformation();
-        new Characteristic::Identify();
-        new Characteristic::Name(_channel->getNameInUTF8());
+    new HomeKit::Accessory(device, _channel->getNameInUTF8());
     new ServiceImplementation(this);
-        power = new Characteristic::On();
-        brighness = new Characteristic::Brightness();
-        saturation = new Characteristic::Saturation();
-        hue = new Characteristic::Hue();
+        power = new HomeKit::Characteristic::On();
+        brighness = new HomeKit::Characteristic::Brightness();
+        saturation = new HomeKit::Characteristic::Saturation();
+        hue = new HomeKit::Characteristic::Hue();
 }
 
 boolean HomeKitRGB::update()

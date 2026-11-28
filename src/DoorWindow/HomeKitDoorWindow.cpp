@@ -10,34 +10,31 @@ HomeKitDoorWindow::HomeKitDoorWindow(int device) :
 void HomeKitDoorWindow::setup(uint8_t _channelIndex)
 {
     type = (DoorWindowType) ParamBRI_CHDeviceType;
-    new SpanAccessory(device);
-        new Service::AccessoryInformation();
-        new Characteristic::Identify();
-        new Characteristic::Name(_channel->getNameInUTF8());
+    new HomeKit::Accessory(device, _channel->getNameInUTF8());
     switch (type)
     {
          case DoorWindowType::Window:
             new ServiceImplementationWindow(this);
-                currentPosition = new Characteristic::CurrentPosition();
-                targetPosition = new Characteristic::TargetPosition();
-                positionState = new Characteristic::PositionState();
+                currentPosition = new HomeKit::Characteristic::CurrentPosition();
+                targetPosition = new HomeKit::Characteristic::TargetPosition();
+                positionState = new HomeKit::Characteristic::PositionState();
                 if (ParamBRI_CHDoorWindowObstructionDetection == 1 && ParamBRI_CHDoorWindowMotor == 1)
-                    obstructionDetected = new Characteristic::ObstructionDetected();
+                    obstructionDetected = new HomeKit::Characteristic::ObstructionDetected();
                 break;
         case DoorWindowType::Door:
             new ServiceImplementationDoor(this);
-                currentPosition = new Characteristic::CurrentPosition();
-                targetPosition = new Characteristic::TargetPosition();
-                positionState = new Characteristic::PositionState();
+                currentPosition = new HomeKit::Characteristic::CurrentPosition();
+                targetPosition = new HomeKit::Characteristic::TargetPosition();
+                positionState = new HomeKit::Characteristic::PositionState();
                 if (ParamBRI_CHDoorWindowObstructionDetection == 1 && ParamBRI_CHDoorWindowMotor == 1)
-                    obstructionDetected = new Characteristic::ObstructionDetected();
+                    obstructionDetected = new HomeKit::Characteristic::ObstructionDetected();
                 break;
          case DoorWindowType::GarageDoor:
             new ServiceImplementationGarageDoor(this);
-                currentDoorState = new Characteristic::CurrentDoorState();
-                targetDoorState = new Characteristic::TargetDoorState();
+                currentDoorState = new HomeKit::Characteristic::CurrentDoorState();
+                targetDoorState = new HomeKit::Characteristic::TargetDoorState();
                 if (ParamBRI_CHDoorWindowObstructionDetection == 1 && ParamBRI_CHDoorWindowMotor == 1)
-                    obstructionDetected = new Characteristic::ObstructionDetected();
+                    obstructionDetected = new HomeKit::Characteristic::ObstructionDetected();
                 break;
        break;
     }

@@ -1,14 +1,14 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
 
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelScene.h"
 
 class HomeKitScene : public SceneBridge
 {
     int device;
-    Characteristic::On *power;
-    class ServiceImplementationLightBulb : public Service::LightBulb
+    HomeKit::Characteristic::On *power;
+    class ServiceImplementationLightBulb : public HomeKit::Service::LightBulb
     {
         HomeKitScene* parent;
         bool update() override

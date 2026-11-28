@@ -10,8 +10,8 @@ HomeKitJalousie::HomeKitJalousie(int device) :
 void HomeKitJalousie::setup(uint8_t _channelIndex)
 {
     HomeKitRolladen::setup(_channelIndex);
-    currentHorizontalTiltAngle = new Characteristic::CurrentHorizontalTiltAngle(0);
-    targetHorizontalTiltAngle = new Characteristic::TargetHorizontalTiltAngle(0);
+    currentHorizontalTiltAngle = new HomeKit::Characteristic::CurrentHorizontalTiltAngle(0);
+    targetHorizontalTiltAngle = new HomeKit::Characteristic::TargetHorizontalTiltAngle(0);
 }
 
 boolean HomeKitJalousie::update()

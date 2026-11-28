@@ -9,13 +9,10 @@ HomeKitMedia::HomeKitMedia(int device) :
 
 void HomeKitMedia::setup(uint8_t _channelIndex)
 {
-    new SpanAccessory(device);
-        new Service::AccessoryInformation();
-        new Characteristic::Identify();
-        new Characteristic::Name(_channel->getNameInUTF8());
+    new HomeKit::Accessory(device, _channel->getNameInUTF8());
     new ServiceImplementation(this);
-        power = new Characteristic::On();
-        level = new Characteristic::Brightness();
+        power = new HomeKit::Characteristic::On();
+        level = new HomeKit::Characteristic::Brightness();
 }
 
 boolean HomeKitMedia::update()

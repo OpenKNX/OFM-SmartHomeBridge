@@ -8,10 +8,7 @@ HomeKitAlarm::HomeKitAlarm(int device) :
 
 void HomeKitAlarm::createAccessory()
 {
-    new SpanAccessory(device);
-        new Service::AccessoryInformation();
-        new Characteristic::Identify();
-        new Characteristic::Name(_channel->getNameInUTF8());
+    new HomeKit::Accessory(device, _channel->getNameInUTF8());
 }
 
 void HomeKitAlarm::setup(uint8_t _channelIndex)
@@ -20,38 +17,38 @@ void HomeKitAlarm::setup(uint8_t _channelIndex)
     {
         case AlarmType::AlarmTypeContact:
             createAccessory();
-            new Service::ContactSensor();
-            currentValue = new Characteristic::ContactSensorState(0);
+            new HomeKit::Service::ContactSensor();
+            currentValue = new HomeKit::Characteristic::ContactSensorState(0);
             break;
         case AlarmType::AlarmTypeMotion:
             createAccessory();
-            new Service::MotionSensor();
-            currentValue = new Characteristic::MotionDetected();
+            new HomeKit::Service::MotionSensor();
+            currentValue = new HomeKit::Characteristic::MotionDetected();
             break;
         case AlarmType::AlarmTypeOccupancy:
             createAccessory();
-            new Service::OccupancySensor();
-            currentValue = new Characteristic::OccupancyDetected();
+            new HomeKit::Service::OccupancySensor();
+            currentValue = new HomeKit::Characteristic::OccupancyDetected();
             break;
         case AlarmType::AlarmTypeLeak:
             createAccessory();
-            new Service::LeakSensor();
-            currentValue = new Characteristic::LeakDetected();
+            new HomeKit::Service::LeakSensor();
+            currentValue = new HomeKit::Characteristic::LeakDetected();
             break;
         case AlarmType::AlarmTypeSmoke:
             createAccessory();
-            new Service::SmokeSensor();
-            currentValue = new Characteristic::SmokeDetected();
+            new HomeKit::Service::SmokeSensor();
+            currentValue = new HomeKit::Characteristic::SmokeDetected();
             break;
         case AlarmType::AlarmTypeCarbonDioxid:
             createAccessory();
-            new Service::CarbonDioxideSensor();
-            currentValue = new Characteristic::CarbonDioxideDetected();
+            new HomeKit::Service::CarbonDioxideSensor();
+            currentValue = new HomeKit::Characteristic::CarbonDioxideDetected();
             break;
         case AlarmType::AlarmTypeCarbonMonoxid:
             createAccessory();
-            new Service::CarbonMonoxideSensor();
-            currentValue = new Characteristic::CarbonMonoxideDetected();
+            new HomeKit::Service::CarbonMonoxideSensor();
+            currentValue = new HomeKit::Characteristic::CarbonMonoxideDetected();
             break;
         default:
             Serial.print("Unkown Sensor Type ");

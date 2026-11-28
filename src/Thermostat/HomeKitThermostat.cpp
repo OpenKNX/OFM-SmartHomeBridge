@@ -8,17 +8,14 @@ HomeKitThermostat::HomeKitThermostat(int device) :
 
 void HomeKitThermostat::setup(uint8_t _channelIndex)
 {
-    new SpanAccessory(device);
-        new Service::AccessoryInformation();
-        new Characteristic::Identify();
-        new Characteristic::Name(_channel->getNameInUTF8());
+    new HomeKit::Accessory(device, _channel->getNameInUTF8());
     new ServiceImplementation(this);
-        currentHeaterCoolerState = new Characteristic::CurrentHeatingCoolingState();
-        targetHeaterCoolerState = new Characteristic::TargetHeatingCoolingState();
-        currentTemperature = new Characteristic::CurrentTemperature();
-        targetTemperature = new Characteristic::TargetTemperature(KnxChannelThermostat::DEFAULT_TEMPERATURE);
+        currentHeaterCoolerState = new HomeKit::Characteristic::CurrentHeatingCoolingState();
+        targetHeaterCoolerState = new HomeKit::Characteristic::TargetHeatingCoolingState();
+        currentTemperature = new HomeKit::Characteristic::CurrentTemperature();
+        targetTemperature = new HomeKit::Characteristic::TargetTemperature(KnxChannelThermostat::DEFAULT_TEMPERATURE);
         targetTemperature->setRange(10.0, 38.0, 0.5);
-        temperatureDisplayUnits = new Characteristic::TemperatureDisplayUnits();
+        temperatureDisplayUnits = new HomeKit::Characteristic::TemperatureDisplayUnits();
     ThermostatDisplayUnit unit = _channel->GetDisplayTemperaturUnit();
     switch (unit)
     {

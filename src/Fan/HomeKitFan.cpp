@@ -10,16 +10,13 @@ HomeKitFan::HomeKitFan(int device) :
 
 void HomeKitFan::setup(uint8_t _channelIndex)
 {  
-    new SpanAccessory(device);
-        new Service::AccessoryInformation();
-        new Characteristic::Identify();
-        new Characteristic::Name(_channel->getNameInUTF8());
+    new HomeKit::Accessory(device, _channel->getNameInUTF8());
     new ServiceImplementation(this);
-        active = new Characteristic::Active();
+        active = new HomeKit::Characteristic::Active();
         if (ParamBRI_CHFanAutomatic != 0)
         {
-            currentFanState = new Characteristic::CurrentFanState(0);
-            targetFanState = new Characteristic::TargetFanState(0);
+            currentFanState = new HomeKit::Characteristic::CurrentFanState(0);
+            targetFanState = new HomeKit::Characteristic::TargetFanState(0);
         }
 }
 

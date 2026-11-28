@@ -8,14 +8,11 @@ HomeKitRolladen::HomeKitRolladen(int device) :
 
 void HomeKitRolladen::setup(uint8_t _channelIndex)
 {
-    new SpanAccessory(device);
-        new Service::AccessoryInformation();
-        new Characteristic::Identify();
-        new Characteristic::Name(_channel->getNameInUTF8());
+    new HomeKit::Accessory(device, _channel->getNameInUTF8());
     new ServiceImplementation(this);
-       currentPosition = new Characteristic::CurrentPosition(100);
-       targetPosition = new Characteristic::TargetPosition(100);
-       positionState = new Characteristic::PositionState();
+       currentPosition = new HomeKit::Characteristic::CurrentPosition(100);
+       targetPosition = new HomeKit::Characteristic::TargetPosition(100);
+       positionState = new HomeKit::Characteristic::PositionState();
 }
 
 boolean HomeKitRolladen::update()

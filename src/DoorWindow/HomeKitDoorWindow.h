@@ -2,7 +2,7 @@
 
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
 
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelDoorWindow.h"
 
 enum DoorWindowType
@@ -19,15 +19,15 @@ private:
 
     int device;
     uint8_t receivedTargetPosition = NoReceivedTargetPosition;
-    Characteristic::CurrentPosition *currentPosition = nullptr;
-    Characteristic::TargetPosition *targetPosition = nullptr;
-    Characteristic::PositionState *positionState = nullptr;
-    Characteristic::CurrentDoorState *currentDoorState = nullptr;
-    Characteristic::TargetDoorState *targetDoorState = nullptr;
-    Characteristic::ObstructionDetected *obstructionDetected = nullptr;
+    HomeKit::Characteristic::CurrentPosition *currentPosition = nullptr;
+    HomeKit::Characteristic::TargetPosition *targetPosition = nullptr;
+    HomeKit::Characteristic::PositionState *positionState = nullptr;
+    HomeKit::Characteristic::CurrentDoorState *currentDoorState = nullptr;
+    HomeKit::Characteristic::TargetDoorState *targetDoorState = nullptr;
+    HomeKit::Characteristic::ObstructionDetected *obstructionDetected = nullptr;
     DoorWindowType type;
 
-    class ServiceImplementationDoor : public Service::Door
+    class ServiceImplementationDoor : public HomeKit::Service::Door
     {
         HomeKitDoorWindow* parent;
         virtual bool update() override
@@ -39,7 +39,7 @@ private:
         {
         }
     };
-    class ServiceImplementationWindow : public Service::Window
+    class ServiceImplementationWindow : public HomeKit::Service::Window
     {
         HomeKitDoorWindow* parent;
         virtual bool update() override
@@ -51,7 +51,7 @@ private:
         {
         }
     };
-    class ServiceImplementationGarageDoor : public Service::GarageDoorOpener
+    class ServiceImplementationGarageDoor : public HomeKit::Service::GarageDoorOpener
     {
         HomeKitDoorWindow* parent;
         virtual bool update() override

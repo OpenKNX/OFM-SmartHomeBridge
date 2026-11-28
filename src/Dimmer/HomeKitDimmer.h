@@ -1,15 +1,15 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
 
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelDimmer.h"
 
 class HomeKitDimmer : public DimmerBridge
 {
     int device;
-    Characteristic::On *power;
-    Characteristic::Brightness *level;
-    class ServiceImplementation : public Service::LightBulb
+    HomeKit::Characteristic::On *power;
+    HomeKit::Characteristic::Brightness *level;
+    class ServiceImplementation : public HomeKit::Service::LightBulb
     {
         HomeKitDimmer* parent;
         virtual bool update() override

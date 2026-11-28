@@ -3,6 +3,7 @@
 #include "hardware.h"
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
 #include <WiFi.h>
+#include <Update.h>
 #include "HomeKitBridge.h"
 #include "HueBridge.h"
 #ifdef OPENBUS_WEBSERVER

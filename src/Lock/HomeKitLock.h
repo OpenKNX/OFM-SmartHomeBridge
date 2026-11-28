@@ -1,7 +1,7 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
 
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelLock.h"
 
 class HomeKitLock : public LockBridge
@@ -13,10 +13,10 @@ class HomeKitLock : public LockBridge
     bool _locking = false;
     bool _targetStateInitialized = false;
     volatile bool _ignoreUpdate = false;
-    Characteristic::LockCurrentState *lockCurrentState;
-    Characteristic::LockTargetState *lockTargetState;
+    HomeKit::Characteristic::LockCurrentState *lockCurrentState;
+    HomeKit::Characteristic::LockTargetState *lockTargetState;
    
-    class ServiceImplementationLock : public Service::LockMechanism
+    class ServiceImplementationLock : public HomeKit::Service::LockMechanism
     {
         HomeKitLock* parent;
         bool update() override
@@ -29,7 +29,7 @@ class HomeKitLock : public LockBridge
         }
     };
     void updateState();
-    void updateTargetState(Characteristic::LockTargetState::Value_t targetState);
+    void updateTargetState(HomeKit::Characteristic::LockTargetState::Value_t targetState);
 public:
     HomeKitLock(int device);
     virtual void setup(uint8_t _channelIndex) override;

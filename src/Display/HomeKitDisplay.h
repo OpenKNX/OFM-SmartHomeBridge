@@ -1,13 +1,13 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
 
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelDisplay.h"
 
 class HomeKitDisplay : public DeviceBridge
 {
     int device;
-    SpanCharacteristic *currentValue = nullptr;
+    HomeKit::CharacteristicBase *currentValue = nullptr;
 public:
     HomeKitDisplay(int device);
     virtual void setup(uint8_t _channelIndex) override;

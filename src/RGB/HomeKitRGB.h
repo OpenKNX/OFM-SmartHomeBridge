@@ -1,17 +1,17 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
 
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelRGB.h"
 
 class HomeKitRGB : public RGBBridge
 {
     int device;
-    Characteristic::On *power;
-    Characteristic::Brightness *brighness;
-    Characteristic::Saturation *saturation;
-    Characteristic::Hue *hue;
-    class ServiceImplementation : public Service::LightBulb
+    HomeKit::Characteristic::On *power;
+    HomeKit::Characteristic::Brightness *brighness;
+    HomeKit::Characteristic::Saturation *saturation;
+    HomeKit::Characteristic::Hue *hue;
+    class ServiceImplementation : public HomeKit::Service::LightBulb
     {
         HomeKitRGB* parent;
         virtual bool update() override

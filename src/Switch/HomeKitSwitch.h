@@ -1,14 +1,14 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
 
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelSwitch.h"
 
 class HomeKitSwitch : public SwitchBridge
 {
     int device;
-    Characteristic::On *power;
-    class ServiceImplementationLightBulb : public Service::LightBulb
+    HomeKit::Characteristic::On *power;
+    class ServiceImplementationLightBulb : public HomeKit::Service::LightBulb
     {
         HomeKitSwitch* parent;
         bool update() override
@@ -20,7 +20,7 @@ class HomeKitSwitch : public SwitchBridge
         {
         }
     };
-    class ServiceImplementationSwitch : public Service::Switch
+    class ServiceImplementationSwitch : public HomeKit::Service::Switch
     {
         HomeKitSwitch* parent;
         bool update() override
@@ -32,7 +32,7 @@ class HomeKitSwitch : public SwitchBridge
         {
         }
     };
-    class ServiceImplementationOutlet : public Service::Outlet
+    class ServiceImplementationOutlet : public HomeKit::Service::Outlet
     {
         HomeKitSwitch* parent;
         bool update() override

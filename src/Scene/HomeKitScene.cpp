@@ -10,12 +10,9 @@ HomeKitScene::HomeKitScene(int device) :
 
 void HomeKitScene::setup(uint8_t _channelIndex)
 {
-    new SpanAccessory(device);
-        new Service::AccessoryInformation();
-        new Characteristic::Identify();
-        new Characteristic::Name(_channel->getNameInUTF8());
+    new HomeKit::Accessory(device, _channel->getNameInUTF8());
     new ServiceImplementationLightBulb(this);
-    power = new Characteristic::On();
+    power = new HomeKit::Characteristic::On();
 }
 
 boolean HomeKitScene::update()

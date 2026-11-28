@@ -1,17 +1,17 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
 
-#include "HomeSpan.h"
+#include "../HomeKitSdk/HomeKitSdk.h"
 #include "KnxChannelFan.h"
 
 class HomeKitFan : public FanBridge
 {
     int device;
-    Characteristic::CurrentFanState *currentFanState = nullptr;
-    Characteristic::TargetFanState *targetFanState = nullptr;
-    Characteristic::Active *active;
+    HomeKit::Characteristic::CurrentFanState *currentFanState = nullptr;
+    HomeKit::Characteristic::TargetFanState *targetFanState = nullptr;
+    HomeKit::Characteristic::Active *active;
     bool automatic = false;
-    class ServiceImplementation : public Service::Fan
+    class ServiceImplementation : public HomeKit::Service::Fan
     {
         HomeKitFan* parent;
         bool update() override
