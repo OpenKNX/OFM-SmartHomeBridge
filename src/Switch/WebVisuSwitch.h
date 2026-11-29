@@ -1,31 +1,20 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
 
-#include <string>
-
 #include "KnxChannelSwitch.h"
 #include "../WebVisuWidgetBase.h"
-
-class WebVisuBridge;
 
 class WebVisuSwitch : public SwitchBridge, public WebVisuWidgetBase
 {
   public:
-    explicit WebVisuSwitch(WebVisuBridge* webVisuBridge);
-    virtual void setWebVisuName(const std::string& name) override;
+    explicit WebVisuSwitch(WebVisuBridge* webVisuBridge) : WebVisuWidgetBase(webVisuBridge) {}
+
     virtual void setPower(bool on) override;
-    virtual std::string webVisuKind() const override;
-    virtual std::string webVisuOverviewHtml(uint8_t channelIndex) const override;
-    virtual std::string webVisuDetailHtml(uint8_t channelIndex) const override;
-    virtual std::string webVisuJson(uint8_t channelIndex) const override;
-    virtual bool webVisuHandleCommand(const std::string& action, const std::string& message) override;
-    static std::string buildDeviceJson(uint8_t channelIndex, const std::string& name, bool power);
-    static std::string renderWidgetHtml(uint8_t channelIndex, const std::string& name, bool power);
+    virtual uint8_t webVisuKind() const override { return WebVisuProtocol::KindSwitch; }
+    virtual bool webVisuCommand(uint8_t op, const uint8_t* args, size_t len) override;
 
   private:
-    std::string _name = "Unbenannt";
     bool _power = false;
-    WebVisuBridge* _webVisuBridge;
 };
 
 #endif

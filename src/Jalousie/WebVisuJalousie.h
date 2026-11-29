@@ -1,29 +1,20 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
 
-#include <string>
-
 #include "KnxChannelJalousie.h"
 #include "../Rolladen/WebVisuRolladen.h"
 
-class WebVisuBridge;
-
 class WebVisuJalousie : public WebVisuRolladen
 {
-public:
-    explicit WebVisuJalousie(WebVisuBridge* webVisuBridge);
+  public:
+    explicit WebVisuJalousie(WebVisuBridge* webVisuBridge) : WebVisuRolladen(webVisuBridge) {}
 
     virtual void setSlatPosition(uint8_t slatPosition) override;
+    virtual uint8_t webVisuKind() const override { return WebVisuProtocol::KindJalousie; }
+    virtual size_t webVisuEncodeState(uint8_t* buf, size_t maxLen) const override;
+    virtual bool webVisuCommand(uint8_t op, const uint8_t* args, size_t len) override;
 
-    virtual std::string webVisuKind() const override;
-    virtual bool webVisuHandleCommand(const std::string& action, const std::string& message) override;
-
-protected:
-    virtual std::string webVisuCardTypeLabel() const override;
-    virtual std::string webVisuExtraControlsHtml(uint8_t channelIndex) const override;
-    virtual std::string webVisuExtraJsonFields(uint8_t channelIndex) const override;
-
-private:
+  private:
     uint8_t _slatPosition = 0;
 };
 

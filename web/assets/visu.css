@@ -1,0 +1,181 @@
+/* Web visualisation of the SmartHomeBridge (page /visu). Scoped to #visu: assets are global. */
+.visu {
+    --vc-accent: #449841;
+    --vc-border: #d5d5d5;
+    --vc-muted: #666;
+    --vc-bg: #fff;
+    --vc-soft: #f4f4f4;
+    max-width: 1100px;
+}
+
+.visu h1 {
+    margin-bottom: .6em;
+}
+
+.visu-info {
+    color: var(--vc-muted);
+    margin-bottom: 1em;
+    min-height: 1.2em;
+}
+
+.visu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+.vc {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--vc-border);
+    border-radius: 8px;
+    background: var(--vc-bg);
+    cursor: pointer;
+    min-width: 0;
+}
+
+.vc:hover {
+    border-color: var(--vc-accent);
+}
+
+.vc-icon {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 4px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--vc-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vc-icon.click {
+    cursor: pointer;
+}
+
+.vc-icon.click:hover {
+    background: #e4efe3;
+}
+
+.vc-icon img {
+    max-width: 36px;
+    max-height: 36px;
+}
+
+/* Monochrome icons tinted by state */
+.vc-icon img.rc {
+    filter: brightness(0) saturate(100%);
+}
+
+.vc-icon img.rc.on {
+    filter: brightness(0) saturate(100%) invert(48%) sepia(52%) saturate(560%) hue-rotate(68deg) brightness(92%) contrast(88%);
+}
+
+.vc-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.vc-name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vc-val {
+    color: var(--vc-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vc.on .vc-val {
+    color: var(--vc-accent);
+    font-weight: 600;
+}
+
+.vc.stale {
+    opacity: .5;
+}
+
+/* Detail view */
+.vd {
+    max-width: 520px;
+    border: 1px solid var(--vc-border);
+    border-radius: 8px;
+    padding: 14px;
+    background: var(--vc-bg);
+}
+
+.vd .vc {
+    border: 0;
+    padding: 0 0 12px 0;
+    cursor: default;
+}
+
+.vd-back {
+    display: inline-block;
+    margin-bottom: 1em;
+}
+
+.vd-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--vc-soft);
+}
+
+.vd-row label {
+    min-width: 7em;
+    color: var(--vc-muted);
+}
+
+.vd-row input[type=range] {
+    flex: 1;
+    min-width: 120px;
+    accent-color: var(--vc-accent);
+}
+
+.vd-row output {
+    min-width: 3.5em;
+    text-align: right;
+}
+
+.vd button {
+    min-width: 3em;
+    padding: 6px 12px;
+    border: 1px solid #999;
+    border-radius: 6px;
+    background: #fafafa;
+    cursor: pointer;
+}
+
+.vd button:hover {
+    background: #efefef;
+}
+
+.vd button.act {
+    border-color: var(--vc-accent);
+    background: var(--vc-accent);
+    color: #fff;
+}
+
+.vd-warn {
+    color: #c62828;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .visu-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

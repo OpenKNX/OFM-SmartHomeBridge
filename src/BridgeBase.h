@@ -4,7 +4,6 @@
 #include "MemoryAllocator.h"
 
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
-class WebServer;
 #endif
 class SmartHomeBridgeModule;
 class HueBridge;
@@ -59,7 +58,6 @@ public:
 
     virtual void initialize(SmartHomeBridgeModule* bridge) {};
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY  
-    virtual void initWebServer(WebServer& webServer) {};
     virtual void registerWebPages() {};
 #endif
     virtual void getInformation(std::string& result) {};

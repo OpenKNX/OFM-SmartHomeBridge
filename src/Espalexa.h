@@ -21,36 +21,13 @@
 #endif
 #include "NetworkModule.h"
 
-//you can use these defines for library config in your sketch. Just use them before #include <Espalexa.h>
-//#define ESPALEXA_ASYNC
-
 //in case this is unwanted in your application (will disable the /espalexa value page)
 //#define ESPALEXA_NO_SUBPAGE
 
-
 //#define ESPALEXA_DEBUG
 
-#ifdef ESPALEXA_ASYNC
- #ifdef ARDUINO_ARCH_ESP32
-  #define USE_ESP32_ASYNC_UDP
-  #include <AsyncTCP.h>
-  #include <AsyncUDP.h>
- #else
-  #include <ESPAsyncTCP.h>
- #endif
- #include <ESPAsyncWebServer.h>
-#else
- #ifdef ARDUINO_ARCH_ESP32
-  #include <WiFi.h>
-  #include <WebServer.h> //if you get an error here please update to ESP32 arduino core 1.0.0
- #else
-  #include <ESP8266WebServer.h>
-  #include <ESP8266WiFi.h>
- #endif
-#endif
-#ifndef USE_ESP32_ASYNC_UDP
-   #include <WiFiUdp.h>
-#endif
+// HTTP runs on the OpenBUS webserver (OFM-Network), SSDP on its own UDP socket.
+#include <WiFiUdp.h>
 
 #ifdef ESPALEXA_DEBUG
  #pragma message "Espalexa 2.7.0 debug mode"
@@ -67,28 +44,16 @@
 
 #define DEVICE_UNIQUE_ID_LENGTH 12
 
-class Espalexa : public RequestHandler {
+class Espalexa {
 private:
   uint8_t _mac[6];
   uint16_t webserverPort = 80;
-  //private member vars
-  #ifdef ESPALEXA_ASYNC
-  AsyncWebServer* serverAsync;
-  AsyncWebServerRequest* server; //this saves many #defines
-  String body = "";
-  #elif defined ARDUINO_ARCH_ESP32
-  WebServer* server;
-  #else
-  ESP8266WebServer* server;
-  #endif
-  bool serverOwner = false;
-  bool useOpenBusWebserver = false;
   bool openBusRoutesRegistered = false;
   bool discoverable = true;
   bool udpConnected = false;
   bool enableSubnetFilter = false;  // default false for backward compatibility
 
-#ifdef OPENBUS_WEBSERVER
+  // The handlers answer into this; the route copies it into the OpenBUS response
   struct PendingWebResponse {
     uint16_t statusCode = 200;
     String contentType = "text/plain";
@@ -97,16 +62,11 @@ private:
   };
 
   PendingWebResponse* pendingWebResponse = nullptr;
-#endif
 
   std::map<uint8_t, EspalexaDevice*>  _devices;
   //Keep in mind that Device IDs go from 1 to DEVICES, cpp arrays from 0 to DEVICES-1!!
   
-  #ifdef USE_ESP32_ASYNC_UDP
-    AsyncUDP espalexaUdp;  
-  #else
-    WiFiUDP espalexaUdp;
-  #endif
+  WiFiUDP espalexaUdp;
   IPAddress ipMulti;
   uint32_t mac24; //bottom 24 bits of mac
   String escapedMac=""; //lowercase mac address
@@ -114,17 +74,12 @@ private:
   //private member functions
   void sendResponse(uint16_t statusCode, const char* contentType, const String& body)
   {
-#ifdef OPENBUS_WEBSERVER
-    if (useOpenBusWebserver && pendingWebResponse != nullptr)
-    {
-      pendingWebResponse->statusCode = statusCode;
-      pendingWebResponse->contentType = contentType;
-      pendingWebResponse->body = body;
-      pendingWebResponse->sent = true;
+    if (pendingWebResponse == nullptr)
       return;
-    }
-#endif
-    server->send(statusCode, contentType, body);
+    pendingWebResponse->statusCode = statusCode;
+    pendingWebResponse->contentType = contentType;
+    pendingWebResponse->body = body;
+    pendingWebResponse->sent = true;
   }
 
   const char* modeString(EspalexaColorMode m)
@@ -281,14 +236,12 @@ private:
     EA_DEBUGLN(buf);
   }
   
-#if defined(OPENBUS_WEBSERVER) && !defined(ESPALEXA_ASYNC)
 public:
-  // Routes on the OpenBUS webserver. Call before that server starts; begin() only adds them if still missing.
+  // Routes on the OpenBUS webserver; call before that server starts (registerWebPages)
   void registerNetworkWebserverRoutes()
   {
     if (openBusRoutesRegistered) return;
     openBusRoutesRegistered = true;
-    useOpenBusWebserver = true;
     {
       #ifndef ESPALEXA_NO_SUBPAGE
       openbusNetwork.webserver.addRoute(OpenBUS::Network::WEB_GET, "/espalexa", [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
@@ -369,70 +322,6 @@ public:
     }
   }
 private:
-#endif
-
-  void startHttpServer()
-  {
-
-    #ifdef ESPALEXA_ASYNC
-    if (serverAsync == nullptr) {
-      serverAsync = new AsyncWebServer(webserverPort);
-      serverAsync->onNotFound([this](AsyncWebServerRequest *request){this->server = request; this->serveNotFound();});
-    }
-    
-    serverAsync->onRequestBody([this](AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total){
-      char b[len +1];
-      b[len] = 0;
-      memcpy(b, data, len);
-      this->body = b; //save the body so we can use it for the API call
-      EA_DEBUG("Received body: ");
-      EA_DEBUGLN(this->body);
-    });
-    #ifndef ESPALEXA_NO_SUBPAGE
-    serverAsync->on("/espalexa", HTTP_GET, [this](AsyncWebServerRequest *request){this->server = request; this->servePage();});
-    #endif
-    serverAsync->on("/description.xml", HTTP_GET, [=](AsyncWebServerRequest *request){this->server = request; this->serveDescription();});
-    serverAsync->begin();
-    
-    #else
-#ifdef OPENBUS_WEBSERVER
-    if (useOpenBusWebserver)
-    {
-      registerNetworkWebserverRoutes();
-      return;
-    }
-#endif
-
-    if (server == nullptr) {
-      #ifdef ARDUINO_ARCH_ESP32
-      server = new WebServer(webserverPort);
-      #else
-      server = new ESP8266WebServer(webserverPort);  
-      #endif
-    }
-    server->addHandler(this);
-   
-    #ifndef ESPALEXA_NO_SUBPAGE
-    server->on("/espalexa", HTTP_GET, [this](){this->servePage();});
-    #endif
-    server->on("/description.xml", HTTP_GET, [this](){this->serveDescription();});
-    server->begin();
-    #endif
-  }
-  
-  bool canHandle(WebServer &server, HTTPMethod method, const String &uri) override {
-    bool result = uri.startsWith( "/api/") || uri == "/api";
-    if (!result)
-    {
-      EA_DEBUG("Unkown uri:");
-      EA_DEBUGLN(uri);
-    }
-    return result;
-  }
-
-  bool handle(WebServer& server, HTTPMethod requestMethod, const String& requestUri) override {    
-    return handleAlexaApiCall(server.uri(), server.arg(0));
-  }
 
   //respond to UDP SSDP M-SEARCH
   void respondToSearch(IPAddress remoteIP, uint16_t remotePort)
@@ -453,85 +342,37 @@ private:
       "USN: uuid:2f402f80-da50-11e1-9b23-%s::upnp:rootdevice\r\n" // _uuid::_deviceType
       "\r\n"),SSDP_INTERVAL,s, (int) webserverPort, escapedMac.c_str(),escapedMac.c_str());
 
-    #ifdef USE_ESP32_ASYNC_UDP
-         espalexaUdp.writeTo((uint8_t*)buf, strlen(buf), remoteIP, remotePort);
-    #else
-         espalexaUdp.beginPacket(remoteIP, remotePort);
-         #ifdef ARDUINO_ARCH_ESP32
-         espalexaUdp.write((uint8_t*)buf, strlen(buf));
-         #else
-         espalexaUdp.write(buf);
-         #endif
-         EA_DEBUG(buf);
-         espalexaUdp.endPacket(); 
-    #endif
+    espalexaUdp.beginPacket(remoteIP, remotePort);
+    espalexaUdp.write((uint8_t*)buf, strlen(buf));
+    EA_DEBUG(buf);
+    espalexaUdp.endPacket();
   }
 
 public:
   Espalexa(){}
 
-  //initialize interfaces
-  #ifdef ESPALEXA_ASYNC
-  bool begin(AsyncWebServer* externalServer = nullptr, uint16_t webserverPort = 80, uint8_t* mac = nullptr)
-  #elif defined ARDUINO_ARCH_ESP32
-  bool begin(WebServer* externalServer = nullptr, uint16_t webserverPort = 80, uint8_t* mac = nullptr)
-  #else
-  bool begin(ESP8266WebServer* externalServer = nullptr, uint16_t webserverPort = 80, uint8_t* mac = nullptr)
-  #endif
+  // SSDP discovery; the HTTP routes come from registerNetworkWebserverRoutes()
+  bool begin(uint16_t webserverPort, const uint8_t* mac)
   {
-    if (externalServer != nullptr)
-      useOpenBusWebserver = false;
-    serverOwner = externalServer == nullptr && !useOpenBusWebserver;
     this->webserverPort = webserverPort;
     EA_DEBUGLN("Espalexa Begin...");
-    EA_DEBUG("MAXDEVICES ");
-    EA_DEBUGLN(ESPALEXA_MAXDEVICES);
-   
-    if (mac != nullptr)
-    {
-      memcpy(_mac, mac, 6);
-      char macStr[30];
-      sprintf(macStr, "%02X:%02X:%02X:%02X:%02X:%02X", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
-      escapedMac = macStr;
-    }
-    else
-    {
-      WiFi.macAddress(_mac);
-      escapedMac = WiFi.macAddress();
-    }
-    escapedMac.replace(":", "");
-    escapedMac.toLowerCase();
-
+    memcpy(_mac, mac, 6);
+    char macStr[13];
+    sprintf(macStr, "%02x%02x%02x%02x%02x%02x", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+    escapedMac = macStr;
     EA_DEBUGLN("MAC: ");
     EA_DEBUGLN(escapedMac);
 
     String macSubStr = escapedMac.substring(6, 12);
     mac24 = strtol(macSubStr.c_str(), 0, 16);
 
-    #ifdef ESPALEXA_ASYNC
-    serverAsync = externalServer;
-    #else
-    server = externalServer;
-    #endif
-    #ifdef USE_ESP32_ASYNC_UDP
-         udpConnected = espalexaUdp.listenMulticast(IPAddress(239, 255, 255, 250), 1900);
-         if (udpConnected)
-         { 
-             espalexaUdp.onPacket([this](AsyncUDPPacket packet) {
-                 HandleUdpPacket(packet.data(), packet.length(), packet.remoteIP(), packet.remotePort());
-             });
-         }
-    #else
-       #ifdef ARDUINO_ARCH_ESP32
-         udpConnected = espalexaUdp.beginMulticast(IPAddress(239, 255, 255, 250), 1900);
-         #else
-         udpConnected = espalexaUdp.beginMulticast(openbusNetwork.localIP(), IPAddress(239, 255, 255, 250), 1900);
-         #endif    
-    #endif
-
-    if (udpConnected){
-      
-      startHttpServer();
+#ifdef ARDUINO_ARCH_ESP32
+    udpConnected = espalexaUdp.beginMulticast(IPAddress(239, 255, 255, 250), 1900);
+#else
+    udpConnected = espalexaUdp.beginMulticast(openbusNetwork.localIP(), IPAddress(239, 255, 255, 250), 1900);
+#endif
+    if (udpConnected)
+    {
       EA_DEBUGLN("Done");
       return true;
     }
@@ -539,15 +380,6 @@ public:
     return false;
   }
 
-#ifdef OPENBUS_WEBSERVER
-  #ifndef ESPALEXA_ASYNC
-  bool beginWithNetworkWebserver(uint16_t webserverPort, uint8_t* mac = nullptr)
-  {
-    useOpenBusWebserver = true;
-    return begin(nullptr, webserverPort, mac);
-  }
-  #endif
-#endif
 
   size_t getNumberOfDevices()
   {
@@ -593,17 +425,7 @@ public:
 
   //service loop
   void loop() {
-    #ifndef ESPALEXA_ASYNC
-    if (!useOpenBusWebserver)
-    {
-      if (server == nullptr) return; //only if begin() was not called
-      if (serverOwner)
-      server->handleClient();
-    }
-    #endif
-    
-    #ifndef USE_ESP32_ASYNC_UDP
-    if (!udpConnected) return;   
+    if (!udpConnected) return;
 
     int packetSize = espalexaUdp.parsePacket();    
     if (packetSize < 1) return; //no new udp packet
@@ -616,7 +438,6 @@ public:
      
     // espalexaUdp.flush();
     HandleUdpPacket(packetBuffer, packetSize, espalexaUdp.remoteIP(), espalexaUdp.remotePort());
-    #endif
   }
 
   void addDevice(uint8_t id, EspalexaDevice* d)
@@ -655,33 +476,8 @@ public:
   }
 
   //basic implementation of Philips hue api functions needed for basic Alexa control
-  #ifdef ESPALEXA_ASYNC
-  bool handleAlexaApiCall(AsyncWebServerRequest* request)
-  {
-    server = request; //copy request reference
-    // note we may get body from global "body" variable or the request, depending on type of call
-    const String& req = request->url(); 
-    #ifdef ESPALEXA_DEBUG
-    EA_DEBUG("Request from client IP ");
-    if (request->client() == nullptr)
-      EA_DEBUGLN("Null");
-    else
-      EA_DEBUGLN(request->client()->remoteIP());
-    #endif
-
-    EA_DEBUGLN(request->contentType());
-    // body may have been set by separate handler, but might instead be part of this request instance
-    if (request->hasParam("body", true)) 
-    {
-      EA_DEBUG("BodyMethod2");
-      body = request->getParam("body", true)->value();
-    }
-    EA_DEBUG("FinalBody: ");
-    EA_DEBUGLN(body);
-  #else
   bool handleAlexaApiCall(String req, String body)
-  {  
-  #endif
+  {
     EA_DEBUG("AlexaApiCall ");
     EA_DEBUGLN(req);
     if (req.indexOf("api") <0) return false; //return if not an API call

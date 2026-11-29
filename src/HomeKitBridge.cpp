@@ -411,26 +411,6 @@ void HomeKitBridge::registerWebPages()
 }
 
 
-void HomeKitBridge::initWebServer(WebServer &webServer)
-{
-    webServer.on("/resetPairing", HTTP_POST, [this]()
-                 { this->serveResetPairingPage(); });
-}
-
-void HomeKitBridge::serveResetPairingPage()
-{
-    auto webServer = _bridge->getWebServer();
-
-    String res = "<!DOCTYPE html><html lang=\"en\"><meta charset=\"UTF-8\"><meta http-equiv=\"refresh\" content=\"3;url=/\"><title>";
-    res += "HomeKit Pairing Reset";
-    res += "</title><body>";
-    res += "<br>HomeKit Pairing reseted</br>";
-    res += "</body>";
-    webServer->send(200, "text/html;charset=UTF-8", res);
-    // HomeSpan 'F': device id and pairings are deleted, restart (network credentials are kept)
-    HomeKit::Pairing::resetPairings();
-}
-
 void HomeKitBridge::getInformation(std::string& result)
 {
     result += "<h3>HomeKit Bridge</h3>";

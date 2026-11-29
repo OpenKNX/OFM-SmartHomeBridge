@@ -1,38 +1,26 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
 
-#include <string>
-
 #include "KnxChannelLock.h"
 #include "../WebVisuWidgetBase.h"
 
-class WebVisuBridge;
-
 class WebVisuLock : public LockBridge, public WebVisuWidgetBase
 {
-public:
-    explicit WebVisuLock(WebVisuBridge* webVisuBridge);
-
-    virtual void setWebVisuName(const std::string& name) override;
+  public:
+    explicit WebVisuLock(WebVisuBridge* webVisuBridge) : WebVisuWidgetBase(webVisuBridge) {}
 
     virtual void setLocked(bool lock) override;
     virtual void setBlocked(bool lock) override;
     virtual void setUnlocking(bool unlocking) override;
     virtual void setLocking(bool locking) override;
+    virtual uint8_t webVisuKind() const override { return WebVisuProtocol::KindLock; }
+    virtual size_t webVisuEncodeState(uint8_t* buf, size_t maxLen) const override;
+    virtual bool webVisuCommand(uint8_t op, const uint8_t* args, size_t len) override;
 
-    virtual std::string webVisuKind() const override;
-    virtual std::string webVisuOverviewHtml(uint8_t channelIndex) const override;
-    virtual std::string webVisuDetailHtml(uint8_t channelIndex) const override;
-    virtual std::string webVisuJson(uint8_t channelIndex) const override;
-    virtual bool webVisuHandleCommand(const std::string& action, const std::string& message) override;
+  private:
+    uint8_t _bits = 0; // 1 locked, 2 blocked, 4 unlocking, 8 locking
 
-private:
-    std::string _name = "Unbenannt";
-    bool _locked = false;
-    bool _blocked = false;
-    bool _unlocking = false;
-    bool _locking = false;
-    WebVisuBridge* _webVisuBridge;
+    void setBit(uint8_t bit, bool value);
 };
 
 #endif

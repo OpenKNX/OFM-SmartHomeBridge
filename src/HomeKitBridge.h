@@ -15,8 +15,6 @@ class HomeKitBridge : public BridgeBase
     HomeKit::Pairing::HomeSpanAccessory _cloneAccessory = {};
     HomeKit::Pairing::HomeSpanController* _cloneControllers = nullptr;
     uint8_t _cloneControllerCount = 0;
-
-    void serveResetPairingPage();
     void cancelClone();
     bool processCloneCommand(const std::string& cmd);
     static void eventHandler(hap_event_t event, void* data);
@@ -37,7 +35,6 @@ public:
 
     virtual const std::string name() override;
     virtual void initialize(SmartHomeBridgeModule *bridge) override;
-    virtual void initWebServer(WebServer& webServer) override;
 
     virtual void registerWebPages() override;
     virtual void start(SmartHomeBridgeModule *bridge) override;

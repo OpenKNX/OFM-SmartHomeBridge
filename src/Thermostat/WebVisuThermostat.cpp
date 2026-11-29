@@ -2,146 +2,68 @@
 
 #include "WebVisuThermostat.h"
 
-#include <cstdlib>
-#include <iomanip>
-#include <sstream>
-
-#include "../WebVisuBridge.h"
-
-namespace
+int16_t WebVisuThermostat::toTenth(double value)
 {
-std::string formatTemperature(double value)
-{
-    std::ostringstream stream;
-    stream << std::fixed << std::setprecision(1) << value;
-    return stream.str();
-}
-}
-
-WebVisuThermostat::WebVisuThermostat(WebVisuBridge* webVisuBridge)
-    : _webVisuBridge(webVisuBridge)
-{
-}
-
-void WebVisuThermostat::setWebVisuName(const std::string& name)
-{
-    _name = name;
-}
-
-std::string WebVisuThermostat::webVisuKind() const
-{
-    return "thermostat";
+    const double tenth = value * 10.0 + (value < 0 ? -0.5 : 0.5);
+    if (tenth > 32767.0)
+        return 32767;
+    if (tenth < -32768.0)
+        return -32768;
+    return (int16_t)tenth;
 }
 
 void WebVisuThermostat::setTargetTemperature(double temperature)
 {
-    _targetTemperature = temperature;
-    if (_channel != nullptr && _webVisuBridge != nullptr)
-    {
-        _webVisuBridge->broadcastChannelUpdate(_channel->channelIndex());
-    }
+    _target = toTenth(temperature);
+    webVisuChanged(_channel);
 }
 
 void WebVisuThermostat::setCurrentTemperature(double temperature)
 {
-    _currentTemperature = temperature;
+    _current = toTenth(temperature);
+    webVisuChanged(_channel);
 }
 
 void WebVisuThermostat::setMode(ThermostatMode mode)
 {
-    _mode = mode;
+    _mode = (uint8_t)mode;
+    webVisuChanged(_channel);
 }
 
 void WebVisuThermostat::setCurrentState(ThermostatCurrentState currentState)
 {
-    _currentState = currentState;
+    _currentState = (uint8_t)currentState;
+    webVisuChanged(_channel);
 }
 
-std::string WebVisuThermostat::webVisuOverviewHtml(uint8_t channelIndex) const
+size_t WebVisuThermostat::webVisuEncodeState(uint8_t* buf, size_t maxLen) const
 {
-    return webVisuDetailHtml(channelIndex);
+    if (maxLen < 6)
+        return 0;
+    buf[0] = (uint8_t)_target;
+    buf[1] = (uint8_t)((uint16_t)_target >> 8);
+    buf[2] = (uint8_t)_current;
+    buf[3] = (uint8_t)((uint16_t)_current >> 8);
+    buf[4] = _mode;
+    buf[5] = _currentState;
+    return 6;
 }
 
-std::string WebVisuThermostat::webVisuDetailHtml(uint8_t channelIndex) const
-{
-    const int channelOneBased = (int)channelIndex + 1;
-    std::string controls;
-    controls += "<div style=\"width:100%;\">";
-    controls += "<select style=\"width:100%;\" data-wv-payload-template='{";
-    controls += "\"action\":\"setThermostatMode\",\"channel\":__CHANNEL__,\"mode\":\"__VALUE__\"}' data-channel=\"" + std::to_string(channelOneBased) + "\">";
-    controls += "<option value=\"0\"" + std::string(_mode == ThermostatModeOff ? " selected" : "") + ">Aus</option>";
-    controls += "<option value=\"1\"" + std::string(_mode == ThermostatModeHeating ? " selected" : "") + ">Heizen</option>";
-    controls += "<option value=\"2\"" + std::string(_mode == ThermostatModeCooling ? " selected" : "") + ">Kühlen</option>";
-    controls += "<option value=\"3\"" + std::string(_mode == ThermostatModeAutoHeatingCooling ? " selected" : "") + ">Auto</option>";
-    controls += "</select>";
-    controls += "</div>";
-    controls += "<div style=\"width:100%; margin-top:8px; display:flex; align-items:center; gap:8px; flex-wrap:nowrap;\">";
-    controls += "<span>Solltemperatur:</span>";
-    controls += "<button class=\"webvisu-btn\" data-wv-payload='{";
-    controls += "\"action\":\"stepThermostatTarget\",\"channel\":" + std::to_string(channelOneBased) + ",\"delta\":-1.0}'>-</button>";
-    controls += "<input class=\"webvisu-slider\" style=\"width:90px; min-width:90px;\" type=\"number\" step=\"1\" data-wv-payload-template='{";
-    controls += "\"action\":\"setThermostatTarget\",\"channel\":__CHANNEL__,\"target\":__VALUE__}' data-channel=\"" + std::to_string(channelOneBased) + "\" value=\"" + formatTemperature(_targetTemperature) + "\">";
-    controls += "<button class=\"webvisu-btn\" data-wv-payload='{";
-    controls += "\"action\":\"stepThermostatTarget\",\"channel\":" + std::to_string(channelOneBased) + ",\"delta\":1.0}'>+</button>";
-    controls += "</div>";
-    const std::string value = "Raumtemperatur: " + formatTemperature(_currentTemperature) + " &deg;";
-    return renderCard(channelIndex, _name, "Thermostat", value, controls);
-}
-
-std::string WebVisuThermostat::webVisuJson(uint8_t channelIndex) const
-{
-    std::string json = "{";
-    json += "\"kind\":\"thermostat\",";
-    json += "\"channel\":" + std::to_string((int)channelIndex + 1) + ",";
-    json += "\"name\":\"" + jsonEscape(_name) + "\",";
-    json += "\"target\":" + std::to_string(_targetTemperature) + ",";
-    json += "\"current\":" + std::to_string(_currentTemperature) + ",";
-    json += "\"html\":\"" + jsonEscape(webVisuDetailHtml(channelIndex)) + "\",";
-    json += "\"detailHtml\":\"" + jsonEscape(webVisuDetailHtml(channelIndex)) + "\"";
-    json += "}";
-    return json;
-}
-
-bool WebVisuThermostat::webVisuHandleCommand(const std::string& action, const std::string& message)
+bool WebVisuThermostat::webVisuCommand(uint8_t op, const uint8_t* args, size_t len)
 {
     if (_channel == nullptr)
-    {
         return false;
-    }
-
-    if (action == "stepThermostatTarget")
+    if (op == WebVisuProtocol::OpTarget && len >= 2)
     {
-        double delta = 0;
-        if (!parseDoubleField(message, "delta", delta))
-        {
-            return false;
-        }
-        _channel->commandTargetTemperature(this, _targetTemperature + delta);
+        const int16_t tenth = (int16_t)((uint16_t)args[0] | ((uint16_t)args[1] << 8));
+        _channel->commandTargetTemperature(this, tenth / 10.0);
         return true;
     }
-
-    if (action == "setThermostatTarget")
+    if (op == WebVisuProtocol::OpMode && len >= 1 && args[0] <= ThermostatModeAutoHeatingCooling)
     {
-        double target = 0;
-        if (!parseDoubleField(message, "target", target))
-        {
-            return false;
-        }
-        _channel->commandTargetTemperature(this, target);
+        _channel->commandMode(this, (ThermostatMode)args[0]);
         return true;
     }
-
-    if (action == "setThermostatMode")
-    {
-        std::string mode;
-        if (!parseStringField(message, "mode", mode))
-        {
-            return false;
-        }
-        _channel->commandMode(this, (ThermostatMode)std::atoi(mode.c_str()));
-        return true;
-    }
-
     return false;
 }
 

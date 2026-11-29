@@ -1,34 +1,23 @@
 #pragma once
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
 
-#include <string>
-
 #include "KnxChannelRGB.h"
 #include "../WebVisuWidgetBase.h"
 
-class WebVisuBridge;
-
 class WebVisuRGB : public RGBBridge, public WebVisuWidgetBase
 {
-public:
-    explicit WebVisuRGB(WebVisuBridge* webVisuBridge);
-
-    virtual void setWebVisuName(const std::string& name) override;
+  public:
+    explicit WebVisuRGB(WebVisuBridge* webVisuBridge) : WebVisuWidgetBase(webVisuBridge) {}
 
     virtual void setRGB(uint32_t rgb) override;
     virtual void setPower(bool on) override;
+    virtual uint8_t webVisuKind() const override { return WebVisuProtocol::KindRGB; }
+    virtual size_t webVisuEncodeState(uint8_t* buf, size_t maxLen) const override;
+    virtual bool webVisuCommand(uint8_t op, const uint8_t* args, size_t len) override;
 
-    virtual std::string webVisuKind() const override;
-    virtual std::string webVisuOverviewHtml(uint8_t channelIndex) const override;
-    virtual std::string webVisuDetailHtml(uint8_t channelIndex) const override;
-    virtual std::string webVisuJson(uint8_t channelIndex) const override;
-    virtual bool webVisuHandleCommand(const std::string& action, const std::string& message) override;
-
-private:
-    std::string _name = "Unbenannt";
-    uint32_t _rgb = 0xFFFFFF;
+  private:
+    uint32_t _rgb = 0;
     bool _power = false;
-    WebVisuBridge* _webVisuBridge;
 };
 
 #endif

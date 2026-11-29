@@ -2,122 +2,86 @@
 
 #include "WebVisuMedia.h"
 
-#include "../WebVisuBridge.h"
+#include <cstring>
 
-WebVisuMedia::WebVisuMedia(WebVisuBridge* webVisuBridge)
-    : _webVisuBridge(webVisuBridge)
-{
-}
+#include "../MemoryAllocator.h"
 
-void WebVisuMedia::setWebVisuName(const std::string& name)
-{
-    _name = name;
-}
+// The title is the only text kept here; longer titles are cut
+static constexpr size_t MAX_TITLE = 64;
 
-std::string WebVisuMedia::webVisuKind() const
+WebVisuMedia::~WebVisuMedia()
 {
-    return "media";
+    free(_title);
 }
 
 void WebVisuMedia::setPlay(bool play)
 {
     _play = play;
-    if (_channel != nullptr && _webVisuBridge != nullptr)
-    {
-        _webVisuBridge->broadcastChannelUpdate(_channel->channelIndex());
-    }
+    webVisuChanged(_channel);
 }
 
 void WebVisuMedia::setVolume(uint8_t volume)
 {
     _volume = volume;
+    webVisuChanged(_channel);
 }
 
 void WebVisuMedia::setTitle(const char* text)
 {
-    _title = text != nullptr ? text : "";
+    if (text == nullptr)
+        text = "";
+    if (_title == nullptr)
+    {
+        _title = (char*)HS_MALLOC(MAX_TITLE + 1);
+        if (_title == nullptr)
+            return;
+    }
+    size_t len = strnlen(text, MAX_TITLE);
+    // do not cut inside an UTF-8 sequence
+    while (len > 0 && len == MAX_TITLE && ((uint8_t)text[len] & 0xC0) == 0x80)
+        len--;
+    memcpy(_title, text, len);
+    _title[len] = 0;
+    webVisuChanged(_channel);
 }
 
-std::string WebVisuMedia::webVisuOverviewHtml(uint8_t channelIndex) const
+size_t WebVisuMedia::webVisuEncodeState(uint8_t* buf, size_t maxLen) const
 {
-    return webVisuDetailHtml(channelIndex);
+    if (maxLen < 2)
+        return 0;
+    buf[0] = _play ? 1 : 0;
+    buf[1] = _volume;
+    size_t titleLen = _title != nullptr ? strlen(_title) : 0;
+    if (titleLen > maxLen - 2)
+        titleLen = maxLen - 2;
+    if (titleLen > 0)
+        memcpy(buf + 2, _title, titleLen);
+    return 2 + titleLen;
 }
 
-std::string WebVisuMedia::webVisuDetailHtml(uint8_t channelIndex) const
-{
-    const int channelOneBased = (int)channelIndex + 1;
-    std::string controls;
-    controls += "<button class=\"webvisu-btn\" data-wv-payload='{";
-    controls += "\"action\":\"setMediaPlay\",\"channel\":" + std::to_string(channelOneBased) + ",\"play\":";
-    controls += _play ? "false" : "true";
-    controls += "}'>" + std::string(_play ? "Pause" : "Play") + "</button>";
-    controls += "<button class=\"webvisu-btn\" data-wv-payload='{";
-    controls += "\"action\":\"mediaPrevious\",\"channel\":" + std::to_string(channelOneBased) + "}'>Zurück</button>";
-    controls += "<button class=\"webvisu-btn\" data-wv-payload='{";
-    controls += "\"action\":\"mediaNext\",\"channel\":" + std::to_string(channelOneBased) + "}'>Weiter</button>";
-    controls += "<input class=\"webvisu-slider\" type=\"range\" min=\"0\" max=\"100\" step=\"1\" data-wv-payload-template='{";
-    controls += "\"action\":\"setMediaVolume\",\"channel\":__CHANNEL__,\"volume\":__VALUE__}' data-channel=\"" + std::to_string(channelOneBased) + "\" value=\"" + std::to_string((int)_volume) + "\">";
-    return renderCard(channelIndex, _name, "Media", _title.empty() ? std::to_string((int)_volume) + "%" : _title, controls);
-}
-
-std::string WebVisuMedia::webVisuJson(uint8_t channelIndex) const
-{
-    std::string json = "{";
-    json += "\"kind\":\"media\",";
-    json += "\"channel\":" + std::to_string((int)channelIndex + 1) + ",";
-    json += "\"name\":\"" + jsonEscape(_name) + "\",";
-    json += "\"play\":" + std::string(_play ? "true" : "false") + ",";
-    json += "\"volume\":" + std::to_string((int)_volume) + ",";
-    json += "\"title\":\"" + jsonEscape(_title) + "\",";
-    json += "\"html\":\"" + jsonEscape(webVisuDetailHtml(channelIndex)) + "\",";
-    json += "\"detailHtml\":\"" + jsonEscape(webVisuDetailHtml(channelIndex)) + "\"";
-    json += "}";
-    return json;
-}
-
-bool WebVisuMedia::webVisuHandleCommand(const std::string& action, const std::string& message)
+bool WebVisuMedia::webVisuCommand(uint8_t op, const uint8_t* args, size_t len)
 {
     if (_channel == nullptr)
-    {
         return false;
-    }
-
-    if (action == "setMediaPlay")
+    switch (op)
     {
-        bool play = false;
-        if (!parseBoolField(message, "play", play))
-        {
-            return false;
-        }
-        _channel->commandPlay(this, play);
-        return true;
+        case WebVisuProtocol::OpPlay:
+            if (len < 1)
+                return false;
+            _channel->commandPlay(this, args[0] != 0);
+            return true;
+        case WebVisuProtocol::OpLevel:
+            if (len < 1)
+                return false;
+            _channel->commandVolume(this, clampPercent(args[0]));
+            return true;
+        case WebVisuProtocol::OpNext:
+            _channel->commandNext(this);
+            return true;
+        case WebVisuProtocol::OpPrevious:
+            _channel->commandPrevious(this);
+            return true;
     }
-
-    if (action == "setMediaVolume")
-    {
-        int volume = 0;
-        if (!parseIntField(message, "volume", volume))
-        {
-            return false;
-        }
-        if (volume < 0) volume = 0;
-        if (volume > 100) volume = 100;
-        _channel->commandVolume(this, (uint8_t)volume);
-        return true;
-    }
-
-    if (action == "mediaNext")
-    {
-        _channel->commandNext(this);
-        return true;
-    }
-
-    if (action == "mediaPrevious")
-    {
-        _channel->commandPrevious(this);
-        return true;
-    }
-
     return false;
 }
 
