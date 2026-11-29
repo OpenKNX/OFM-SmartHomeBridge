@@ -10,10 +10,13 @@
 # the versions in the Arduino IDF libraries (the next commit moves to the 2.x API).
 #
 # Sources that are not used:
-#   esp_hap_mdns.c  - replaced by src/HomeKitSdk/HomeKitSdkMdns.cpp: the SDK calls mdns_init() itself
+#   esp_hap_mdns.c  - replaced by src/HomeKitSdk/HomeKitSdkPlatform.cpp: the SDK calls mdns_init() itself
 #                     and renames the host to "MyHost", the OpenBUS network module owns mDNS.
 #   hap_platform_memory.c - replaced by src/HomeKitSdk/HomeKitSdkPlatform.cpp: allocations use PSRAM
 #                     (HS_MALLOC / HS_CALLOC of MemoryAllocator.h) when the board has it.
+#   hap_send_notification() (in esp_hap_ip_services.c) - replaced by sdk/esp_hap_notifications.c via
+#                     -Wl,--wrap=hap_http_send_notif: the SDK builds event messages in a fixed 1024 byte buffer,
+#                     too small for bridges with many accessories. The file is compiled into the SDK library.
 #   esp_mfi_i2c.c   - MFi coprocessor only, uses the legacy I2C driver which conflicts with the
 #                     new driver of Arduino at runtime.
 #   shatest.c       - test program with main()
@@ -27,6 +30,7 @@
 # OPENBUS_ESP_HOMEKIT_SDK_DIR=<path of the esp-homekit-sdk repository>
 
 Import("env")
+Import("pio_lib_builder")
 
 import os
 import shutil
@@ -107,6 +111,9 @@ def fetch_sdk():
 def build_sdk():
     if env.get("PIOPLATFORM") != "espressif32":
         return
+    # esp_http_server from source (only when enabled by the application, see esp_http_server.py), before the SDK:
+    # the libraries are prepended, the server has to be linked after its users
+    env.SConscript("esp_http_server.py", exports={"env": env, "openbus_httpd_mode": "build"})
     macros = defined_macros(env)
     if "SMARTHOMEBRIDGE_DEVICESONLY" in macros:
         return
@@ -157,8 +164,20 @@ def build_sdk():
         "-<hkdf-sha/upstream/shatest.c>",
         "+<mu_srp/mu_srp.c>",
     ]
-    lib = sdk_env.BuildLibrary(os.path.join("$BUILD_DIR", "esp-homekit-sdk"), hk, src_filter)
+    # own SDK sources (sdk/ of this library, they use the private SDK headers) in the same library, so the
+    # linker finds the wrapped functions while it resolves the SDK objects
+    library_dir = pio_lib_builder.path
+    build_dir = os.path.join("$BUILD_DIR", "esp-homekit-sdk")
+    nodes = sdk_env.CollectBuildFiles(build_dir, hk, src_filter)
+    nodes += sdk_env.CollectBuildFiles(os.path.join(build_dir, "openbus"), os.path.join(library_dir, "sdk"), ["+<*.c>"])
+    lib = sdk_env.BuildLibrary(build_dir, hk, src_filter, nodes)
     DefaultEnvironment().Prepend(LIBS=[lib])
+    DefaultEnvironment().Append(LINKFLAGS=[
+        # event notifications (sdk/esp_hap_notifications.c)
+        "-Wl,--wrap=hap_http_send_notif",
+        # diagnostics: length of the read requests (src/HomeKitSdk/HomeKitDiagnostics.cpp)
+        "-Wl,--wrap=httpd_req_get_url_query_len",
+    ])
 
 
 build_sdk()

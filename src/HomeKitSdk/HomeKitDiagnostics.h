@@ -35,6 +35,9 @@ namespace HomeKit
         void printStats();
         void appendHtml(std::string& html);
 
+        /// Records the length of a read request (called from the wrapped httpd_req_get_url_query_len)
+        void measure(httpd_req_t* req);
+
         /// Stack of the HAP httpd task: used / size, false if unknown
         bool stackUsage(uint32_t& used, uint32_t& size);
     } // namespace Diagnostics
