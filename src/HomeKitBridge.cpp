@@ -28,6 +28,7 @@
 #include "Lock/KnxChannelLock.h"
 #include "Lock/HomeKitLock.h"
 #include <esp_http_server.h>
+#include "HomeKitSdk/HomeKitDiagnostics.h"
 
 extern "C" httpd_handle_t* int_handle; // HAP httpd handle, hap_platform_httpd.c of the SDK
 
@@ -38,16 +39,11 @@ extern "C" httpd_handle_t* int_handle; // HAP httpd handle, hap_platform_httpd.c
 #define HOMEKIT_MAX_EVENT_NOTIFICATIONS 64
 #endif
 
-static TaskHandle_t hapTaskHandle = nullptr;
 static volatile bool pairingModeTimedOut = false;
-
-static void captureHapTask(void*)
-{
-    hapTaskHandle = xTaskGetCurrentTaskHandle();
-}
 
 void HomeKitBridge::eventHandler(hap_event_t event, void* data)
 {
+    HomeKit::Diagnostics::onEvent(event, data);
     switch (event)
     {
         case HAP_EVENT_CTRL_PAIRED:
@@ -219,6 +215,29 @@ bool HomeKitBridge::processCommand(const std::string cmd, bool diagnoseKo)
         HomeKit::Pairing::printExport();
         return true;
     }
+    if (cmd == "hk stats")
+    {
+        HomeKit::Diagnostics::printStats();
+        return true;
+    }
+    if (cmd == "hk debug" || cmd == "hk debug on")
+    {
+        HomeKit::Diagnostics::setDebugLevel(HomeKit::Diagnostics::DebugLevel::On);
+        logInfo("HomeKit", "Debug on: SDK messages and controller connects");
+        return true;
+    }
+    if (cmd == "hk debug http")
+    {
+        HomeKit::Diagnostics::setDebugLevel(HomeKit::Diagnostics::DebugLevel::Http);
+        logInfo("HomeKit", "Debug http: every HomeKit request and response (serial output)");
+        return true;
+    }
+    if (cmd == "hk debug off")
+    {
+        HomeKit::Diagnostics::setDebugLevel(HomeKit::Diagnostics::DebugLevel::Off);
+        logInfo("HomeKit", "Debug off");
+        return true;
+    }
     if (cmd == "hk unpair")
     {
         HomeKit::Pairing::unpairAll();
@@ -235,6 +254,8 @@ bool HomeKitBridge::processCommand(const std::string cmd, bool diagnoseKo)
 void HomeKitBridge::showHelp()
 {
     openbus.console.printHelpLine("hk info", "HomeKit device id and paired controllers");
+    openbus.console.printHelpLine("hk stats", "HomeKit server statistics (connections, rejected requests, memory)");
+    openbus.console.printHelpLine("hk debug [on|http|off]", "HomeKit debug output (http: every request, serial only)");
     openbus.console.printHelpLine("hk export", "Print the HomeKit pairing data for cloning");
     openbus.console.printHelpLine("hka <data>", "Clone: accessory data (two parts)");
     openbus.console.printHelpLine("hkc <data>", "Clone: controller data (once per controller)");
@@ -342,15 +363,13 @@ DoorWindowBridge* HomeKitBridge::createDoorWindow(KnxChannelDoorWindow& channel,
 
 static void appendStackUsage(std::string& html, const char* prefix)
 {
-    if (hapTaskHandle == nullptr)
-        return;
-    auto minFreeStack = uxTaskGetStackHighWaterMark(hapTaskHandle);
-    if (minFreeStack == 0)
+    uint32_t used, size;
+    if (!HomeKit::Diagnostics::stackUsage(used, size))
         return;
     html += prefix;
-    html += std::to_string(CONFIG_HAP_HTTP_STACK_SIZE - minFreeStack);
+    html += std::to_string(used);
     html += " von ";
-    html += std::to_string(CONFIG_HAP_HTTP_STACK_SIZE);
+    html += std::to_string(size);
 }
 
 void HomeKitBridge::registerWebPages()
@@ -365,6 +384,7 @@ void HomeKitBridge::registerWebPages()
             html += "<p style='margin-bottom:0.75em;'>Gekoppelte Controller: ";
             html += std::to_string(hap_get_paired_controller_count());
             appendStackUsage(html, "<br>Maximale Stack Verwendung: ");
+            HomeKit::Diagnostics::appendHtml(html);
             html += "</p>";
             html += "<form method='post' action='/resetPairing' style='margin:0 0 0.75em 0;'>";
             html += "<input name='resetPairing' type='hidden' value='1'>";
@@ -435,8 +455,7 @@ void HomeKitBridge::start(SmartHomeBridgeModule *bridge)
     }
     _started = true;
     HomeKit::Pairing::updateConfigNumberOnDatabaseChange();
-    if (int_handle != nullptr)
-        httpd_queue_work(*int_handle, captureHapTask, nullptr);
+    HomeKit::Diagnostics::start(int_handle != nullptr ? *int_handle : nullptr);
     HomeKit::Pairing::printInfo();
 }
 
