@@ -13,13 +13,6 @@
           <context context-type="x-location">SmartHomeBridge.ChannelLimitWarning.parts.xml: when/choose/when/ParameterSeparator@Text</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="t416be3decc">
-        <source>ACHTUNG: Die HomeKit Verbindung kann instabil werden wenn mehr als 60 Geräte verwendet werden. Daher wird mit der nächsten Version der SmartHomeBridge die Kanalanzahl auf 60 begrenzt.</source>
-        <target state="translated">ATTENTION: The HomeKit connection can become unstable with more than 60 devices. Therefore, the number of channels will be limited to 60 in the next version of the SmartHomeBridge.</target>
-        <context-group purpose="location">
-          <context context-type="x-location">SmartHomeBridge.ChannelLimitWarning.parts.xml: when/choose/when/ParameterSeparator@Text</context>
-        </context-group>
-      </trans-unit>
     </body>
   </file>
   <file original="SmartHomeBridge.HueNotSupported.parts.xml" datatype="xml" source-language="de-DE" target-language="en-US" tool-id="OpenBUS-Producer">
@@ -2884,13 +2877,6 @@
         <target state="translated">Control Object Type</target>
         <context-group purpose="location">
           <context context-type="x-location">SmartHomeBridge.templ.xml: Parameter[CH%C%ThermostatKoType]@Text</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="t03179ab403">
-        <source>ACHTUNG: Die HomeKit Verbindung kann instabil werden wenn mehr als 60 Geräte. Daher wird mit der nächsten Version der SmartHomeBridge die Kanalanzahl auf 60 begrenzt.</source>
-        <target state="translated">ATTENTION: The HomeKit connection can become unstable with more than 60 devices. Therefore, the number of channels will be limited to 60 in the next version of the SmartHomeBridge.</target>
-        <context-group purpose="location">
-          <context context-type="x-location">SmartHomeBridge.ChannelLimitWarning.parts.xml: when/choose/when/ParameterSeparator@Text</context>
         </context-group>
       </trans-unit>
       <trans-unit id="t0748f64f4e">

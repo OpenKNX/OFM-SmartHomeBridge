@@ -1,6 +1,6 @@
 ﻿### Apple HomeKit
 
-The KNX devices can be controlled via Apple HomeKit. Up to 149 devices are supported, but currently only a maximum of 60 is recommended. The limit results from a restriction of the number of accessories for a HomeKit device to a maximum of 150. One of them represents the bridge device.
+The KNX devices can be controlled via Apple HomeKit. Up to 149 devices are supported. The limit results from a restriction of the number of accessories for a HomeKit device to a maximum of 150. One of them represents the bridge device.
 
 After the bridge has been programmed via ETS, it can be connected to Apple HomeKit.
 

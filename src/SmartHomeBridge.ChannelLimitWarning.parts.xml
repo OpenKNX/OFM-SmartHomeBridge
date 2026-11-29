@@ -10,15 +10,4 @@
             </choose>
         </when>
     </choose>
-     <!-- Homekit  -->
-    <choose ParamRefId="%AID%_UP-%T%000002_R-%T%00000201">  
-        <when test="1"> <!-- Homekit -->
-            <!-- Anzahl der Kanäle -->
-            <choose ParamRefId="%AID%_UP-%T%000000_R-%T%00000001">
-                <when test="&gt;=60">
-                        <ParameterSeparator Id="%AID%_PS-nnn" Text="ACHTUNG: Die HomeKit Verbindung kann instabil werden wenn mehr als 60 Geräte verwendet werden. Daher wird mit der nächsten Version der SmartHomeBridge die Kanalanzahl auf 60 begrenzt." UIHint="Error" />
-                </when>
-            </choose>
-        </when>
-    </choose>
 </ParameterBlock>

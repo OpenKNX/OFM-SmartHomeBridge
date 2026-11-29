@@ -9,6 +9,7 @@ Die OpenBUS Smart Home Bridge erlaubt KNX Geräte über Apple Home und Amazon Al
 - SW-Updates können über WLAN (OTA) eigespielt werden
 
 # Release Notes
+- 0.7 Feature: HomeKit mit dem Espressif HomeKit SDK statt HomeSpan, bis zu 149 HomeKit Geräte (HomeKit Maximum: 150 Accessories pro Bridge). Kopplung und Geräte-IDs werden beim ersten Start übernommen.
 - 0.6 Breaking Change: Limit auf 60 Geräte
 - 0.6 Feature: Preview Web Visu
 - 0.5 Fix: Fehler im Memory Layout der Produktdatenbank
