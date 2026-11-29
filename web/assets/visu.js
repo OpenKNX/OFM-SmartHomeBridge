@@ -325,8 +325,8 @@
                 paintCard(d.card, d.st);
                 grid.append(d.card.el);
             });
-            if (!devices.size) grid.append(h('p', { class: 'meta', textContent: 'Keine Geräte für die Visualisierung konfiguriert.' }));
-            view.replaceChildren(h('h1', { textContent: 'Visualisierung' }), grid);
+            if (!devices.size) grid.append(h('p', { class: 'meta', textContent: 'Keine Geräte konfiguriert.' }));
+            view.replaceChildren(h('h1', { textContent: 'Geräte' }), grid);
         }
 
         function showDetail(d) {

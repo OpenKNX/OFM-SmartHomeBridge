@@ -1,6 +1,6 @@
-# Web-Visualisierung (`/visu`)
+# Geräte-Visualisierung (`/visu`)
 
-Single Page App im OpenBUS-Webserver (OFM-Network), Menüpunkt **Visualisierung**.
+Single Page App im OpenBUS-Webserver (OFM-Network), Menüpunkt **Geräte**.
 Aktiv mit `-D OPENBUS_WEBSERVER -D OPENBUS_WEBVISU` und dem ETS-Parameter für den Webserver.
 
 ## Aufbau

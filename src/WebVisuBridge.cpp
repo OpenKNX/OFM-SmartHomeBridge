@@ -639,7 +639,7 @@ void WebVisuBridge::registerWebPages()
 {
 #ifdef OPENBUS_WEBSERVER
     auto& webserver = openbusNetwork.webserver;
-    webserver.addMenuItem("Visualisierung", MENU_URI, 51);
+    webserver.addMenuItem("Geräte", MENU_URI, 51);
 
     webserver.addRoute(OpenBUS::Network::WEB_GET, MENU_URI, [this](OpenBUS::Network::WebRequest&, OpenBUS::Network::WebResponse& res) {
         PageStream* stream = new PageStream(this);
