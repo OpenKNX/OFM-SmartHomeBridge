@@ -34,9 +34,11 @@ extern "C" httpd_handle_t* int_handle; // HAP httpd handle, hap_platform_httpd.c
 
 // Setup id of HomeSpan (only part of the setup hash / QR code payload)
 #define HOMEKIT_SETUP_ID "HSPN"
-// Characteristics that can be notified in one go, the SDK default (8) is meant for single accessories
+// Size of the queue of changed characteristics waiting for the event notification (SDK default 8 is meant for
+// single accessories). The messages are sent in batches by sdk/esp_hap_notifications.c, independent of this size.
+// Maximum 255 (uint8_t).
 #ifndef HOMEKIT_MAX_EVENT_NOTIFICATIONS
-#define HOMEKIT_MAX_EVENT_NOTIFICATIONS 64
+#define HOMEKIT_MAX_EVENT_NOTIFICATIONS 200
 #endif
 
 static volatile bool pairingModeTimedOut = false;
