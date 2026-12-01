@@ -2,8 +2,12 @@
 #include <knx.h>
 #include "hardware.h"
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
+#ifdef OPENBUS_MATTER
+#include "MatterBridge.h"
+#else
 #include "HomeKitBridge.h"
 #include "HueBridge.h"
+#endif
 #ifdef OPENBUS_WEBSERVER
 #include "WebVisuBridge.h"
 #endif
@@ -119,6 +123,15 @@ void SmartHomeBridgeModule::setup()
 #endif
 
 #ifndef SMARTHOMEBRIDGE_DEVICESONLY
+#ifdef OPENBUS_MATTER
+  // Matter build: only the Matter bridge, the HomeKit and Hue parameters of the ETS are ignored
+  bool homeKitEnabled = false;
+  bool hueEnabled = false;
+  bool matterEnabled = true;
+  logDebugP("Matter enabled");
+  addBridge(new MatterBridge());
+#else
+  bool matterEnabled = false;
   bool homeKitEnabled = ParamBRI_HomeKitEnabled;
   if (homeKitEnabled)
   {
@@ -132,6 +145,7 @@ void SmartHomeBridgeModule::setup()
     logDebugP("Hue enabled");
     addBridge(new HueBridge());
   }
+#endif
 
 #ifdef OPENBUS_WEBSERVER
 #ifdef OPENBUS_WEBVISU
@@ -141,8 +155,9 @@ void SmartHomeBridgeModule::setup()
 #endif
 #ifdef OPENBUS_WEBSERVER
   // All web pages run on the OpenBUS webserver; menu items and routes must exist before it starts
-  if (!ParamNET_HTTP && knx.configured() && (hueEnabled || homeKitEnabled))
-    logInfoP("Webserver disabled in the ETS: no web pages%s", hueEnabled ? ", Hue/Alexa cannot be reached" : "");
+  if (!ParamNET_HTTP && knx.configured() && (hueEnabled || homeKitEnabled || matterEnabled))
+    logInfoP("Webserver disabled in the ETS: no web pages%s%s", hueEnabled ? ", Hue/Alexa cannot be reached" : "",
+             matterEnabled ? ", Matter pairing code only on the console (mt code)" : "");
   if (bridgeInterfaces != nullptr)
   {
     for (auto it = bridgeInterfaces->begin(); it != bridgeInterfaces->end(); ++it)

@@ -88,6 +88,7 @@ SmartHomeBridgeModule erstellt Kanäle, registriert Bridges und lässt jede Brid
 5. Guards respektieren
 - SMARTHOMEBRIDGE_DEVICESONLY
 - OPENBUS_WEBSERVER
+- OPENBUS_MATTER (Matter-Dateien nur mit, HomeKit/Hue-Dateien nur ohne)
 
 ## Wo welche Änderungen hingehören
 
@@ -97,6 +98,19 @@ SmartHomeBridgeModule erstellt Kanäle, registriert Bridges und lässt jede Brid
 - Switch-Verhalten: Switch/*
 - Dimmer-Verhalten: Dimmer/*
 - Weitere Gerätetypen: jeweiliger Geräteordner.
+
+## Matter (OPENBUS_MATTER)
+
+- Build: Env `develop_Adafruit_Feather_ESP32_V2_MATTER` der OAM, eigener IDF/esp-matter-Build (siehe `doc/matter/Matter-Konzept.md`).
+- Mit `OPENBUS_MATTER` registriert SmartHomeBridgeModule nur die MatterBridge, HomeKit und Hue sind nicht im Build.
+- MatterBridge: Factory, Node/Aggregator, Endpoint-Lebenszyklus (NVS `obmatter`), Konsole `mt`, Webseite `/matter`.
+- Geräteklassen `<Ordner>/Matter<Typ>` (z. B. Switch/MatterSwitch, Dimmer/MatterDimmer) rufen esp-matter direkt auf, es gibt keinen SDK-Wrapper.
+  Basis `MatterBridgedDevice` (in MatterBridge.h): nur Bridge-Glue.
+- Thread-Regeln:
+  - `attributeChangeCB` läuft im CHIP-Task und markiert das Gerät nur.
+  - `processPending()` läuft im OpenBUS-Loop, nachdem der Matter-Zustand stabil ist (`settleTimeMs()`), und sendet genau einen KNX-Befehl.
+  - KNX → Matter läuft über `updateAttribute()`. Das blockiert nie: Ist der CHIP-Stack belegt, wiederholt der Loop später `pushState()`.
+- Umrechnungen gehören in `MatterConvert.h` (ohne Arduino/SDK, Host-Tests in `test/native`).
 
 ## Schnellcheck vor Merge
 
