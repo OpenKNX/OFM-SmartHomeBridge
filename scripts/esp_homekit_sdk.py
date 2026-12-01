@@ -117,6 +117,9 @@ def build_sdk():
     macros = defined_macros(env)
     if "SMARTHOMEBRIDGE_DEVICESONLY" in macros:
         return
+    # Matter build: HomeKit is not part of the firmware (SmartHomeBridgeModule starts only the Matter bridge)
+    if "OPENBUS_MATTER" in macros:
+        return
 
     sdk = fetch_sdk()
     hk = os.path.join(sdk, "components", "homekit")

@@ -1,5 +1,5 @@
 
-#ifndef SMARTHOMEBRIDGE_DEVICESONLY  
+#if !defined(SMARTHOMEBRIDGE_DEVICESONLY) && !defined(OPENBUS_MATTER)
 #include "HueBridge.h"
 #include "Switch/KnxChannelSwitch.h"
 #include "Switch/HueSwitch.h"

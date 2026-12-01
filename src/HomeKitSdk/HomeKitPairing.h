@@ -1,5 +1,5 @@
 #pragma once
-#ifndef SMARTHOMEBRIDGE_DEVICESONLY
+#if !defined(SMARTHOMEBRIDGE_DEVICESONLY) && !defined(OPENBUS_MATTER)
 
 // Pairing data of the HomeKit bridge
 //

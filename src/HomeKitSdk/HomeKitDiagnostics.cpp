@@ -1,4 +1,4 @@
-#ifndef SMARTHOMEBRIDGE_DEVICESONLY
+#if !defined(SMARTHOMEBRIDGE_DEVICESONLY) && !defined(OPENBUS_MATTER)
 
 #include "HomeKitDiagnostics.h"
 #include "OpenBUS.h"
@@ -322,7 +322,7 @@ namespace HomeKit
 
 #endif
 
-#ifndef SMARTHOMEBRIDGE_DEVICESONLY
+#if !defined(SMARTHOMEBRIDGE_DEVICESONLY) && !defined(OPENBUS_MATTER)
 extern "C" size_t __wrap_httpd_req_get_url_query_len(httpd_req_t* r)
 {
     HomeKit::Diagnostics::measure(r);

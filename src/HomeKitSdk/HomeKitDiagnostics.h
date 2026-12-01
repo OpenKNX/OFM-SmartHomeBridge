@@ -1,5 +1,5 @@
 #pragma once
-#ifndef SMARTHOMEBRIDGE_DEVICESONLY
+#if !defined(SMARTHOMEBRIDGE_DEVICESONLY) && !defined(OPENBUS_MATTER)
 
 // Diagnostics of the HomeKit server (console "hk stats" / "hk debug", web page /homekit)
 //

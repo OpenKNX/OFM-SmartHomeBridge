@@ -1,5 +1,5 @@
 #pragma once
-#ifndef SMARTHOMEBRIDGE_DEVICESONLY
+#if !defined(SMARTHOMEBRIDGE_DEVICESONLY) && !defined(OPENBUS_MATTER)
 
 // Thin object layer over the Espressif HomeKit SDK (esp-homekit-sdk).
 //

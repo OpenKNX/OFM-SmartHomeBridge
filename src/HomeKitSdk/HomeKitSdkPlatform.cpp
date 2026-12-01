@@ -1,4 +1,4 @@
-#ifndef SMARTHOMEBRIDGE_DEVICESONLY
+#if !defined(SMARTHOMEBRIDGE_DEVICESONLY) && !defined(OPENBUS_MATTER)
 
 // Platform functions of the Espressif HomeKit SDK which are replaced for OpenBUS
 // (the SDK sources esp_hap_mdns.c and hap_platform_memory.c are not compiled, see scripts/esp_homekit_sdk.py).
