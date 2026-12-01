@@ -1,0 +1,13 @@
+{
+  "name": "ofm-smarthomebridge-matter-hil",
+  "private": true,
+  "description": "Hardware-in-the-loop test of the Matter bridge (matter.js as Matter controller, KNXnet/IP routing for the KNX side)",
+  "type": "module",
+  "scripts": {
+    "test": "node matter_selftest.mjs"
+  },
+  "dependencies": {
+    "@matter/main": "0.18.1",
+    "@project-chip/matter.js": "0.18.1"
+  }
+}

@@ -7,3 +7,5 @@
 **/*.knxprod
 **/*.debug.xml
 release/*
+test/hil/node_modules/
+test/hil/.matter-hil-storage/
