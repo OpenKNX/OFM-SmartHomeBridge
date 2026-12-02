@@ -221,6 +221,11 @@ Env `develop_AB_ESP32_P4_1TP_MATTER` (OAM-SmartHomeBridge): KNX TP + Ethernet, M
 `esp_partition_16MB_matter.csv`. Baut (Flash 2,16 MB = 51 % des App-Slots), auf Hardware nicht getestet.
 Chip-Revision v3.x → Board `esp32-p4_r3` (`esp32-p4` wäre für Revisionen vor v3; eine Firmware für die falsche Revision startet nicht).
 
+RAM: Die nullinitialisierten Daten von esp-matter/CHIP (`.bss`, ~150 KB, größter Block die Farbsteuerung mit ~40 KB:
+Übergangszustände für jedes der 151 möglichen Endpoints) liegen auf dem P4 im internen SRAM. Die Linker-Fragment-Zuordnung
+`components/openbus_extram` (auf dem ESP32/Feather: ~137 KB im PSRAM) greift im Linker-Template des P4 nicht. Unkritisch:
+der P4 hat 768 KB internes SRAM, die Build-Anzeige „52 %“ bezieht sich auf die 320 KB aus der Board-Definition.
+
 Nötige Anpassungen:
 - `esp_wifi_remote`/`esp_hosted` (WLAN über Co-Prozessor) aus den Arduino-Komponenten entfernt (Versionskonflikt
   mit esp-matter), `CONFIG_ESP_HOSTED_ENABLED` aus.
