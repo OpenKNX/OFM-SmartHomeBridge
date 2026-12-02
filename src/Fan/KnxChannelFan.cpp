@@ -83,7 +83,7 @@ void KnxChannelFan::commandAutomatic(FanBridge *fanBridge, bool automatic)
     {
         if ((*it) != fanBridge)
         {
-            (*it)->setPower(automatic);
+            (*it)->setAutomatic(automatic);
             (*it)->mainFunctionValueChanged();
         }
     }

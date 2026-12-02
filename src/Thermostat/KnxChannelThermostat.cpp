@@ -86,7 +86,7 @@ void KnxChannelThermostat::commandTargetTemperature(ThermostatBridge *thermostat
     {
         if ((*it) != thermostatBridge)
         {
-            (*it)->setCurrentTemperature(temperature);
+            (*it)->setTargetTemperature(temperature);
         }
     }
     koSet(KO_TARGET_TEMPERATURE, temperature, true);
@@ -222,7 +222,7 @@ void KnxChannelThermostat::setup()
         koSetWithoutSend(KO_HVAC_FEEDBACK, (uint8_t)6); // Off
         koSendReadRequest(KO_HVAC_FEEDBACK);
     }
-    if ((ParamBRI_CHThermostatMode & 1) == 0) // Heading Bit
+    if ((ParamBRI_CHThermostatMode & 1) != 0) // Heading Bit
     {
         // Heating enabled
         if (ParamBRI_CHThermostatFeedbackKoType == 0) // Bit KO
@@ -242,7 +242,7 @@ void KnxChannelThermostat::setup()
             break;
         }
     }
-    if ((ParamBRI_CHThermostatMode & 2) == 0) // Cooling Bit
+    if ((ParamBRI_CHThermostatMode & 2) != 0) // Cooling Bit
     {
         // Cooling enabled
         if (ParamBRI_CHThermostatFeedbackKoType == 0) // Bit KO
