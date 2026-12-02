@@ -43,7 +43,7 @@ Erkenntnisse aus dem Eigenbuild:
 | Hauptkomponente | esp-matter linkt die Komponente `main`. Im Lib-Build von pioarduino heißt sie `.dummy` → `board_build.cmake_extra_args = -DEXECUTABLE_COMPONENT_NAME=.dummy`. |
 | App-Build-Flags im IDF-Build | Die `build_flags` der Env landen auch im IDF-Build (`-D SOC_TOUCH_SENSOR_NUM=0` brach esp-modbus) → in der Matter-Env entfernt. |
 | Cluster-Auswahl | Jeder Cluster hat `CONFIG_SUPPORT_<X>_CLUSTER`. Nicht benötigte Cluster (Medien, Energie, Haushaltsgeräte, Kamera, Closure …) sind aus. Closure-Control kompiliert mit GCC 14 / gnu++2b nicht. |
-| Endpoint-Limit | `CONFIG_ESP_MATTER_MAX_DYNAMIC_ENDPOINT_COUNT=64` → 62 Geräte (Root + Aggregator abgezogen). |
+| Endpoint-Limit | `CONFIG_ESP_MATTER_MAX_DYNAMIC_ENDPOINT_COUNT=151` → 149 Geräte (Root + Aggregator abgezogen) = alle Kanäle der ETS-Applikation. |
 
 ## 3. Architektur
 
@@ -74,6 +74,8 @@ Geräteklassen (Fachlogik, direkte esp-matter-Aufrufe)
   Jalousie/MatterJalousie  Rolladen/MatterRolladen  Thermostat/MatterThermostat
   Display/MatterDisplay    Alarm/MatterAlarm        Fan/MatterFan
   DoorWindow/MatterDoorWindow  Scene/MatterScene    Lock/MatterLock
+  (Klassennamen MatterThermostatDevice / MatterFanDevice: MatterThermostat und MatterFan gibt es schon in der
+   Arduino-Matter-Library)
 
 MatterConvert.h   reine Funktionen (KNX-Wert ↔ Matter-Wert), ohne Arduino-/SDK-Abhängigkeit → Host-Tests
 ```
@@ -212,21 +214,64 @@ Task-Stacks bleiben im internen RAM. Was statisch noch im DRAM liegt (ca. 36 KB)
 FreeRTOS 5,3 KB, WLAN/PHY-Blobs 5,5 KB, Arduino-Core 3,3 KB, OFM-Network 2,6 KB, LogicModule 2,4 KB, mDNS 2,1 KB,
 ArduinoOTA 1,8 KB, FileTransfer 1,7 KB. Messwerte über die Konsole `mt mem` und `mem`.
 
+### 3.6a ESP32-P4 (AB-SmartHouse AB-IP-1TP)
+
+Env `develop_AB_ESP32_P4_1TP_MATTER` (OAM-SmartHomeBridge): KNX TP + Ethernet, Matter über Ethernet
+(`CONFIG_ENABLE_WIFI_STATION=n`, `CONFIG_ENABLE_ETHERNET_TELEMETRY=y`), 16 MB Flash, Tabelle
+`esp_partition_16MB_matter.csv`. Baut (Flash 2,16 MB = 51 % des App-Slots), auf Hardware nicht getestet.
+Chip-Revision v3.x → Board `esp32-p4_r3` (`esp32-p4` wäre für Revisionen vor v3; eine Firmware für die falsche Revision startet nicht).
+
+Nötige Anpassungen:
+- `esp_wifi_remote`/`esp_hosted` (WLAN über Co-Prozessor) aus den Arduino-Komponenten entfernt (Versionskonflikt
+  mit esp-matter), `CONFIG_ESP_HOSTED_ENABLED` aus.
+- CHIP-Kconfig kennt keinen GPIO-Bereich für den P4 (kconfgen bricht ab): Komponente `components/openbus_kconfig`.
+- OFM-Network: WLAN-Ereignisse nur, wenn der Chip WLAN hat (`SOC_WIFI_SUPPORTED || CONFIG_ESP_HOSTED_ENABLED`).
+- Der Arduino-Core liefert esp-matter und qrcode für den P4 nicht mit: OGM-Common `idf_export_components.py`
+  (`custom_idf_export`) holt Header, Defines und Bibliotheken aus dem IDF-Build. qrcode ist in der
+  Arduino-Komponentenliste für den P4 per Regel ausgeschlossen: entfernt und ohne Regel neu hinzugefügt.
+- OGM-Common `create_esp32_image.py`: App im Factory-Image am Offset der ersten App-Partition (vorher fest 0x10000,
+  falsch für beide Matter-Tabellen), doppelte `boot_app0.bin` nur einmal.
+
 ### 3.7 Flash und Partitionen
 
 `esp_partition_8MB_matter.csv` (nur Matter-Env):
 
 | Partition | Offset | Größe | Zweck |
 |---|---|---|---|
-| nvs | 0x9000 | 64 KB | Matter: Fabrics, Schlüssel, ACL, Bridge-Endpoints, Attribute; OpenBUS/WLAN |
-| otadata | 0x19000 | 8 KB | OTA |
-| app0 / app1 | 0x20000 / 0x3A0000 | je 3,5 MB | Firmware (OTA) |
-| spiffs | 0x720000 | 640 KB | LittleFS (Bilder WebVisu) |
+| nvs | 0x9000 | 256 KB | Matter: Fabrics, Schlüssel, ACL, Bridge-Endpoints, Attribute; OpenBUS/WLAN |
+| otadata | 0x49000 | 8 KB | OTA |
+| app0 / app1 | 0x50000 / 0x390000 | je 3,25 MB | Firmware (OTA) |
+| spiffs | 0x6D0000 | 960 KB | LittleFS (Bilder WebVisu) |
 | coredump | 0x7C0000 | 64 KB | |
 | openbus / knx / other | 0x7D0000… | wie bisher | |
 
-Nicht OTA-kompatibel zur HomeKit-Tabelle (anderes Layout): Wechsel nur per USB. **Beim Wechsel der Tabelle muss die
-NVS-Partition einmal gelöscht werden** (`esptool.py erase_region 0x9000 0x10000`, danach WLAN neu einrichten). Der neue
+`esp_partition_16MB_matter.csv` (16 MB Flash, z. B. ESP32-P4; eigenes Layout, nicht OTA-kompatibel zur
+`esp32_16mb.csv` von OGM-Common, die IP-Router und NeoPixel nutzen):
+
+| Partition | Offset | Größe | Reserve |
+|---|---|---|---|
+| nvs | 0x9000 | 404 KB | 149 Endpoints ≈ 15 % der 12 726 Einträge |
+| otadata | 0x6E000 | 8 KB | |
+| coredump | 0x70000 | 64 KB | |
+| knx / openbus | 0x80000 / 0x90000 | je 64 KB | doppelt so groß wie in den anderen Tabellen |
+| app0 / app1 | 0xA0000 / 0x4A0000 | je 4 MB | Matter-Firmware ≈ 2,4 MB (≈ 58 %) |
+| spiffs | 0x8A0000 | 7,3 MB | LittleFS: Bilder WebVisu, eigene Icons |
+| other | 0xFF0000 | 64 KB | |
+
+Kein `phy_init`: Auch eine WLAN-Variante nimmt die PHY-Init-Daten aus der Firmware (ohne
+`CONFIG_ESP_PHY_INIT_DATA_IN_PARTITION`), die Funkkalibrierung liegt im NVS.
+
+**NVS-Größe:** Je Bridge-Endpoint belegt Matter etwa 12 NVS-Einträge (gemessen: 149 Endpoints → 1885 Einträge
+gesamt). Mit 64 KB (2016 Einträge) lief der NVS bei 149 Kanälen voll. Der Arduino-Core löscht beim Start die ganze
+NVS-Partition, wenn keine Seite mehr frei ist (`initArduino()`, `ESP_ERR_NVS_NO_FREE_PAGES`): Fabrics, Schlüssel,
+Endpoints und Pairing-Code waren danach weg. Deshalb 256 KB (8064 Einträge), und `createEndpoint()` legt keinen
+Endpoint mehr an, wenn weniger als 2 Seiten + 32 Einträge frei sind (Fehler im Log, Gerät „nicht exportiert“).
+
+**Umstieg von der 64-KB-Tabelle** (erste Matter-Testversion): nur die Erweiterung löschen, der bisherige NVS-Inhalt
+(WLAN, Fabrics) bleibt: `esptool.py erase_region 0x19000 0x30000`, danach flashen.
+
+Nicht OTA-kompatibel zur HomeKit-Tabelle (anderes Layout): Wechsel nur per USB. **Beim Wechsel von der HomeKit-Tabelle muss die
+NVS-Partition einmal gelöscht werden** (`esptool.py erase_region 0x9000 0x40000`, danach WLAN neu einrichten). Der neue
 NVS-Bereich überdeckt die alte otadata und den Anfang der alten App. Ohne Löschen wird das NVS inkonsistent: Auf dem
 Testboard ging so der Namespace `WIFI` verloren, die HomeKit-Reste blieben stehen.
 
@@ -247,24 +292,24 @@ Testboard ging so der Namespace `WIFI` verloren, die HomeKit-Reste blieben stehe
 | 10 Schalter, 11 Steckdose | Switch / Outlet | On/Off Plug-in Unit (0x010A) | OnOff |
 | 20 Licht schaltbar | LightBulb | On/Off Light (0x0100) | OnOff |
 | 20 Licht dimmbar | LightBulb + Brightness | Dimmable Light (0x0101) | OnOff, LevelControl (1–254 ↔ 0–100 %) |
-| 20 Licht RGB | LightBulb + Hue/Sat | Extended Color Light (0x010D) | OnOff, LevelControl, ColorControl (HS + XY, ohne CT) |
+| 20 Licht RGB | LightBulb + Hue/Sat | Extended Color Light (0x010D) | OnOff, LevelControl, ColorControl HS + XY + CT (der Device Type verlangt CT, CT wird als RGB-Näherung gesendet) |
 | 30 Jalousie | WindowCovering (+Tilt) | Window Covering (0x0202) | Lift + Tilt, `Percent100ths`, Matter: 0 = offen, 10000 = zu |
-| 31/32 Rollladen, Markise | WindowCovering | Window Covering (0x0202) | Lift; Markise Typ *Awning* |
+| 31/32 Rollladen, Markise | WindowCovering | Window Covering (0x0202) | Lift; KNX 0 % = offen = Matter 0 (keine Invertierung); Markise Typ *Awning* |
 | 40 Szene | LightBulb (Taster) | On/Off Plug-in Unit | Einschalten löst die Szene aus, der Rückfall auf Aus erfolgt automatisch (wie Hue) |
 | 41 Medien | – | – | nicht unterstützt (wie HomeKit) |
-| 50 Thermostat | Thermostat | Thermostat (0x0301) | LocalTemperature, Heating/Cooling Setpoint, SystemMode, RunningState (0,01 °C) |
+| 50 Thermostat | Thermostat | Thermostat (0x0301) | LocalTemperature, Heating/Cooling Setpoint, SystemMode, RunningState (0,01 °C). Der eine KNX-Sollwert ist Heating- und Cooling-Setpoint (DeadBand 0), Auto nur mit Heizen + Kühlen |
 | 60 Temperatur | TemperatureSensor | Temperature Sensor (0x0302) | MeasuredValue 0,01 °C |
 | 61 Luftfeuchte | HumiditySensor | Humidity Sensor (0x0307) | 0,01 % |
 | 62 Helligkeit | LightSensor | Light Sensor (0x0106) | `10000·log10(lux)+1` |
-| 70 Alarm Kontakt | ContactSensor | Contact Sensor (0x0015) | BooleanState (über `setBooleanStateValue`, ESP Matter 1.5) |
+| 70 Alarm Kontakt | ContactSensor | Contact Sensor (0x0015) | BooleanState StateValue = Kontakt geschlossen = !KNX-Alarm (KNX „erkannt“ ist der offene Kontakt, wie HomeKit) |
 | 70 Alarm Bewegung / Anwesenheit | Motion / Occupancy | Occupancy Sensor (0x0107) | Occupancy |
 | 70 Alarm Leck | LeakSensor | Water Leak Detector (0x0043) | BooleanState |
 | 70 Alarm Rauch / CO | Smoke / CO | Smoke CO Alarm (0x0076) | SmokeState / COState |
-| 70 Alarm CO2 | CarbonDioxideSensor | Air Quality Sensor (0x002C) | AirQuality + CO2-Concentration-Cluster. Alarmwert → AirQuality *Poor*. |
+| 70 Alarm CO2 | CarbonDioxideSensor | Air Quality Sensor (0x002C) | AirQuality: Alarm → *Poor*, sonst *Good*. Kein CO2-Concentration-Cluster (KNX liefert keinen ppm-Wert) |
 | 80 Lüfter | Fan | Fan (0x002B) | FanMode Off/On/Auto |
-| 90/91 Fenster, Tür | Window / Door | Fenster: Window Covering, Tür: **offen, siehe M2.9** | Closure (Matter 1.5) ist vorhanden, die Controller-Unterstützung ist unklar |
-| 92 Garagentor | GarageDoorOpener | **offen, siehe M2.9** | Closure oder Fallback Window Covering *Garage* |
-| 12 Schloss | LockMechanism | Door Lock (0x000A) | LockState, Lock/Unlock-Commands, ohne PIN |
+| 90/91 Fenster, Tür | Window / Door | Window Covering (0x0202) | Entschieden in M2.9: Closure-Cluster sind abgeschaltet. KNX 100 % = offen = Matter 0 (invertiert). Hinderniserkennung nicht abbildbar |
+| 92 Garagentor | GarageDoorOpener | Window Covering (0x0202) | wie Fenster/Tür, Typ RollerShadeExterior / RollerShutter |
+| 12 Schloss | LockMechanism | Door Lock (0x000A) | LockState, Lock/Unlock-Commands über die Door-Lock-App-Callbacks, ohne PIN. Blockiert → NotFullyLocked |
 
 ## 6. Teststrategie
 

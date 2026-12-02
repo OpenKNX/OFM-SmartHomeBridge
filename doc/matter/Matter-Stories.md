@@ -216,6 +216,11 @@ Akzeptanzkriterien:
    - macOS-Berechtigung „Lokales Netzwerk“.
 4. Erste Testfälle: `commission`, `parts_list`, die Schalter- und Dimmer-Tests. Neustart-Persistenz und Heap-Leck
    werden manuell über die Konsole geprüft (`mt ep`, `mt mem`).
+5. Alle Gerätetypen ohne ETS: Env `develop_Adafruit_Feather_ESP32_V2_MATTER_MOCK` lädt die einkompilierte
+   Konfiguration `OAM-SmartHomeBridge/src/EtsMock.cpp` (OGM-Common `doc/ETS-Mock.md`, Flash bleibt unverändert);
+   `matter_selftest.mjs --mock` prüft die KNX-Seite über die Webkonsole (KO-Trace, `mock ko`), kein Bus nötig.
+   Im Mock-Build entfernt die Bridge keine verwaisten Endpoints, die Endpoints der übrigen Kanäle kommen mit der
+   normalen Firmware mit derselben ID zurück.
 
 ---
 
@@ -248,6 +253,12 @@ Gemeinsame ACs für alle M2-Stories:
 
 - Extended Color Light: HS und XY → RGB (`setRGB`), RGB → HS/XY für den Status, Level aus der RGB-Helligkeit.
 - Tests: Host-Farbkonvertierung (Primärfarben, Weiß, Roundtrip-Toleranz). HIL `colorcontrol move-to-hue-and-saturation`.
+- Umsetzung `RGB/MatterRGB`: Der Device Type verlangt XY und Farbtemperatur, HS kommt als Feature dazu. Matter →
+  KNX: Farbe im aktuellen ColorMode (HS, XY oder Farbtemperatur) bei voller Helligkeit, mit dem Level skaliert →
+  ein RGB-Wert. Farbtemperatur wird als RGB-Näherung gesendet. Unveränderte Farbe beim Einschalten → nur
+  `commandPower`. KNX → Matter: RGB → HS + Level (und XY), RGB 0 ändert nur den Ein-Zustand (wie HomeKit).
+
+- **Stand:** auf dem Board getestet (HIL mit ETS-Mock, 2026-12-02): `rgb_knx_to_matter`, `rgb_matter_to_knx` grün. Einschalten über Matter folgt dem ETS-Einschaltverhalten (z. B. „Weiß“ sendet 0xFFFFFF statt des Schalt-KOs).
 
 ### M2.4 Rollladen / Markise / Jalousie
 
@@ -256,12 +267,26 @@ Gemeinsame ACs für alle M2-Stories:
 - Kommandos: UpOrOpen, DownOrClose, StopMotion, GoToLiftPercentage, GoToTiltPercentage. OperationalStatus aus
   `setMovement()`.
 - Tests: Host-Prozent-Umrechnung. HIL alle Kommandos, Fahrstatus.
+- Umsetzung `Rolladen/MatterRolladen`, `Jalousie/MatterJalousie`: KNX 0 % = offen = Matter 0, keine Invertierung.
+  Typ/EndProductType: Rollladen (31) RollerShadeExterior/RollerShutter, Markise (32) Awning/AwningTerracePatio,
+  Jalousie (30) TiltBlindLiftAndTilt/ExteriorVenetianBlind mit Tilt (Lamellen 0–100 %). Die Kommandos setzt der
+  CHIP-Server in die Target-Attribute um, die Bridge sendet daraus `commandPosition` / `commandSlatPosition`.
+  StopMotion (Target = Current während der Fahrt) sendet die aktuelle Position, bei 0/100 % mit „Stopp
+  verwenden“ das Stopp-Telegramm. OperationalStatus aus `setMovement()`; im Stillstand folgt das Target der
+  Ist-Position.
+
+- **Stand:** auf dem Board getestet (HIL mit ETS-Mock, 2026-12-02): Jalousie (Höhe, Lamelle, Fahrstatus, StopMotion während der Fahrt), Rollladen (Auf/Ab-KO bei 0/100 %, Stopp-KO während der Fahrt), Markise (Typ Awning) grün.
 
 ### M2.5 Anzeige: Temperatur / Feuchte / Helligkeit
 
 - Temperature Sensor (0,01 °C, int16), Humidity Sensor (0,01 %), Light Sensor (log-Skala).
 - Ungültige Werte → MeasuredValue `null`.
 - Tests: Host (negative Temperaturen, 0 Lux, Maximalwerte). HIL `temperaturemeasurement read measured-value`.
+- Umsetzung `Display/MatterDisplay`: nur Temperatur, Feuchte und Lux werden exportiert (wie HomeKit), andere
+  Anzeigetypen legen kein Gerät an. Lux 0 → MeasuredValue 0 („zu dunkel“), < 1 lx → 1. Temperatur ohne
+  Min/Max (null), weil KNX jeden DPT-9-Wert liefern kann.
+
+- **Stand:** auf dem Board getestet (HIL mit ETS-Mock, 2026-12-02): Temperatur, Feuchte, Helligkeit grün; Anzeige ohne Matter-Typ (Regen) bekommt keinen Endpoint.
 
 ### M2.6 Alarm-Sensoren
 
@@ -269,6 +294,13 @@ Gemeinsame ACs für alle M2-Stories:
   Leck → Water Leak Detector.
 - Rauch und CO → Smoke CO Alarm. CO2 → Air Quality Sensor + CO2-Cluster (Alarm → AirQuality Poor).
 - Tests: HIL je Untertyp, Subscription-Report bei einer Änderung.
+- Umsetzung `Alarm/MatterAlarm`: Kontakt: KNX „erkannt“ (Alarm) ist der offene Kontakt (HomeKit
+  CONTACT_NOT_DETECTED), BooleanState StateValue = !erkannt (true = Kontakt geschlossen). Bewegung → Occupancy
+  Sensor mit Feature PIR, Anwesenheit → Feature Other. Rauch / CO → Smoke CO Alarm mit dem jeweiligen Feature,
+  State Critical/Normal und ExpressedState. CO2 → Air Quality Sensor ohne CO2-Konzentrations-Cluster (KNX liefert
+  nur den Alarm, keinen ppm-Wert).
+
+- **Stand:** auf dem Board getestet (HIL mit ETS-Mock, 2026-12-02), alle sieben Untertypen grün. Fix: Kontakt / Wasser (BooleanState) und CO2 (AirQuality) sind in connectedhomeip code-gesteuerte Cluster, `attribute::update()` erreichte den Controller nicht — `MatterAlarm` setzt jetzt den Cluster selbst (`BooleanStateCluster::SetStateValue`, `AirQuality::Instance::UpdateAirQuality`).
 
 ### M2.7 Thermostat
 
@@ -276,11 +308,24 @@ Gemeinsame ACs für alle M2-Stories:
   ETS-Konfiguration), ThermostatRunningState aus `setCurrentState()`.
 - Feature Map passend zur Kanalkonfiguration. Ein Setpoint vom Controller ruft den passenden KNX-Befehl auf.
 - Tests: Host Modus-Mapping. HIL Setpoint schreiben, Modus wechseln, Ist-Temperatur.
+- Umsetzung `Thermostat/MatterThermostat` (Klasse `MatterThermostatDevice`, `MatterThermostat` gibt es schon in
+  der Arduino-Matter-Library): Features Heating/Cooling aus `ParamBRI_CHThermostatMode`, Auto nur wenn beides
+  aktiv ist. **Ein KNX-Sollwert** wird als Heating- und Cooling-Setpoint angezeigt, MinSetpointDeadBand 0. Ein vom
+  Controller geschriebener Setpoint (bei beiden geändert und Modus Kühlen: der Cooling-Setpoint) wird der neue
+  KNX-Sollwert, der andere Setpoint folgt. Grenzen 5–35 °C. Ein SystemMode, den die ETS-Konfiguration nicht
+  erlaubt (`commandMode` = false), springt auf den KNX-Modus zurück.
+
+- **Stand:** auf dem Board getestet (HIL mit ETS-Mock, 2026-12-02): Heizen+Kühlen mit Bit-KOs und Heizen mit HVAC-KO grün (Setpoints, Modi, Ist-Temperatur, Kühlen abgelehnt ohne Kühlen). Fixes: `ThermostatRunningState` wird angelegt (vorher kam „Heizen aktiv“ nicht an); `KnxChannelThermostat` meldete einen neuen Sollwert den anderen Bridges als Ist-Temperatur und las beim Start die KOs der nicht konfigurierten Betriebsart.
 
 ### M2.8 Lüfter
 
 - Fan: FanMode Off/On/Auto (`setPower`, `setAutomatic`). FanModeSequence Off/On/Auto ohne Stufen.
 - Tests: HIL `fancontrol write fan-mode`.
+- Umsetzung `Fan/MatterFan` (Klasse `MatterFanDevice`, Namenskonflikt wie beim Thermostat): FanModeSequence
+  Off/High, mit Automatik Off/High/Auto. KNX ein = High (PercentSetting 100), aus = Off, Automatik = Auto.
+  PercentSetting > 0 vom Controller schaltet ein. Off schaltet auch die Automatik aus.
+
+- **Stand:** auf dem Board getestet (HIL mit ETS-Mock, 2026-12-02): mit und ohne Automatik grün. Fixes: Feature Auto (AUT) bei konfigurierter Automatik; ohne Automatik nimmt der CHIP-Server FanMode Auto trotzdem an → der Lüfter wird eingeschaltet und zeigt High; `KnxChannelFan` meldete die Automatik den anderen Bridges als Ein/Aus.
 
 ### M2.9 Fenster / Tür / Garagentor
 
@@ -288,6 +333,13 @@ Gemeinsame ACs für alle M2-Stories:
   Bedienbarkeit in Apple Home und Home Assistant (vorab kurzer Test mit einem Kanal).
 - Positionen, Fahrstatus und Hinderniserkennung abbilden.
 - Tests: HIL Öffnen, Schließen, Position. Manuelle Controller-Prüfung.
+- **Entscheidung:** Window Covering für alle drei Typen. Die Closure-Cluster sind in der sdkconfig abgeschaltet
+  (`CONFIG_SUPPORT_CLOSURE_*_CLUSTER=n`), die Controller-Unterstützung ist unklar. Umsetzung
+  `DoorWindow/MatterDoorWindow`: KNX-Position 100 % = offen = Matter 0 (invertiert zu den Rollläden).
+  Fenster/Tür: Shutter/SwingingShutter, Garagentor: RollerShadeExterior/RollerShutter. Hinderniserkennung hat in
+  Window Covering kein Attribut und wird nicht exportiert.
+
+- **Stand:** auf dem Board getestet (HIL mit ETS-Mock, 2026-12-02): Tür und Fenster (Prozent), Garagentor (Auf/Zu-KO, Rückmeldung als Bit) in beiden Richtungen grün.
 
 ### M2.10 Schloss
 
@@ -295,11 +347,21 @@ Gemeinsame ACs für alle M2-Stories:
   Locking/Unlocking als Zwischenzustand.
 - Hinweis: Apple Home verlangt bei Schlössern eine Bestätigung. Das ist erwartetes Verhalten.
 - Tests: Host State-Mapping. HIL `doorlock lock-door` / `unlock-door` (timed invoke).
+- Umsetzung `Lock/MatterLock`: LockDoor/UnlockDoor laufen über die App-Callbacks des CHIP-Door-Lock-Servers
+  (`emberAfPluginDoorLockOnDoorLockCommand` / `...Unlock...`, dazu `emberAfDoorLockClusterInitCallback`, den
+  esp-matter von der Anwendung erwartet). Sie markieren das Gerät, der Loop sendet `commandLock`. Der LockState
+  folgt der KNX-Rückmeldung. Locking/Unlocking hat in Matter keinen eigenen Zustand und wird ignoriert.
+
+- **Stand:** auf dem Board getestet (HIL mit ETS-Mock, 2026-12-02): LockDoor / UnlockDoor (timed invoke), Status verriegelt / entriegelt / blockiert grün.
 
 ### M2.11 Szene
 
 - On/Off Plug-in Unit: On → Szene auslösen, dann automatisch wieder Off (`setActivating(false)`).
 - Tests: HIL On → genau ein Szenen-Telegramm, danach OnOff = false.
+- Umsetzung `Scene/MatterScene`: On → `commandActivate`, OnOff bleibt an, bis der Kanal nach ca. 1 s
+  `setActivating(false)` meldet. Ein Off vom Controller während der Aktivierung wird zurückgesetzt.
+
+- **Stand:** auf dem Board getestet (HIL mit ETS-Mock, 2026-12-02): On → genau ein Szenen-Telegramm, OnOff danach wieder aus.
 
 ---
 

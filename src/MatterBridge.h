@@ -1,4 +1,5 @@
 #pragma once
+#include <functional>
 #if !defined(SMARTHOMEBRIDGE_DEVICESONLY) && defined(OPENBUS_MATTER)
 
 #include "SmartHomeBridgeModule.h"
@@ -47,12 +48,22 @@ protected:
     // KNX -> Matter: writes an attribute, the callback caused by it is ignored.
     // Returns false (and schedules pushState()) when the CHIP stack is busy.
     bool updateAttribute(uint32_t clusterId, uint32_t attributeId, esp_matter_attr_val_t value);
+    // KNX -> Matter for code-driven clusters of connectedhomeip (e.g. BooleanState, AirQuality), whose state is not
+    // the esp-matter attribute storage: runs `update` with the CHIP stack lock. Returns false (and schedules
+    // pushState()) when the CHIP stack is busy.
+    bool updateServer(const std::function<void()>& update);
     // Loop: reads an attribute, false when the CHIP stack is busy (then processPending is repeated)
     bool readAttribute(uint32_t clusterId, uint32_t attributeId, esp_matter_attr_val_t& value);
     // KNX -> Matter: write the last KNX state again (after updateAttribute failed)
     virtual void pushState() = 0;
     // Matter -> KNX, OpenBUS loop: send the settled Matter state to the channel. Return false to retry later.
     virtual bool processPending() = 0;
+    // CHIP task: marks the device for processPending() (Matter commands that are not attribute changes, e.g. Lock)
+    void markPending();
+    // Variant of the device type that changes clusters or features (e.g. alarm sub type, thermostat heating /
+    // cooling). With ParamBRI_CHDeviceType it forms the configuration signature: a changed signature gives the
+    // channel a new endpoint, so the controllers do not keep a cached, outdated structure.
+    virtual uint8_t matterVariant() { return 0; }
     // Time without Matter changes before processPending() runs
     virtual uint32_t settleTimeMs() { return 0; }
     // Marks persistent attributes that change often (KNX status) for deferred NVS writes
@@ -82,6 +93,7 @@ class MatterBridge : public BridgeBase
     static esp_err_t deviceTypeCallback(esp_matter::endpoint_t* endpoint, uint32_t deviceTypeId, void* privData);
     esp_matter_bridge::device_t* resumeEndpoint(MatterBridgedDevice* device);
     esp_matter_bridge::device_t* createEndpoint(MatterBridgedDevice* device);
+    uint16_t configSignature(MatterBridgedDevice* device);
     void completeEndpoint(MatterBridgedDevice* device);
     void removeStaleEndpoints();
     void loadOrCreateSetupData(uint32_t& passcode, uint16_t& discriminator);
@@ -104,6 +116,16 @@ class MatterBridge : public BridgeBase
 public:
     SwitchBridge* createSwitch(KnxChannelSwitch& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
     DimmerBridge* createDimmer(KnxChannelDimmer& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
+    RGBBridge* createRGB(KnxChannelRGB& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
+    RolladenBridge* createJalousien(KnxChannelJalousie& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
+    RolladenBridge* createRolladen(KnxChannelRolladen& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
+    DoorWindowBridge* createDoorWindow(KnxChannelDoorWindow& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
+    DeviceBridge* createDisplay(KnxChannelDisplay& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
+    AlarmBridge* createSensor(KnxChannelAlarm& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
+    ThermostatBridge* createThermostat(KnxChannelThermostat& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
+    FanBridge* createFan(KnxChannelFan& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
+    LockBridge* createLock(KnxChannelLock& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
+    SceneBridge* createScene(KnxChannelScene& channel, uint8_t _channelIndex /* this parameter is used in macros, do not rename */, uint8_t deviceType) override;
 
     const std::string name() override;
     void initialize(SmartHomeBridgeModule* module) override;

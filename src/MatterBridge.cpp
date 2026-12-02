@@ -2,11 +2,32 @@
 
 #include "MatterBridge.h"
 #include "MatterConvert.h"
+#include "knxprod.h"
 #include "NetworkModule.h"
 #include "Switch/KnxChannelSwitch.h"
 #include "Switch/MatterSwitch.h"
 #include "Dimmer/KnxChannelDimmer.h"
 #include "Dimmer/MatterDimmer.h"
+#include "RGB/KnxChannelRGB.h"
+#include "RGB/MatterRGB.h"
+#include "Rolladen/KnxChannelRolladen.h"
+#include "Rolladen/MatterRolladen.h"
+#include "Jalousie/KnxChannelJalousie.h"
+#include "Jalousie/MatterJalousie.h"
+#include "DoorWindow/KnxChannelDoorWindow.h"
+#include "DoorWindow/MatterDoorWindow.h"
+#include "Display/KnxChannelDisplay.h"
+#include "Display/MatterDisplay.h"
+#include "Alarm/KnxChannelAlarm.h"
+#include "Alarm/MatterAlarm.h"
+#include "Thermostat/KnxChannelThermostat.h"
+#include "Thermostat/MatterThermostat.h"
+#include "Fan/KnxChannelFan.h"
+#include "Fan/MatterFan.h"
+#include "Lock/KnxChannelLock.h"
+#include "Lock/MatterLock.h"
+#include "Scene/KnxChannelScene.h"
+#include "Scene/MatterScene.h"
 
 #include <nvs.h>
 #include <esp_mac.h>
@@ -28,6 +49,7 @@ using namespace esp_matter;
 using namespace chip::app::Clusters;
 
 #define MATTER_LOG "Matter"
+#define NVS_RESERVED_ENTRIES (2 * 126 + 32) // free NVS entries kept when creating endpoints
 #define PAIRING_WINDOW_S 300      // commissioning window of the web page / "mt open"
 #define PAIRING_WINDOW_PROG_S 900 // in the KNX programming mode (CHIP maximum), opened again until the mode ends
 // NVS namespace of the bridge: channel -> endpoint ("c<channel>"), setup passcode ("pc") and discriminator ("dc")
@@ -99,6 +121,23 @@ bool MatterBridgedDevice::updateAttribute(uint32_t clusterId, uint32_t attribute
     return err == ESP_OK;
 }
 
+bool MatterBridgedDevice::updateServer(const std::function<void()>& update)
+{
+    if (_device == nullptr)
+        return false;
+    TryChipStackLock lock;
+    if (!lock.locked())
+    {
+        _syncPending = true;
+        _bridge->requestProcessing();
+        return false;
+    }
+    _updating = true;
+    update();
+    _updating = false;
+    return true;
+}
+
 bool MatterBridgedDevice::readAttribute(uint32_t clusterId, uint32_t attributeId, esp_matter_attr_val_t& value)
 {
     if (_device == nullptr)
@@ -125,12 +164,15 @@ bool MatterBridgedDevice::attributeChangeCB(uint16_t endpoint_id, uint32_t clust
     if (_updating || val == nullptr || endpoint_id != getEndPointId())
         return true;
     if (isKnxAttribute(cluster_id, attribute_id))
-    {
-        _changedAt = millis();
-        _pending = true;
-        _bridge->requestProcessing();
-    }
+        markPending();
     return true;
+}
+
+void MatterBridgedDevice::markPending()
+{
+    _changedAt = millis();
+    _pending = true;
+    _bridge->requestProcessing();
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -270,6 +312,97 @@ DimmerBridge* MatterBridge::createDimmer(KnxChannelDimmer& channel, uint8_t _cha
     return device;
 }
 
+RGBBridge* MatterBridge::createRGB(KnxChannelRGB& channel, uint8_t _channelIndex, uint8_t deviceType)
+{
+    if (_node == nullptr)
+        return nullptr;
+    auto device = new MatterRGB(this, _channelIndex);
+    channel.add(device);
+    return device;
+}
+
+RolladenBridge* MatterBridge::createJalousien(KnxChannelJalousie& channel, uint8_t _channelIndex, uint8_t deviceType)
+{
+    if (_node == nullptr)
+        return nullptr;
+    auto device = new MatterJalousie(this, _channelIndex);
+    channel.add(device);
+    return device;
+}
+
+RolladenBridge* MatterBridge::createRolladen(KnxChannelRolladen& channel, uint8_t _channelIndex, uint8_t deviceType)
+{
+    if (_node == nullptr)
+        return nullptr;
+    auto device = new MatterRolladen(this, _channelIndex);
+    channel.add(device);
+    return device;
+}
+
+DoorWindowBridge* MatterBridge::createDoorWindow(KnxChannelDoorWindow& channel, uint8_t _channelIndex, uint8_t deviceType)
+{
+    if (_node == nullptr)
+        return nullptr;
+    auto device = new MatterDoorWindow(this, _channelIndex);
+    channel.add(device);
+    return device;
+}
+
+DeviceBridge* MatterBridge::createDisplay(KnxChannelDisplay& channel, uint8_t _channelIndex, uint8_t deviceType)
+{
+    // only temperature, humidity and lux have a Matter device type (as in HomeKit)
+    if (_node == nullptr || !MatterDisplay::isSupported(channel.getDisplayType()))
+        return nullptr;
+    auto device = new MatterDisplay(this, _channelIndex, channel.getDisplayType());
+    channel.add(device);
+    return device;
+}
+
+AlarmBridge* MatterBridge::createSensor(KnxChannelAlarm& channel, uint8_t _channelIndex, uint8_t deviceType)
+{
+    if (_node == nullptr)
+        return nullptr;
+    auto device = new MatterAlarm(this, _channelIndex, channel.getAlarmType());
+    channel.add(device);
+    return device;
+}
+
+ThermostatBridge* MatterBridge::createThermostat(KnxChannelThermostat& channel, uint8_t _channelIndex, uint8_t deviceType)
+{
+    if (_node == nullptr)
+        return nullptr;
+    auto device = new MatterThermostatDevice(this, _channelIndex);
+    channel.add(device);
+    return device;
+}
+
+FanBridge* MatterBridge::createFan(KnxChannelFan& channel, uint8_t _channelIndex, uint8_t deviceType)
+{
+    if (_node == nullptr)
+        return nullptr;
+    auto device = new MatterFanDevice(this, _channelIndex);
+    channel.add(device);
+    return device;
+}
+
+LockBridge* MatterBridge::createLock(KnxChannelLock& channel, uint8_t _channelIndex, uint8_t deviceType)
+{
+    if (_node == nullptr)
+        return nullptr;
+    auto device = new MatterLock(this, _channelIndex);
+    channel.add(device);
+    return device;
+}
+
+SceneBridge* MatterBridge::createScene(KnxChannelScene& channel, uint8_t _channelIndex, uint8_t deviceType)
+{
+    if (_node == nullptr)
+        return nullptr;
+    auto device = new MatterScene(this, _channelIndex);
+    channel.add(device);
+    return device;
+}
+
 void MatterBridge::registerDevice(MatterBridgedDevice* device)
 {
     _devices.push_back(device);
@@ -278,7 +411,9 @@ void MatterBridge::registerDevice(MatterBridgedDevice* device)
         device->_device = resumeEndpoint(device);
         if (device->_device == nullptr)
         {
+#ifndef OPENBUS_ETS_MOCK
             removeStaleEndpoints();
+#endif
             device->_device = createEndpoint(device);
         }
         completeEndpoint(device);
@@ -317,22 +452,52 @@ esp_matter_bridge::device_t* MatterBridge::resumeEndpoint(MatterBridgedDevice* d
 {
     char key[8];
     channelKey(key, device->channelIndex());
-    uint32_t endpointId = 0;
-    if (!getNvsU32(key, endpointId))
+    uint32_t stored = 0;
+    if (!getNvsU32(key, stored))
         return nullptr;
+    uint16_t endpointId = (uint16_t)(stored & 0xFFFF);
+    uint16_t signature = (uint16_t)(stored >> 16);
     lock::ScopedChipStackLock lock(portMAX_DELAY);
-    esp_matter_bridge::device_t* bridged = esp_matter_bridge::resume_device(_node, (uint16_t)endpointId, static_cast<MatterEndPoint*>(device));
+    if (signature != 0 && signature != configSignature(device))
+    {
+        // same Matter device type, other variant (e.g. Rolladen -> Jalousie): new endpoint, the old one is removed
+        logInfo(MATTER_LOG, "Device %u: configuration changed, endpoint %u replaced", device->channelIndex() + 1, (unsigned)endpointId);
+        if (esp_matter_bridge::resume_device(_node, endpointId, nullptr) == nullptr)
+            esp_matter_bridge::erase_bridged_device_info(endpointId);
+        eraseNvsKey(key);
+        return nullptr;
+    }
+    esp_matter_bridge::device_t* bridged = esp_matter_bridge::resume_device(_node, endpointId, static_cast<MatterEndPoint*>(device));
     if (bridged == nullptr)
     {
-        // removed by esp_matter_bridge (e.g. other device type), a new endpoint is created
+        // removed by esp_matter_bridge (other device type), a new endpoint is created
         eraseNvsKey(key);
         logInfo(MATTER_LOG, "Device %u: endpoint %u not resumed", device->channelIndex() + 1, (unsigned)endpointId);
     }
+    else if (signature == 0)
+        setNvsU32(key, endpointId | ((uint32_t)configSignature(device) << 16)); // stored before the signature existed
     return bridged;
+}
+
+// ETS device type and variant of the channel (never 0 for a configured channel)
+uint16_t MatterBridge::configSignature(MatterBridgedDevice* device)
+{
+    uint8_t _channelIndex = device->channelIndex(); // used by the ParamBRI_ macro
+    return (uint16_t)(((uint16_t)ParamBRI_CHDeviceType << 8) | device->matterVariant()) | 0x8000;
 }
 
 esp_matter_bridge::device_t* MatterBridge::createEndpoint(MatterBridgedDevice* device)
 {
+    // The Arduino core erases the whole NVS partition at boot when no page is free (fabrics, keys, endpoints and
+    // pairing code are lost). A new endpoint needs about 12 entries: keep two pages (2 * 126 entries) for the NVS
+    // garbage collection, fabrics and attribute updates.
+    nvs_stats_t nvs;
+    if (nvs_get_stats(NVS_DEFAULT_PART_NAME, &nvs) == ESP_OK && nvs.free_entries < NVS_RESERVED_ENTRIES)
+    {
+        _notExported++;
+        logError(MATTER_LOG, "Device %u: no endpoint, NVS almost full (%u entries free)", device->channelIndex() + 1, (unsigned)nvs.free_entries);
+        return nullptr;
+    }
     lock::ScopedChipStackLock lock(portMAX_DELAY);
     esp_matter_bridge::device_t* bridged = esp_matter_bridge::create_device(_node, _aggregatorEndpointId, device->matterDeviceTypeId(), static_cast<MatterEndPoint*>(device));
     if (bridged == nullptr)
@@ -343,7 +508,8 @@ esp_matter_bridge::device_t* MatterBridge::createEndpoint(MatterBridgedDevice* d
     }
     char key[8];
     channelKey(key, device->channelIndex());
-    setNvsU32(key, bridged->persistent_info.device_endpoint_id);
+    // low 16 bit endpoint id, high 16 bit configuration signature
+    setNvsU32(key, bridged->persistent_info.device_endpoint_id | ((uint32_t)configSignature(device) << 16));
     return bridged;
 }
 
@@ -357,20 +523,19 @@ void MatterBridge::completeEndpoint(MatterBridgedDevice* device)
     uint16_t id = endpoint::get_id(bridged->endpoint);
     device->setEndPointId(id);
 
+    bool relabel = false;
+    char label[cluster::bridged_device_basic_information::k_max_node_label_length + 1] = {};
+    size_t length = 0;
     cluster_t* basic = cluster::get(bridged->endpoint, BridgedDeviceBasicInformation::Id);
     if (basic != nullptr)
     {
         KnxChannelBase* channel = _module->getChannel(device->channelIndex());
-        char label[cluster::bridged_device_basic_information::k_max_node_label_length + 1];
-        size_t length = copyUtf8(label, sizeof(label), channel != nullptr ? channel->getNameInUTF8() : nullptr);
+        length = copyUtf8(label, sizeof(label), channel != nullptr ? channel->getNameInUTF8() : nullptr);
         attribute_t* nodeLabel = attribute::get(basic, BridgedDeviceBasicInformation::Attributes::NodeLabel::Id);
         if (nodeLabel == nullptr)
             cluster::bridged_device_basic_information::attribute::create_node_label(basic, label, length);
-        else
-        {
-            esp_matter_attr_val_t val = esp_matter_char_str(label, length);
-            attribute::set_val(nodeLabel, &val);
-        }
+        // resumed endpoint: enable() restores the stored label (old channel name), it is set again after enable
+        relabel = true;
         attribute_t* uniqueId = attribute::get(basic, BridgedDeviceBasicInformation::Attributes::UniqueID::Id);
         if (uniqueId != nullptr)
         {
@@ -383,6 +548,12 @@ void MatterBridge::completeEndpoint(MatterBridgedDevice* device)
         }
     }
     endpoint::enable(bridged->endpoint);
+    if (relabel)
+    {
+        // after enable: update() stores and reports the name (set_val before enable was replaced by the stored value)
+        esp_matter_attr_val_t val = esp_matter_char_str(label, length);
+        attribute::update(id, BridgedDeviceBasicInformation::Id, BridgedDeviceBasicInformation::Attributes::NodeLabel::Id, &val);
+    }
     // the KNX state may differ from the values restored from the NVS
     device->pushState();
     logInfo(MATTER_LOG, "Device %u: endpoint %u (%s)", device->channelIndex() + 1, id, device->matterTypeName());
@@ -461,7 +632,13 @@ void MatterBridge::start(SmartHomeBridgeModule* module)
     // 3. create the endpoints of new channels
     for (auto it = _devices.begin(); it != _devices.end(); ++it)
         (*it)->_device = resumeEndpoint(*it);
+#ifndef OPENBUS_ETS_MOCK
     removeStaleEndpoints();
+#else
+    // ETS mock (test build): the endpoints of the channels the mock does not use stay stored and come back with
+    // the same ids when the normal firmware runs again; only the channels of the mock get endpoints of their own
+    logInfo(MATTER_LOG, "ETS mock: stale endpoints are kept");
+#endif
     for (auto it = _devices.begin(); it != _devices.end(); ++it)
         if ((*it)->_device == nullptr)
             (*it)->_device = createEndpoint(*it);
